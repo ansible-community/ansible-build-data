@@ -2,179 +2,1059 @@
 
 This changelog describes changes since Ansible 14\.0\.0\.
 
-- <a href="#v15-0-0">v15\.0\.0</a>
+- <a href="#v15-1-0">v15\.1\.0</a>
     - <a href="#release-summary">Release Summary</a>
-    - <a href="#removed-collections">Removed Collections</a>
-    - <a href="#added-collections">Added Collections</a>
     - <a href="#ansible-core">Ansible\-core</a>
-    - <a href="#included-collections">Included Collections</a>
+    - <a href="#changed-collections">Changed Collections</a>
     - <a href="#major-changes">Major Changes</a>
     - <a href="#minor-changes">Minor Changes</a>
     - <a href="#breaking-changes--porting-guide">Breaking Changes / Porting Guide</a>
     - <a href="#deprecated-features">Deprecated Features</a>
-    - <a href="#removed-features-previously-deprecated">Removed Features \(previously deprecated\)</a>
     - <a href="#security-fixes">Security Fixes</a>
     - <a href="#bugfixes">Bugfixes</a>
     - <a href="#known-issues">Known Issues</a>
-    - <a href="#new-plugins">New Plugins</a>
     - <a href="#new-modules">New Modules</a>
     - <a href="#unchanged-collections">Unchanged Collections</a>
+- <a href="#v15-0-0">v15\.0\.0</a>
+    - <a href="#release-summary-1">Release Summary</a>
+    - <a href="#removed-collections">Removed Collections</a>
+    - <a href="#added-collections">Added Collections</a>
+    - <a href="#ansible-core-4">Ansible\-core</a>
+    - <a href="#included-collections">Included Collections</a>
+    - <a href="#major-changes-1">Major Changes</a>
+    - <a href="#minor-changes-1">Minor Changes</a>
+    - <a href="#breaking-changes--porting-guide-1">Breaking Changes / Porting Guide</a>
+    - <a href="#deprecated-features-1">Deprecated Features</a>
+    - <a href="#removed-features-previously-deprecated">Removed Features \(previously deprecated\)</a>
+    - <a href="#security-fixes-1">Security Fixes</a>
+    - <a href="#bugfixes-1">Bugfixes</a>
+    - <a href="#known-issues-1">Known Issues</a>
+    - <a href="#new-plugins">New Plugins</a>
+    - <a href="#new-modules-1">New Modules</a>
+    - <a href="#unchanged-collections-1">Unchanged Collections</a>
+
+<a id="v15-1-0"></a>
+## v15\.1\.0
+
+- <a href="#release-summary">Release Summary</a>
+- <a href="#ansible-core">Ansible\-core</a>
+- <a href="#changed-collections">Changed Collections</a>
+- <a href="#major-changes">Major Changes</a>
+    - <a href="#community-zabbix">community\.zabbix</a>
+    - <a href="#netapp-ontap">netapp\.ontap</a>
+- <a href="#minor-changes">Minor Changes</a>
+    - <a href="#ansible-core-1">Ansible\-core</a>
+    - <a href="#amazon-aws">amazon\.aws</a>
+    - <a href="#ansible-netcommon">ansible\.netcommon</a>
+    - <a href="#cisco-ios">cisco\.ios</a>
+    - <a href="#cisco-meraki">cisco\.meraki</a>
+    - <a href="#community-crypto">community\.crypto</a>
+    - <a href="#community-general">community\.general</a>
+    - <a href="#community-routeros">community\.routeros</a>
+    - <a href="#community-zabbix-1">community\.zabbix</a>
+    - <a href="#fortinet-fortimanager">fortinet\.fortimanager</a>
+    - <a href="#google-cloud">google\.cloud</a>
+    - <a href="#grafana-grafana">grafana\.grafana</a>
+    - <a href="#hitachivantara-vspone-block">hitachivantara\.vspone\_block</a>
+    - <a href="#netapp-ontap-1">netapp\.ontap</a>
+    - <a href="#netbox-netbox">netbox\.netbox</a>
+    - <a href="#telekom-mms-icinga-director">telekom\_mms\.icinga\_director</a>
+    - <a href="#vmware-vmware">vmware\.vmware</a>
+- <a href="#breaking-changes--porting-guide">Breaking Changes / Porting Guide</a>
+    - <a href="#cisco-meraki-1">cisco\.meraki</a>
+- <a href="#deprecated-features">Deprecated Features</a>
+    - <a href="#community-general-1">community\.general</a>
+    - <a href="#community-zabbix-2">community\.zabbix</a>
+    - <a href="#vmware-vmware-rest">vmware\.vmware\_rest</a>
+- <a href="#security-fixes">Security Fixes</a>
+    - <a href="#ansible-core-2">Ansible\-core</a>
+- <a href="#bugfixes">Bugfixes</a>
+    - <a href="#ansible-core-3">Ansible\-core</a>
+    - <a href="#amazon-aws-1">amazon\.aws</a>
+    - <a href="#ansible-mariadb">ansible\.mariadb</a>
+    - <a href="#ansible-mysql">ansible\.mysql</a>
+    - <a href="#ansible-netcommon-1">ansible\.netcommon</a>
+    - <a href="#cisco-ios-1">cisco\.ios</a>
+    - <a href="#cisco-iosxr">cisco\.iosxr</a>
+    - <a href="#cisco-meraki-2">cisco\.meraki</a>
+    - <a href="#community-dns">community\.dns</a>
+    - <a href="#community-docker">community\.docker</a>
+    - <a href="#community-general-2">community\.general</a>
+    - <a href="#community-postgresql">community\.postgresql</a>
+    - <a href="#community-zabbix-3">community\.zabbix</a>
+    - <a href="#google-cloud-1">google\.cloud</a>
+    - <a href="#grafana-grafana-1">grafana\.grafana</a>
+    - <a href="#hitachivantara-vspone-block-1">hitachivantara\.vspone\_block</a>
+    - <a href="#lowlydba-sqlserver">lowlydba\.sqlserver</a>
+    - <a href="#netapp-ontap-2">netapp\.ontap</a>
+    - <a href="#netapp-eseries-santricity">netapp\_eseries\.santricity</a>
+    - <a href="#telekom-mms-icinga-director-1">telekom\_mms\.icinga\_director</a>
+    - <a href="#vmware-vmware-1">vmware\.vmware</a>
+    - <a href="#vmware-vmware-rest-1">vmware\.vmware\_rest</a>
+- <a href="#known-issues">Known Issues</a>
+    - <a href="#cisco-meraki-3">cisco\.meraki</a>
+- <a href="#new-modules">New Modules</a>
+    - <a href="#cisco-ios-2">cisco\.ios</a>
+    - <a href="#community-general-3">community\.general</a>
+    - <a href="#fortinet-fortimanager-1">fortinet\.fortimanager</a>
+- <a href="#unchanged-collections">Unchanged Collections</a>
+
+<a id="release-summary"></a>
+### Release Summary
+
+Release Date\: 2026\-12\-01
+
+[Porting Guide](https\://docs\.ansible\.com/projects/ansible/devel/porting\_guides\.html)
+
+<a id="ansible-core"></a>
+### Ansible\-core
+
+Ansible 15\.1\.0 contains ansible\-core version 2\.22\.1\.
+This is a newer version than version 2\.22\.0 contained in the previous Ansible release\.
+
+The changes are reported in the combined changelog below\.
+
+<a id="changed-collections"></a>
+### Changed Collections
+
+If not mentioned explicitly\, the changes are reported in the combined changelog below\.
+
+| Collection                  | Ansible 15.0.0 | Ansible 15.1.0 | Notes                                                                                                                                                                                                        |
+| --------------------------- | -------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| amazon.aws                  | 12.0.0         | 12.1.0         |                                                                                                                                                                                                              |
+| ansible.mariadb             | 6.0.2          | 6.0.3          |                                                                                                                                                                                                              |
+| ansible.mysql               | 5.2.0          | 5.2.1          |                                                                                                                                                                                                              |
+| ansible.netcommon           | 8.7.1          | 8.8.0          |                                                                                                                                                                                                              |
+| azure.azcollection          | 4.2.0          | 4.3.0          | Unfortunately, this collection does not provide changelog data in a format that can be processed by the changelog generator.                                                                                 |
+| cisco.ios                   | 11.6.0         | 11.7.1         |                                                                                                                                                                                                              |
+| cisco.iosxr                 | 13.0.0         | 13.0.1         |                                                                                                                                                                                                              |
+| cisco.meraki                | 2.25.1         | 2.26.1         |                                                                                                                                                                                                              |
+| community.crypto            | 3.5.1          | 3.6.0          |                                                                                                                                                                                                              |
+| community.dns               | 4.3.1          | 4.3.2          |                                                                                                                                                                                                              |
+| community.docker            | 5.4.0          | 5.4.1          |                                                                                                                                                                                                              |
+| community.general           | 14.0.1         | 14.1.0         |                                                                                                                                                                                                              |
+| community.postgresql        | 5.1.1          | 5.1.3          |                                                                                                                                                                                                              |
+| community.routeros          | 3.23.0         | 3.24.0         |                                                                                                                                                                                                              |
+| community.zabbix            | 4.2.0          | 4.3.0          |                                                                                                                                                                                                              |
+| cyberark.conjur             | 1.3.14         | 1.3.15         | You can find the collection's changelog at [https://github.com/cyberark/ansible-conjur-collection/blob/master/CHANGELOG.md](https://github.com/cyberark/ansible-conjur-collection/blob/master/CHANGELOG.md). |
+| fortinet.fortimanager       | 2.15.0         | 2.16.0         |                                                                                                                                                                                                              |
+| google.cloud                | 1.15.0         | 1.16.0         |                                                                                                                                                                                                              |
+| grafana.grafana             | 6.1.0          | 6.2.0          |                                                                                                                                                                                                              |
+| hitachivantara.vspone_block | 4.9.0          | 4.9.2          |                                                                                                                                                                                                              |
+| lowlydba.sqlserver          | 3.1.0          | 3.1.1          |                                                                                                                                                                                                              |
+| netapp.ontap                | 24.0.0         | 24.1.0         |                                                                                                                                                                                                              |
+| netapp_eseries.santricity   | 2.0.3          | 2.0.4          |                                                                                                                                                                                                              |
+| netbox.netbox               | 3.23.1         | 3.24.0         |                                                                                                                                                                                                              |
+| openstack.cloud             | 2.6.0          | 2.7.0          | Unfortunately, this collection does not provide changelog data in a format that can be processed by the changelog generator.                                                                                 |
+| ravendb.ravendb             | 1.0.4          | 1.1.1          | Unfortunately, this collection does not provide changelog data in a format that can be processed by the changelog generator.                                                                                 |
+| telekom_mms.icinga_director | 2.6.1          | 2.7.0          |                                                                                                                                                                                                              |
+| vmware.vmware               | 2.12.0         | 2.13.0         |                                                                                                                                                                                                              |
+| vmware.vmware_rest          | 5.0.0          | 5.1.0          |                                                                                                                                                                                                              |
+
+<a id="major-changes"></a>
+### Major Changes
+
+<a id="community-zabbix"></a>
+#### community\.zabbix
+
+* zabbix\_agent role \- add support for Zabbix 8\.0 LTS\. When <code>zabbix\_agent\_version</code> is not set\, the role now installs 8\.0 instead of 7\.4 where supported\. Pin <code>zabbix\_agent\_version</code> to keep the previous version\.
+* zabbix\_javagateway role \- add support for Zabbix 8\.0 LTS\. When <code>zabbix\_javagateway\_version</code> is not set\, the role now installs 8\.0 instead of 7\.4 where supported\. Pin <code>zabbix\_javagateway\_version</code> to keep the previous version\.
+* zabbix\_proxy role \- add support for Zabbix 8\.0 LTS\. When <code>zabbix\_proxy\_version</code> is not set\, the role now installs 8\.0 instead of 7\.4 where supported\. Pin <code>zabbix\_proxy\_version</code> to keep the previous version\.
+* zabbix\_server role \- add support for Zabbix 8\.0 LTS\. When <code>zabbix\_server\_version</code> is not set\, the role now installs 8\.0 instead of 7\.4 where supported\. Pin <code>zabbix\_server\_version</code> to keep the previous version\.
+* zabbix\_web role \- add support for Zabbix 8\.0 LTS\. When <code>zabbix\_web\_version</code> is not set\, the role now installs 8\.0 instead of 7\.4 where supported\. Pin <code>zabbix\_web\_version</code> to keep the previous version\.
+* zabbix\_web\_service role \- add support for Zabbix 8\.0 LTS\. When <code>zabbix\_web\_service\_version</code> is not set\, the role now installs 8\.0 instead of 7\.4 where supported\. Pin <code>zabbix\_web\_service\_version</code> to keep the previous version\.
+
+<a id="netapp-ontap"></a>
+#### netapp\.ontap
+
+* na\_ontap\_ems\_destination \- GCNV support added to the module\.
+* na\_ontap\_job\_schedule \- GCNV support added to the module\.
+* na\_ontap\_name\_service\_switch \- GCNV support added to the module\.
+* na\_ontap\_nfs \- GCNV support added to the module\.
+* na\_ontap\_qos\_policy\_group \- GCNV support added to the module\.
+* na\_ontap\_security\_ipsec\_ca\_certificate \- AWS Lambda support added to the module\.
+* na\_ontap\_snapmirror\_policy \- GCNV support added to the module\.
+
+<a id="minor-changes"></a>
+### Minor Changes
+
+<a id="ansible-core-1"></a>
+#### Ansible\-core
+
+* ansible\-test \- Update base and default containers\.
+
+<a id="amazon-aws"></a>
+#### amazon\.aws
+
+* ec2\_vpc\_nat\_gateway \- Added <code>availability\_mode</code> and <code>vpc\_id</code> parameters for regional NAT gateway support \([https\://github\.com/ansible\-collections/amazon\.aws/pull/2989](https\://github\.com/ansible\-collections/amazon\.aws/pull/2989)\)\.
+* ec2\_vpc\_nat\_gateway \- The <code>release\_eip</code> option now correctly releases all EIP addresses when deleting a NAT gateway with multiple addresses \([https\://github\.com/ansible\-collections/amazon\.aws/pull/2989](https\://github\.com/ansible\-collections/amazon\.aws/pull/2989)\)\.
+* ec2\_vpc\_nat\_gateway\_info \- Added return field documentation for regional NAT gateway fields <code>availability\_mode</code>\, <code>auto\_scaling\_ips</code>\, <code>auto\_provision\_zones</code>\, and <code>route\_table\_id</code> \([https\://github\.com/ansible\-collections/amazon\.aws/pull/2989](https\://github\.com/ansible\-collections/amazon\.aws/pull/2989)\)\.
+
+<a id="ansible-netcommon"></a>
+#### ansible\.netcommon
+
+* enable become plugin \- mark the <code>become\_pass</code> option as sensitive so that ansible\-core 2\.22\+ will automatically redact its values in outputs \([https\://github\.com/ansible\-collections/ansible\.netcommon/pull/816](https\://github\.com/ansible\-collections/ansible\.netcommon/pull/816)\)\.
+* grpc connection plugin \- mark the <code>password</code> option as sensitive so that ansible\-core 2\.22\+ will automatically redact its values in outputs \([https\://github\.com/ansible\-collections/ansible\.netcommon/pull/816](https\://github\.com/ansible\-collections/ansible\.netcommon/pull/816)\)\.
+* httpapi connection plugin \- mark the <code>password</code> option as sensitive so that ansible\-core 2\.22\+ will automatically redact its values in outputs \([https\://github\.com/ansible\-collections/ansible\.netcommon/pull/816](https\://github\.com/ansible\-collections/ansible\.netcommon/pull/816)\)\.
+* libssh connection plugin \- mark the <code>password</code> and <code>private\_key\_passphrase</code> options as sensitive so that ansible\-core 2\.22\+ will automatically redact its values in outputs \([https\://github\.com/ansible\-collections/ansible\.netcommon/pull/816](https\://github\.com/ansible\-collections/ansible\.netcommon/pull/816)\)\.
+* netconf connection plugin \- mark the <code>password</code> option as sensitive so that ansible\-core 2\.22\+ will automatically redact its values in outputs \([https\://github\.com/ansible\-collections/ansible\.netcommon/pull/816](https\://github\.com/ansible\-collections/ansible\.netcommon/pull/816)\)\.
+* network\_cli connection plugin \- mark the <code>password</code> option as sensitive so that ansible\-core 2\.22\+ will automatically redact its values in outputs \([https\://github\.com/ansible\-collections/ansible\.netcommon/pull/816](https\://github\.com/ansible\-collections/ansible\.netcommon/pull/816)\)\.
+
+<a id="cisco-ios"></a>
+#### cisco\.ios
+
+* ios\_bgp\_address\_family \- add <code>neighbors\.bmp\_activate\.servers</code> to activate several BMP servers for a neighbor\. <code>bmp\_activate\.server</code> keeps working and is folded into <code>servers</code>\.
+* ios\_bgp\_global \- add <code>bmp\.servers</code> to manage multiple BMP servers \(1\-4\) with <code>number</code>\, <code>activate</code>\, <code>address</code>\, <code>description</code>\, <code>failure\_retry\_delay</code>\, <code>flapping\_delay</code>\, <code>initial\_delay</code>\, <code>set\_ip\_dscp</code>\, <code>stats\_reporting\_period</code> and <code>update\_source</code>\. <code>bmp\.server</code> and <code>bmp\.server\_options</code> keep working and are folded into <code>bmp\.servers</code>\, but <code>bmp\.servers</code> is preferred\.
+* ios\_bgp\_global \- add <code>neighbors\.bmp\_activate\.servers</code> to activate several BMP servers for a neighbor\. <code>bmp\_activate\.server</code> keeps working and is folded into <code>servers</code>\.
+* ios\_bgp\_global \- add <code>peer\_group\_declaration</code> to declare or remove BGP peer\-groups\, alongside string\-based <code>peer\_group</code> member assignments\.
+* ios\_flow\_monitor\_global \- new resource module to manage Flexible NetFlow records\, exporters\, samplers\, and monitors on Cisco IOS XE\.
+* ios\_flow\_monitor\_interfaces \- new resource module to manage per\-interface flow monitor assignments on Cisco IOS XE\.
+* ios\_l3\_interfaces \- add <code>tcp\_adjust\_mss</code> \(<code>ip tcp adjust\-mss</code>\) and <code>ipv6\_tcp\_adjust\_mss</code> \(<code>ipv6 tcp adjust\-mss</code>\) to adjust the TCP MSS of SYN packets that pass through an interface\. The valid range depends on the platform and the IOS XE version and is not validated by the module\.
+* ios\_monitor\_sessions \- New resource module for declarative management of SPAN \(Switched Port Analyzer\) monitor sessions on Cisco IOS\-XE devices\. Supports all standard states \(merged\, replaced\, overridden\, deleted\, rendered\, gathered\, parsed\) and handles IOS\-XE range notation and per\-direction source interface consolidation\.
+* ios\_monitor\_sessions \- add ERSPAN source sessions for IOS\-XE routers such as C8000V that reject local SPAN\.
+* ios\_route\_maps \- Add support for C\(set large\-community\) in route\-map entries\, including multi\-value lists\, the additive flag\, and large\-community none\.
+
+<a id="cisco-meraki"></a>
+#### cisco\.meraki
+
+* CI \- Added ansible\-core 2\.16 to the sanity test matrix and updated the partner certification checker workflow to v6\.0\.0\.
+* Collection updated to the Cisco Meraki Dashboard API v1\.76\.0\.
+* administered\_licensing\_subscription\_entitlements\_info \- Added the <em class="title-reference">subscriptionType</em> parameter\.
+* devices\_appliance\_dhcp\_subnets\_info \- Added new plugin\. Return the DHCP subnet information for an appliance\.
+* devices\_appliance\_interfaces\_ports \- Added new plugin\. Update configurations for an appliance\'s specified port\.
+* devices\_appliance\_interfaces\_ports\_update \- Added the <em class="title-reference">profile</em> parameter\.
+* devices\_appliance\_prefixes\_delegated\_info \- Added new plugin\. Return current delegated IPv6 prefixes on an appliance\.
+* devices\_appliance\_prefixes\_delegated\_vlan\_assignments\_info \- Added new plugin\. Return prefixes assigned to all IPv6 enabled VLANs on an appliance\.
+* devices\_camera\_analytics\_overview\_info \- Added new plugin\. Returns an overview of aggregate analytics data for a timespan\.
+* devices\_camera\_analytics\_recent\_info \- Added new plugin\. Returns most recent record for analytics zones\.
+* devices\_camera\_analytics\_zones\_history\_info \- Added new plugin\. Return historical records for analytic zones\.
+* devices\_camera\_analytics\_zones\_info \- Added new plugin\. Returns all configured analytic zones for this camera\.
+* devices\_camera\_sense\_object\_detection\_models\_info \- Added new plugin\. Returns the MV Sense object detection model list for the given camera\.
+* devices\_certificates\_revoke \- Added new plugin\. Revoke a device certificate\.
+* devices\_clients\_info \- Added new plugin\. List the clients of a device\, up to a maximum of a month ago\.
+* devices\_live\_tools\_arp\_table \- Added the <em class="title-reference">arpTableId</em> parameter\.
+* devices\_live\_tools\_arp\_table\_info \- Added the <em class="title-reference">arpTableId</em>\, <em class="title-reference">serial</em> parameters\.
+* devices\_live\_tools\_cable\_test \- Added the <em class="title-reference">id</em> parameter\.
+* devices\_live\_tools\_cable\_test\_info \- Added the <em class="title-reference">id</em>\, <em class="title-reference">serial</em> parameters\.
+* devices\_live\_tools\_mac\_table \- Added the <em class="title-reference">mac</em> parameter\.
+* devices\_live\_tools\_route\_details \- Added new plugin\. Enqueue a live tool job to fetch route details from a device\.
+* devices\_live\_tools\_route\_details\_info \- Added new plugin\. Return a route details live tool job for a device\.
+* devices\_live\_tools\_routing\_table\_lookups \- Added the <em class="title-reference">vrf</em> parameter\.
+* devices\_live\_tools\_throughput\_test \- Added the <em class="title-reference">throughputTestId</em> parameter\.
+* devices\_live\_tools\_throughput\_test\_info \- Added the <em class="title-reference">serial</em>\, <em class="title-reference">throughputTestId</em> parameters\.
+* devices\_live\_tools\_wake\_on\_lan \- Added the <em class="title-reference">wakeOnLanId</em> parameter\.
+* devices\_live\_tools\_wake\_on\_lan\_info \- Added the <em class="title-reference">serial</em>\, <em class="title-reference">wakeOnLanId</em> parameters\.
+* devices\_loss\_and\_latency\_history\_info \- Added new plugin\. Get the uplink loss percentage and latency in milliseconds\, and goodput in kilobits per second for MX\, MG and Z devices\.
+* devices\_switch\_ports \- Added the <em class="title-reference">fastPoe</em>\, <em class="title-reference">perpetualPoe</em> parameters\.
+* devices\_switch\_ports\_statuses\_packets\_info \- Added new plugin\. Return the packet counters for all the ports of a switch\.
+* devices\_switch\_routing\_interfaces \- Added the <em class="title-reference">bidirectionalForwardingDetection</em> parameter\.
+* devices\_switch\_routing\_interfaces\_dhcp \- Added the <em class="title-reference">dhcpDefaultRouterIps</em>\, <em class="title-reference">dhcpDomainName</em> parameters\.
+* devices\_wireless\_radio\_overrides \- Added new plugin\. Update 2\.4 GHz\, 5 GHz\, and 6 GHz radio settings channel\, channel width\, power\, and enable/disable that override RF profiles\.
+* devices\_wireless\_radio\_overrides\_info \- Added new plugin\. Return the radio overrides of a device\.
+* event\_query \- <em class="title-reference">facts\.device\_type</em> now uses the normalized AAP indirect node counting taxonomy required by ansible\-lint\: <em class="title-reference">resource</em> for <em class="title-reference">cisco\.meraki\.devices</em> and <em class="title-reference">cisco\.meraki\.devices\_info</em>\, and <em class="title-reference">organizational\_unit</em> for <em class="title-reference">cisco\.meraki\.networks\_info</em>\. The Meraki product type is kept in the new <em class="title-reference">meraki\_product\_type</em> fact\.
+* galaxy\.yml \- Added <em class="title-reference">build\_ignore</em> entries so development and CI files \(tests\, docs\, scripts\, GitHub workflows\, helper scripts such as run\_all\_playbooks\.py\, local logs and local credential files\) are no longer included in the collection artifact\.
+* galaxy\.yml \- Declared the collection license with the SPDX identifier <em class="title-reference">GPL\-3\.0\-or\-later</em>\, so the license type is shown on Automation Hub and Galaxy\.
+* networks\_appliance\_clients\_security\_events\_info \- Added new plugin\. List the security events for a client\.
+* networks\_appliance\_firewall\_inbound\_cellular\_firewall\_rules \- Added new plugin\. Update the inbound cellular firewall rules of an MX network\.
+* networks\_appliance\_firewall\_inbound\_cellular\_firewall\_rules\_info \- Added new plugin\. Return the inbound cellular firewall rules for an MX network\.
+* networks\_appliance\_rf\_profiles \- Added the <em class="title-reference">rfProfileId</em> parameter\.
+* networks\_appliance\_rf\_profiles\_info \- Added the <em class="title-reference">rfProfileId</em> parameter\.
+* networks\_appliance\_security\_events\_info \- Added new plugin\. List the security events for a network\.
+* networks\_appliance\_security\_https\_inspection \- Added new plugin\. Update HTTPS inspection configuration for a network\.
+* networks\_appliance\_security\_intrusion \- Added the <em class="title-reference">policy</em> parameter\.
+* networks\_appliance\_single\_lan \- Added the <em class="title-reference">vrf</em> parameter\.
+* networks\_appliance\_static\_routes \- Added the <em class="title-reference">vrf</em> parameter\.
+* networks\_appliance\_traffic\_shaping\_vpn\_exclusions \- Added the <em class="title-reference">applicationCategoryMapping</em> parameter\.
+* networks\_appliance\_uplinks\_usage\_history\_info \- Added new plugin\. Get the sent and received bytes for each uplink of a network\.
+* networks\_appliance\_vpn\_bgp \- Added the <em class="title-reference">ipv6</em>\, <em class="title-reference">localAsNumber</em>\, <em class="title-reference">priorityRoute</em>\, <em class="title-reference">tunnelDownTermination</em> parameters\.
+* networks\_appliance\_vpn\_site\_to\_site\_vpn \- Added the <em class="title-reference">confirmed</em>\, <em class="title-reference">natTraversal</em> parameters\.
+* networks\_bluetooth\_clients\_info \- Added the <em class="title-reference">direction</em>\, <em class="title-reference">endingBefore</em>\, <em class="title-reference">perPage</em>\, <em class="title-reference">startingAfter</em>\, <em class="title-reference">t0</em>\, <em class="title-reference">timespan</em>\, <em class="title-reference">total\_pages</em> parameters\.
+* networks\_camera\_schedules\_info \- Added new plugin\. Returns a list of all camera recording schedules\.
+* networks\_campus\_gateway\_clusters \- Added new plugin\. Create a cluster and add campus gateways to it\.
+* networks\_campus\_gateway\_ssids\_mdns \- Added new plugin\. Update the mDNS gateway settings and rules for a SSID and cluster\.
+* networks\_clients\_application\_usage\_info \- Added new plugin\. Return the application usage data for clients\.
+* networks\_clients\_bandwidth\_usage\_history\_info \- Added new plugin\. Returns a timeseries of total traffic consumption rates for all clients on a network within a given timespan\, in megabits per second\.
+* networks\_clients\_traffic\_history\_info \- Added new plugin\. Return the client\'s network traffic data over time\.
+* networks\_clients\_usage\_histories\_info \- Added new plugin\. Return the usage histories for clients\.
+* networks\_clients\_usage\_history\_info \- Added new plugin\. Return the client\'s daily usage history\.
+* networks\_firmware\_upgrades \- Added the <em class="title-reference">featureLossAcknowledgements</em> parameter\.
+* networks\_network\_health\_channel\_utilization\_info \- Added new plugin\. Get the channel utilization over each radio for all APs in a network\.
+* networks\_sm\_devices\_restrictions\_info \- Added new plugin\. List the restrictions on a device\.
+* networks\_sm\_profiles\_info \- Added the <em class="title-reference">direction</em>\, <em class="title-reference">endingBefore</em>\, <em class="title-reference">perPage</em>\, <em class="title-reference">startingAfter</em>\, <em class="title-reference">total\_pages</em> parameters\.
+* networks\_splash\_login\_attempts\_info \- Added new plugin\. List the splash login attempts for a network\.
+* networks\_switch\_settings \- Added the <em class="title-reference">clientTracking</em> parameter\.
+* networks\_switch\_stacks\_routing\_interfaces \- Added the <em class="title-reference">bidirectionalForwardingDetection</em> parameter\.
+* networks\_switch\_stacks\_routing\_interfaces\_dhcp \- Added the <em class="title-reference">dhcpDefaultRouterIps</em>\, <em class="title-reference">dhcpDomainName</em> parameters\.
+* networks\_traffic\_info \- Added new plugin\. Return the traffic analysis data for this network\.
+* networks\_vlan\_profiles \- Added the <em class="title-reference">activeVlans</em> parameter\.
+* networks\_wireless\_air\_marshal\_info \- Added new plugin\. List Air Marshal scan results from a network\.
+* networks\_wireless\_clients\_connectivity\_events\_info \- Added new plugin\. List the wireless connectivity events for a client within a network in the timespan\.
+* networks\_wireless\_clients\_latency\_history\_info \- Added new plugin\. Return the latency history for a client\.
+* networks\_wireless\_devices\_latency\_stats\_info \- Added new plugin\. Aggregated latency info for this network\, grouped by node\.
+* networks\_wireless\_rf\_profiles \- Added the <em class="title-reference">dot11be</em> parameter\.
+* networks\_wireless\_ssids \- Added the <em class="title-reference">campusGateway</em>\, <em class="title-reference">dot11k</em> parameters\.
+* networks\_wireless\_ssids\_overrides \- Added new plugin\. Update the overrides for this SSID\.
+* networks\_wireless\_ssids\_overrides\_info \- Added new plugin\. Display the overrides for this SSID\.
+* networks\_wireless\_ssids\_owe \- Added new plugin\. Update the OWE transition pairs for a network\.
+* organizations\_action\_batches\_info \- Added the <em class="title-reference">direction</em>\, <em class="title-reference">endingBefore</em>\, <em class="title-reference">perPage</em>\, <em class="title-reference">sortOrder</em>\, <em class="title-reference">startingAfter</em>\, <em class="title-reference">total\_pages</em> parameters\.
+* organizations\_api\_rest\_provisioning\_pipelines\_info \- Added new plugin\. List pipelines with operation and status metadata\, sorted by pipeline ID\. Pipeline IDs are assigned in creation order\, so newer pipelines are returned first by default\; sortOrder controls that ID order\.
+* organizations\_appliance\_devices\_interfaces\_ports\_profiles\_assignments\_info \- Added new plugin\. Returns MX port profile assignments\.
+* organizations\_appliance\_security\_events\_info \- Added new plugin\. List the security events for an organization\.
+* organizations\_appliance\_security\_https\_inspection\_by\_network\_info \- Added new plugin\. List HTTPS inspection status and configuration for appliances in the organization\.
+* organizations\_appliance\_security\_httpsi\_certificates \- Added new plugin\. Upload an HTTPS Inspection certificate to MX devices in the same organization\.
+* organizations\_appliance\_security\_httpsi\_info \- Added new plugin\. Retrieve the HTTPS Inspection state for all security appliances in an organization\.
+* organizations\_appliance\_security\_intrusion\_policies \- Added new plugin\. Create a new intrusion policy for the organization\.
+* organizations\_appliance\_security\_intrusion\_policies\_info \- Added new plugin\. List the intrusion policies configured for an organization along with base policies\.
+* organizations\_appliance\_security\_intrusion\_policies\_overviews\_info \- Added new plugin\. List counts for the intrusion and base policies configured for an organization\.
+* organizations\_appliance\_security\_intrusion\_policies\_rule\_groups\_overrides\_declare \- Added new plugin\. Declare the desired rule group overrides for an intrusion policy\.
+* organizations\_appliance\_security\_intrusion\_policies\_rules\_overrides\_declare \- Added new plugin\. Declare the desired rule overrides for an intrusion policy\.
+* organizations\_appliance\_security\_intrusion\_rule\_groups\_info \- Added new plugin\. List the rule groups that belong to a security policy\.
+* organizations\_appliance\_security\_intrusion\_rule\_groups\_overrides \- Added new plugin\. Delete a rule group override for an intrusion policy\.
+* organizations\_appliance\_security\_intrusion\_rule\_groups\_overrides\_info \- Added new plugin\. List the rule group overrides configured for an intrusion policy\.
+* organizations\_appliance\_security\_intrusion\_rule\_groups\_overviews\_info \- Added new plugin\. List counts for the child rule groups and rules for each rule group in a security policy\.
+* organizations\_appliance\_security\_intrusion\_rules\_info \- Added new plugin\. List the rules that belong to a security policy\.
+* organizations\_appliance\_security\_intrusion\_rules\_overrides \- Added new plugin\. Delete a rule override for an intrusion policy\.
+* organizations\_appliance\_security\_intrusion\_rules\_overrides\_info \- Added new plugin\. List the rule overrides configured for an intrusion policy\.
+* organizations\_appliance\_uplink\_statuses\_info \- Added new plugin\. List the uplink status of every Meraki MX appliance\, Z series appliance\, and Secure Router in the organization\.
+* organizations\_appliance\_vpn\_stats\_info \- Added new plugin\. Show VPN history stats for networks in an organization\.
+* organizations\_appliance\_vpn\_statuses\_info \- Added new plugin\. Show VPN status for networks in an organization\.
+* organizations\_assurance\_alerts\_profiles \- Added new plugin\. Create an alert profile\.
+* organizations\_assurance\_alerts\_profiles\_info \- Added new plugin\. List the alert profiles for this organization\.
+* organizations\_assurance\_impacted\_device\_wireless\_by\_network\_info \- Added new plugin\. Returns count of impacted wireless devices per network on a given organization and time range\.
+* organizations\_assurance\_wireless\_experience\_successful\_connections\_by\_network\_info \- Added new plugin\. Returns connection and client counts aggregated by network for the requested time window\.
+* organizations\_branding\_policies \- Added the <em class="title-reference">appearance</em> parameter\.
+* organizations\_camera\_onboarding\_statuses \- Added new plugin\. Notify that credential handoff to camera has completed\.
+* organizations\_camera\_onboarding\_statuses\_info \- Added new plugin\. Fetch onboarding status of cameras\.
+* organizations\_camera\_roles \- Added the <em class="title-reference">roleId</em> parameter\.
+* organizations\_camera\_roles\_info \- Added the <em class="title-reference">roleId</em> parameter\.
+* organizations\_campus\_gateway\_clients\_usage\_by\_network\_by\_cluster\_info \- Added new plugin\. Returns client usage details for campus gateway clusters within an organization\.
+* organizations\_campus\_gateway\_clusters\_failover\_targets\_by\_cluster\_info \- Added new plugin\. List the failover targets of the Campus Gateway clusters\, grouped by cluster\.
+* organizations\_campus\_gateway\_clusters\_failover\_targets\_info \- Added new plugin\. List the details of a Failover Targets for a Campus Gateway cluster\.
+* organizations\_campus\_gateway\_clusters\_networks\_overviews\_info \- Added new plugin\. List networks tunneling through Campus Gateway clusters with their AP\, ssids and client counts\.
+* organizations\_campus\_gateway\_clusters\_provision \- Added new plugin\. Provisions a cluster\,adds campus gateways to it and associate/dissociate failover targets\.
+* organizations\_campus\_gateway\_clusters\_ssids\_info \- Added new plugin\. List SSIDs tunneling through Campus Gateway clusters\.
+* organizations\_campus\_gateway\_clusters\_tunnelable\_info \- Added new plugin\. List available campus gateway clusters that can be used for wireless network tunneling\.
+* organizations\_campus\_gateway\_clusters\_tunneling\_batch\_update \- Added new plugin\. Update MCG cluster\-network tunnel settings for multiple networks\.
+* organizations\_campus\_gateway\_clusters\_tunneling\_by\_cluster\_by\_network\_info \- Added new plugin\. List all the MCG cluster\-network tunnel settings\.
+* organizations\_campus\_gateway\_connections\_info \- Added new plugin\. List the details of APs tunneling through the Campus Gateway clusters\.
+* organizations\_campus\_gateway\_connections\_overview\_info \- Added new plugin\. List the count of connections APs with tunneling status up and down through the Campus Gateway clusters\.
+* organizations\_campus\_gateway\_devices\_system\_cpu\_load\_info \- Added new plugin\. Return the latest CPU load averages reported by Campus Gateway devices\.
+* organizations\_certificates\_authorities \- Added new plugin\. Delete a certificate authority\.
+* organizations\_certificates\_authorities\_info \- Added new plugin\. List certificate authorities for an organization\.
+* organizations\_certificates\_authorities\_jobs\_info \- Added new plugin\. Return the status and result of a certificate authority job\.
+* organizations\_certificates\_authorities\_revoke \- Added new plugin\. Revoke a trusted feature certificate authority\.
+* organizations\_certificates\_revocation\_lists\_info \- Added new plugin\. Return full certificate revocation lists CRLs for the organization\'s certificate authorities\.
+* organizations\_config\_templates\_switch\_profiles\_ports \- Added the <em class="title-reference">fastPoe</em>\, <em class="title-reference">perpetualPoe</em> parameters\.
+* organizations\_configuration\_changes\_info \- Added new plugin\. View the Change Log for your organization\.
+* organizations\_devices\_certificates\_info \- Added new plugin\. List device certificates for the organization\.
+* organizations\_inventory\_devices\_swaps\_bulk \- Added new plugin\. Swap the devices identified by devices\.old with a devices\.new\, then perform the afterAction on the devices\.old\.
+* organizations\_inventory\_devices\_swaps\_bulk\_info \- Added new plugin\. List of device swaps for a given request ID \{id\} \.
+* organizations\_networks\_groups \- Added new plugin\. Create a network group\.
+* organizations\_networks\_groups\_bulk\_assign \- Added new plugin\. Add networks to a network group\.
+* organizations\_networks\_groups\_bulk\_unassign \- Added new plugin\. Remove networks from a network group\.
+* organizations\_networks\_groups\_info \- Added new plugin\. List the network groups in an organization\.
+* organizations\_networks\_groups\_overview\_by\_group\_info \- Added new plugin\. List the client and status overview information for the network groups in an organization\.
+* organizations\_policies\_global\_firewall\_rulesets\_rules \- Added the <em class="title-reference">logging</em> parameter\.
+* organizations\_policies\_global\_group\_policies\_firewall\_rulesets\_assignments \- Added the <em class="title-reference">staged</em> parameter\.
+* organizations\_policies\_global\_group\_policies\_firewall\_rulesets\_assignments\_commit \- Added new plugin\. Commit staged Organization\-Wide Policy Ruleset Assignments\.
+* organizations\_policies\_global\_group\_policies\_networks\_assignments\_bulk\_assign \- Added new plugin\. Assign Network Enforcement Targets to an Organization\-Wide Policy\.
+* organizations\_policies\_global\_group\_policies\_networks\_assignments\_bulk\_delete \- Added new plugin\. Remove Network Enforcement Targets from an Organization\-Wide Policy\.
+* organizations\_policies\_global\_group\_policies\_networks\_assignments\_info \- Added new plugin\. List Network Enforcement Target Assignments for Organization\-Wide policies for the specified organization\.
+* organizations\_policies\_global\_group\_policies\_networks\_info \- Added new plugin\. List all available Network Enforcement Targets for an Organization and their associated Organization\-Wide Policies if applicable\.
+* organizations\_sase\_sites\_detach \- Added the <em class="title-reference">items</em> parameter\.
+* organizations\_sm\_admins\_roles \- Added the <em class="title-reference">roleId</em> parameter\.
+* organizations\_sm\_admins\_roles\_info \- Added the <em class="title-reference">roleId</em> parameter\.
+* organizations\_summary\_sustainability\_daily\_consumer\_metrics\_networks\_info \- Added new plugin\. Lists daily consumer metrics for networks\.
+* organizations\_summary\_sustainability\_summary\_consumer\_metrics\_device\_categories\_aggregated\_info \- Added new plugin\. Lists summary consumer metrics aggregated by device category\.
+* organizations\_summary\_sustainability\_summary\_consumer\_metrics\_device\_categories\_info \- Added new plugin\. Lists available device categories for sustainability metrics with their corresponding device types\.
+* organizations\_summary\_sustainability\_summary\_consumer\_metrics\_devices\_info \- Added new plugin\. Lists summary consumer metrics for devices\.
+* organizations\_summary\_sustainability\_summary\_consumer\_metrics\_networks\_aggregated\_info \- Added new plugin\. Returns aggregated consumer metrics for all networks in the organization\.
+* organizations\_summary\_sustainability\_summary\_consumer\_metrics\_networks\_info \- Added new plugin\. Lists summary consumer metrics for networks\.
+* organizations\_summary\_switch\_power\_history\_info \- Added new plugin\. Returns the total PoE power draw for all switch ports in the organization over the requested timespan by default the last 24 hours\.
+* organizations\_webhooks\_alert\_types\_info \- Added new plugin\. Return a list of alert types to be used with managing webhook alerts\.
+* organizations\_wireless\_clients\_connections\_impacted\_by\_network\_by\_ssid\_info \- Added new plugin\. Summarize the number of wireless clients impacted by connection failures on network SSIDs\, across an organization\.
+* organizations\_wireless\_clients\_usage\_by\_network\_by\_ssid\_info \- Added new plugin\. Returns client usage details for wireless network SSIDs within an organization\.
+* organizations\_wireless\_clients\_usage\_by\_network\_info \- Added new plugin\. Returns client usage details for wireless networks within an organization\.
+* organizations\_wireless\_clients\_usage\_by\_ssid\_info \- Added new plugin\. Returns client usage details for SSIDs within an organization\.
+* organizations\_wireless\_radio\_overrides\_by\_device\_info \- Added new plugin\. Return a list of radio overrides\.
+* organizations\_wireless\_ssids\_owe\_by\_network\_info \- Added new plugin\. Returns an array of objects\, each containing OWE transition pairs for the corresponding network\.
+* organizations\_wireless\_ssids\_profiles \- Added new plugin\. Create a new SSID profile in an organization\.
+* organizations\_wireless\_ssids\_profiles\_assignments \- Added new plugin\. Assigns an SSID profile to an SSID in the organization\.
+* organizations\_wireless\_ssids\_profiles\_assignments\_by\_network\_info \- Added new plugin\. List the SSID profile assignments in an organization\, grouped by network\.
+* organizations\_wireless\_ssids\_profiles\_assignments\_info \- Added new plugin\. List the SSID profile assignments in an organization\.
+* organizations\_wireless\_ssids\_profiles\_info \- Added new plugin\. Returns the SSID profiles for an organization\.
+* organizations\_wireless\_ssids\_profiles\_overviews\_info \- Added new plugin\. Returns the SSID profiles\' overview information for an organization\.
+* plugin\_utils/meraki \- Added the <em class="title-reference">meraki\_caller</em> connection option \(environment variable <em class="title-reference">MERAKI\_PYTHON\_SDK\_CALLER</em>\) to set the identifier sent to the API for usage tracking\; it defaults to <em class="title-reference">MerakiAnsibleCollection/2\.26\.0 Cisco</em>\.
+* plugin\_utils/meraki \- Unified <em class="title-reference">meraki\_compare\_equality</em> and <em class="title-reference">meraki\_compare\_equality2</em> into a single comparison used by every module\. Fields missing from the API response are now treated as empty values of the requested type\, and values that differ only by type \(for example <em class="title-reference">\"1\"</em> and <em class="title-reference">1</em>\) are considered equal\, which avoids reporting <em class="title-reference">changed</em> when nothing differs\. <em class="title-reference">meraki\_compare\_equality2</em> is kept as a deprecated alias\.
+* plugin\_utils/meraki\, module\_utils/network/meraki/meraki \- Import <em class="title-reference">to\_native</em> from <em class="title-reference">ansible\.module\_utils\.common\.text\.converters</em> instead of the deprecated <em class="title-reference">ansible\.module\_utils\.\_text</em>\, which is removed in ansible\-core 2\.24\.
+* tests/config\.yml \- Declared <em class="title-reference">python\_requires\: \'\>\=3\.11\'</em>\, the minimum Python version required by the Meraki Python SDK 4\.x\.
+
+<a id="community-crypto"></a>
+#### community\.crypto
+
+* acme\_\* modules \- add <code>ca\_path</code> option \([https\://github\.com/ansible\-collections/community\.crypto/pull/1092](https\://github\.com/ansible\-collections/community\.crypto/pull/1092)\)\.
+
+<a id="community-general"></a>
+#### community\.general
+
+* a\_module test plugin \- remove import fallback for ansible\-core versions before 2\.19 \([https\://github\.com/ansible\-collections/community\.general/pull/13410](https\://github\.com/ansible\-collections/community\.general/pull/13410)\)\.
+* filesystem \- add the <code>resize\_compare\_disk\_blocks</code> option to detect growth of ext2\, ext3\, and ext4 filesystems \([https\://github\.com/ansible\-collections/community\.general/pull/13238](https\://github\.com/ansible\-collections/community\.general/pull/13238)\)\.
+* flatpak \- add <code>from\_file</code> option to install flatpaks from local <code>\.flatpakref</code> or bundle files \([https\://github\.com/ansible\-collections/community\.general/issues/13307](https\://github\.com/ansible\-collections/community\.general/issues/13307)\, [https\://github\.com/ansible\-collections/community\.general/pull/13310](https\://github\.com/ansible\-collections/community\.general/pull/13310)\)\.
+* from\_csv filter plugin \- add <code>escapechar</code> option \([https\://github\.com/ansible\-collections/community\.general/issues/4032](https\://github\.com/ansible\-collections/community\.general/issues/4032)\, [https\://github\.com/ansible\-collections/community\.general/pull/13378](https\://github\.com/ansible\-collections/community\.general/pull/13378)\)\.
+* hashids\_\* filter plugins \- remove import fallback for ansible\-core versions before 2\.19 \([https\://github\.com/ansible\-collections/community\.general/issues/12609](https\://github\.com/ansible\-collections/community\.general/issues/12609)\, [https\://github\.com/ansible\-collections/community\.general/pull/13410](https\://github\.com/ansible\-collections/community\.general/pull/13410)\)\.
+* ipa\_dnsrecord \- add <code>fqdn\_values</code> option to append a trailing dot to host name values \([https\://github\.com/ansible\-collections/community\.general/issues/3947](https\://github\.com/ansible\-collections/community\.general/issues/3947)\, [https\://github\.com/ansible\-collections/community\.general/pull/13210](https\://github\.com/ansible\-collections/community\.general/pull/13210)\)\.
+* nmcli \- add <code>src</code> suboption to <code>routes4\_extended</code> and <code>routes6\_extended</code> to set the preferred source address of a route \([https\://github\.com/ansible\-collections/community\.general/issues/13216](https\://github\.com/ansible\-collections/community\.general/issues/13216)\, [https\://github\.com/ansible\-collections/community\.general/pull/13311](https\://github\.com/ansible\-collections/community\.general/pull/13311)\)\.
+* nmcli \- add support for configuring the IPv6 token with <code>token6</code> \([https\://github\.com/ansible\-collections/community\.general/pull/13312](https\://github\.com/ansible\-collections/community\.general/pull/13312)\)\.
+* nsupdate \- add <code>tls</code> to the <code>protocol</code> option to send queries using DNS over TLS \([https\://github\.com/ansible\-collections/community\.general/issues/12199](https\://github\.com/ansible\-collections/community\.general/issues/12199)\, [https\://github\.com/ansible\-collections/community\.general/pull/13189](https\://github\.com/ansible\-collections/community\.general/pull/13189)\)\.
+* read\_csv \- add <code>escapechar</code> option \([https\://github\.com/ansible\-collections/community\.general/issues/4032](https\://github\.com/ansible\-collections/community\.general/issues/4032)\, [https\://github\.com/ansible\-collections/community\.general/pull/13378](https\://github\.com/ansible\-collections/community\.general/pull/13378)\)\.
+* redfish\_command \- add <code>VirtualMediaEjectAll</code> command to eject all inserted virtual media \([https\://github\.com/ansible\-collections/community\.general/issues/3042](https\://github\.com/ansible\-collections/community\.general/issues/3042)\, [https\://github\.com/ansible\-collections/community\.general/pull/13342](https\://github\.com/ansible\-collections/community\.general/pull/13342)\)\.
+* redfish\_info \- return the system\'s <code>UUID</code> from the <code>GetSystemInventory</code> command \([https\://github\.com/ansible\-collections/community\.general/pull/13239](https\://github\.com/ansible\-collections/community\.general/pull/13239)\)\.
+* redis\_data\, redis\_data\_incr\, redis\_data\_info \- add <code>db</code> option to select the Redis database \([https\://github\.com/ansible\-collections/community\.general/issues/7404](https\://github\.com/ansible\-collections/community\.general/issues/7404)\, [https\://github\.com/ansible\-collections/community\.general/pull/13236](https\://github\.com/ansible\-collections/community\.general/pull/13236)\)\.
+* unicode\_normalize filter plugin \- remove import fallback for ansible\-core versions before 2\.19 \([https\://github\.com/ansible\-collections/community\.general/issues/12609](https\://github\.com/ansible\-collections/community\.general/issues/12609)\, [https\://github\.com/ansible\-collections/community\.general/pull/13410](https\://github\.com/ansible\-collections/community\.general/pull/13410)\)\.
+* zypper \- allow <code>update\_cache\=true</code> without <code>name</code> to only refresh the repositories \([https\://github\.com/ansible\-collections/community\.general/issues/3570](https\://github\.com/ansible\-collections/community\.general/issues/3570)\, [https\://github\.com/ansible\-collections/community\.general/pull/13207](https\://github\.com/ansible\-collections/community\.general/pull/13207)\)\.
+* zypper\_repository \- add <code>remove\_others</code> option to remove every other repository once the given one is present \([https\://github\.com/ansible\-collections/community\.general/issues/7034](https\://github\.com/ansible\-collections/community\.general/issues/7034)\, [https\://github\.com/ansible\-collections/community\.general/pull/13219](https\://github\.com/ansible\-collections/community\.general/pull/13219)\)\.
+
+<a id="community-routeros"></a>
+#### community\.routeros
+
+* api\_info\, api\_modify \- add support for RouterOS \>\= 7\.25 option <code>arp\-accept</code> in the <code>interface ethernet</code> and <code>interface eoip</code> paths \([https\://github\.com/ansible\-collections/community\.routeros/pull/483](https\://github\.com/ansible\-collections/community\.routeros/pull/483)\)\.
+* api\_info\, api\_modify \- add support for RouterOS \>\= 7\.25 option <code>client\-mtu</code> in the <code>interface wireguard peers</code> path \([https\://github\.com/ansible\-collections/community\.routeros/pull/483](https\://github\.com/ansible\-collections/community\.routeros/pull/483)\)\.
+* api\_info\, api\_modify \- add support for RouterOS \>\= 7\.25 option <code>ipv6\-only\-preferred</code> in the <code>ip dhcp\-server</code> path \([https\://github\.com/ansible\-collections/community\.routeros/pull/483](https\://github\.com/ansible\-collections/community\.routeros/pull/483)\)\.
+* api\_info\, api\_modify \- add support for RouterOS \>\= 7\.25 options <code>mlag\-init\-delay</code> and <code>mlag\-lacp\-fallback</code> in the <code>interface bridge</code> path \([https\://github\.com/ansible\-collections/community\.routeros/pull/482](https\://github\.com/ansible\-collections/community\.routeros/pull/482)\)\.
+* api\_info\, api\_modify \- adds support for the <code>add\-dns\-entries</code> and <code>add\-dns\-entries\-suffix</code> parameter in the <code>ip dhcp\-server</code> path for RouterOS \>\= 7\.24 \([https\://github\.com/ansible\-collections/community\.routeros/pull/481](https\://github\.com/ansible\-collections/community\.routeros/pull/481)\)\.
+
+<a id="community-zabbix-1"></a>
+#### community\.zabbix
+
+* All roles \- Set minimum supported version for community\.mysql to 3\.10\.0
+* add support for Debian\-13
+* added <em class="title-reference">zabbix\_php\_fpm\_conf\_listen\_group</em>\, controls group access to php\-fpm socket
+* added <em class="title-reference">zabbix\_php\_fpm\_conf\_listen\_owner</em>\, controls ownership and access to php\-fpm socket
+* added <em class="title-reference">zabbix\_web\_php\_fpm\_max\_requests</em>\, how many requests a worker will process before respawning
+* change in default user\, group and mode for zabbix\.conf\.php
+* removed <em class="title-reference">zabbix\_php\_fpm\_conf\_listen</em>\, didn\'t do anything useful
+* roles \- stop testing Debian 11 \(bullseye\) in CI\, as it is end of life and its security archive is no longer installable\. The roles still allow Debian 11\, but it is now untested\.
+* zabbix\_agent \- Add <code>zabbix\_agent\_log\_dir</code> to set the directory of the default log file \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1800](https\://github\.com/ansible\-collections/community\.zabbix/pull/1800)\)\.
+* zabbix\_agent \- Build the default <code>zabbix\_agent\_include\_dirs</code> from <code>zabbix\_agent\_conf\_dir</code> instead of hardcoding <code>/etc/zabbix</code> \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1800](https\://github\.com/ansible\-collections/community\.zabbix/pull/1800)\)\.
+* zabbix\_agent \- Configure the agent on macOS\. The role now templates the agent config\, creates the include dirs and installs a launch daemon\, instead of skipping the configure step \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1800](https\://github\.com/ansible\-collections/community\.zabbix/pull/1800)\)\.
+* zabbix\_agent \- On Intel Macs\, install the last published amd64 release instead of requiring <code>zabbix\_agent\_download\_url</code>\. It is installed from a tarball by default\; set <code>zabbix\_agent\_mac\_install\_type</code> to <code>pkg</code> to use the \.pkg \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1800](https\://github\.com/ansible\-collections/community\.zabbix/pull/1800)\)\.
+* zabbix\_agent \- On macOS\, download the arm64 package by default instead of amd64\. Zabbix no longer publishes the amd64 package for current releases\; set <code>zabbix\_agent\_download\_url</code> on Intel Macs \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1788](https\://github\.com/ansible\-collections/community\.zabbix/pull/1788)\)\.
+* zabbix\_agent \- On macOS\, look up <code>zabbix\_agent\_version\_long</code> from the Zabbix releases API when it is not set\, as on Windows \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1788](https\://github\.com/ansible\-collections/community\.zabbix/pull/1788)\)\.
+* zabbix\_agent \- Unify platform\-specific download variables into <code>zabbix\_agent\_download\_url</code> with platform\-computed defaults in <code>vars/Windows\.yml</code> and <code>vars/Darwin\.yml</code>\. The downloaded package is saved as <code>zabbix\_agent\_download\_filename</code> \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1788](https\://github\.com/ansible\-collections/community\.zabbix/pull/1788)\)\.
+* zabbix\_agent \- Warn when <code>zabbix\_win\_package</code>\, <code>zabbix\_win\_download\_url</code>\, <code>zabbix\_win\_download\_link</code> or <code>zabbix\_mac\_download\_url</code> are set\. They were removed in 4\.0\.0 and have been silently ignored since \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1788](https\://github\.com/ansible\-collections/community\.zabbix/pull/1788)\)\.
+* zabbix\_agent \- add support for Ubuntu 26 \(Resolute\)\, which only ships Zabbix 7\.0\, 7\.4 and 8\.0 repositories\.
+* zabbix\_agent \- added zabbix\_agent\_packages variable \(list\) to support installing agent2 plugin packages alongside the main agent package\; deprecated zabbix\_agent\_package \([https\://github\.com/ansible\-collections/community\.zabbix/issues/1091](https\://github\.com/ansible\-collections/community\.zabbix/issues/1091)\)\.
+* zabbix\_agent \- macOS hosts now link the <code>macOS by Zabbix agent</code> template by default instead of <code>Linux by Zabbix agent</code> \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1788](https\://github\.com/ansible\-collections/community\.zabbix/pull/1788)\)\.
+* zabbix\_javagateway role \- add support for Ubuntu 26\.04 with Zabbix 7\.0\, 7\.4 and 8\.0\.
+* zabbix\_proxy \- added support for MySQL 8\+ and new variables for configuring MySQL authentication plugins
+* zabbix\_proxy role \- <code>zabbix\_proxy\_tlsaccept</code> and <code>zabbix\_proxy\_tlsconnect</code> now default to <code>unencrypted</code> and are always written to the configuration file\. They take the configuration file values <code>unencrypted</code>\, <code>psk</code> and <code>cert</code>\; <code>no\_encryption</code> is still accepted and written as <code>unencrypted</code>\.
+* zabbix\_proxy role \- add support for Ubuntu 26\.04 with Zabbix 7\.0\, 7\.4 and 8\.0\.
+* zabbix\_server \- add <code>zabbix\_server\_mysql\_login\_unix\_socket</code> variable to support connecting to MySQL via Unix socket in the version check and schema import tasks\.
+* zabbix\_server \- added support for MySQL 8\+ and new variables for configuring MySQL authentication plugins
+* zabbix\_server role \- add support for Ubuntu 26\.04 with Zabbix 7\.0\, 7\.4 and 8\.0\.
+* zabbix\_web \- add <em class="title-reference">zabbix\_web\_custom\_zabbix\_conf\_php</em> variable to allow for the addition of custom raw PHP config in zabbix\.conf\.php
+* zabbix\_web role \- add support for Ubuntu 26\.04 with Zabbix 7\.0\, 7\.4 and 8\.0\.
+* zabbix\_web\_service role \- add support for Ubuntu 26\.04 with Zabbix 7\.0\, 7\.4 and 8\.0\.
+
+<a id="fortinet-fortimanager"></a>
+#### fortinet\.fortimanager
+
+* Added 26 new modules\.
+* Supported FortiManager schemas 8\.0\.1 and 8\.0\.2\.
+
+<a id="google-cloud"></a>
+#### google\.cloud
+
+* Added gcp\_storage\_signed\_url module \- generates a V4 signed URL for a GCS object\, so a party without any IAM access to the bucket can perform a single HTTP request against that object until the URL expires\. Supports signing via the IAM Credentials API \(<code>signBlob</code>\, using a service account other than the one running the module\) or locally via an HMAC key\, with no IAM API call and no <code>serviceAccountTokenCreator</code> grant required for the latter\.
+* audit \- added <code>tests/unit/audit/test\_event\_query\_contract\.py</code>\, which asserts the constraints the controller imposes on the query file \([https\://github\.com/ansible\-collections/google\.cloud/pull/781](https\://github\.com/ansible\-collections/google\.cloud/pull/781)\)\.
+* audit \- dropped the mappings for <code>gcp\_resource\_record\_set</code> and <code>gcp\_sourcerepo\_repository</code>\; neither module exists in this collection \([https\://github\.com/ansible\-collections/google\.cloud/pull/781](https\://github\.com/ansible\-collections/google\.cloud/pull/781)\)\.
+* event\_query \- the contract test now compiles every expression with <code>jq</code>\. Every other check in that file reads the query as text\, so all of them pass on an expression that cannot run\.
+* gcp\_networkconnectivity\_\* \- Add gcp\_networkconnectivity\_hub and gcp\_networkconnectivity\_spoke with accompanying \_info modules \([https\://github\.com/ansible\-collections/google\.cloud/pull/788](https\://github\.com/ansible\-collections/google\.cloud/pull/788)\)
+* gcp\_sql\_instance \- Add <code>edition</code> option to <code>settings</code> \(e\.g\.\, <code>ENTERPRISE</code>\, <code>ENTERPRISE\_PLUS</code>\) to allow specifying the Cloud SQL instance edition \([https\://github\.com/ansible\-collections/google\.cloud/pull/784](https\://github\.com/ansible\-collections/google\.cloud/pull/784)\)
+
+<a id="grafana-grafana"></a>
+#### grafana\.grafana
+
+* Add more configuration options by \@Luatan in [https\://github\.com/grafana/grafana\-ansible\-collection/pull/506](https\://github\.com/grafana/grafana\-ansible\-collection/pull/506)
+* cloud\_stack\: return stack connection details by \@j\-dumbell in [https\://github\.com/grafana/grafana\-ansible\-collection/pull/558](https\://github\.com/grafana/grafana\-ansible\-collection/pull/558)
+
+<a id="hitachivantara-vspone-block"></a>
+#### hitachivantara\.vspone\_block
+
+* Applied Ansible sanity compliance fixes required for Red Hat certification\.
+
+<a id="netapp-ontap-1"></a>
+#### netapp\.ontap
+
+* na\_ontap\_qtree \- Added REST only option <em class="title-reference">qos\_policy</em> and requires ONTAP 9\.8 or later\.
+* na\_ontap\_software\_update \- Updated examples\.
+* na\_ontap\_user \- New REST only option \'comment\' added to the module\.
+
+<a id="netbox-netbox"></a>
+#### netbox\.netbox
+
+* Raised the minimum supported ansible\-core version to 2\.16\.0 \(<code>requires\_ansible</code> in <code>meta/runtime\.yml</code>\)\. ansible\-core 2\.15 is end of life and no longer supported by Ansible Automation Platform\.
+
+<a id="telekom-mms-icinga-director"></a>
+#### telekom\_mms\.icinga\_director
+
+* fix\(role\)\: Fix loop variables\, hide secrets in output\, correct icinga\_job docs \([https\://github\.com/telekom\-mms/ansible\-collection\-icinga\-director/pull/340](https\://github\.com/telekom\-mms/ansible\-collection\-icinga\-director/pull/340)\)
+
+<a id="vmware-vmware"></a>
+#### vmware\.vmware
+
+* vm\_info \- Add option gather\_compute\_objects to collect cluster\, resource pool\, and ESXI host IDs
+* vm\_info \- Add option gather\_location\_objects to collect datacenter and folder IDs
+* vm\_info \- Dramatically improve execution time when gathering info about VMs\. Add additional option to skip identity API calls\, further improving performance\.
+* vm\_powerstate \- Make the datacenter parameter optional\, since it is not used in most cases
+
+<a id="breaking-changes--porting-guide"></a>
+### Breaking Changes / Porting Guide
+
+<a id="cisco-meraki-1"></a>
+#### cisco\.meraki
+
+* The minimum supported ansible\-core version is now 2\.16\.0 \(<em class="title-reference">requires\_ansible\: \'\>\=2\.16\.0\'</em> in meta/runtime\.yml\)\. ansible\-core 2\.15 is no longer supported by Ansible Automation Platform\.
+* networks\_wireless\_clients\_connection\_stats\_info \- Removed the <em class="title-reference">vlan</em> parameter\, which is no longer supported by the Dashboard API\.
+* networks\_wireless\_connection\_stats\_info \- Removed the <em class="title-reference">vlan</em> parameter\, which is no longer supported by the Dashboard API\.
+* networks\_wireless\_devices\_connection\_stats\_info \- Removed the <em class="title-reference">vlan</em> parameter\, which is no longer supported by the Dashboard API\.
+* networks\_wireless\_failed\_connections\_info \- Removed the <em class="title-reference">vlan</em> parameter\, which is no longer supported by the Dashboard API\.
+* networks\_wireless\_location\_scanning \- Removed the <em class="title-reference">ruleId</em> parameter\, which is no longer supported by the Dashboard API\.
+* organizations\_inventory\_onboarding\_cloud\_monitoring\_prepare \- Removed the module\; its endpoint \(createOrganizationInventoryOnboardingCloudMonitoringPrepare\) was removed from the Dashboard API\.
+* organizations\_sase\_sites\_attach \- Removed the <em class="title-reference">callback</em> parameter\, which is no longer supported by the Dashboard API\.
+
+<a id="deprecated-features"></a>
+### Deprecated Features
+
+<a id="community-general-1"></a>
+#### community\.general
+
+* xattr \- the states <code>read</code>\, <code>all</code>\, and <code>keys</code>\, and the default value <code>read</code> of the <code>state</code> option\, are deprecated and will be removed in community\.general 17\.0\.0\; use <code>community\.general\.xattr\_info</code> instead \([https\://github\.com/ansible\-collections/community\.general/issues/9317](https\://github\.com/ansible\-collections/community\.general/issues/9317)\, [https\://github\.com/ansible\-collections/community\.general/pull/13211](https\://github\.com/ansible\-collections/community\.general/pull/13211)\)\.
+
+<a id="community-zabbix-2"></a>
+#### community\.zabbix
+
+* zabbix\_agent \- Deprecated the platform\-specific download variables <code>zabbix\_agent\_win\_package</code>\, <code>zabbix\_agent\_win\_download\_url</code>\, <code>zabbix\_mac\_package</code> and <code>zabbix\_mac\_download\_link</code> in favor of <code>zabbix\_agent\_download\_url</code> \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1788](https\://github\.com/ansible\-collections/community\.zabbix/pull/1788)\)\.
+* zabbix\_agent \- <code>zabbix\_agent\_logfile</code> is deprecated in favor of <code>zabbix\_agent\_log\_file</code> \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1800](https\://github\.com/ansible\-collections/community\.zabbix/pull/1800)\)\.
+* zabbix\_agent\, zabbix\_javagateway\, zabbix\_proxy\, zabbix\_server and zabbix\_web roles \- <code>enable\_version\_check</code> is deprecated and will be removed in community\.zabbix 5\.0\.0\. Use the role\-specific <code>zabbix\_agent\_version\_check</code>\, <code>zabbix\_javagateway\_version\_check</code>\, <code>zabbix\_proxy\_version\_check</code>\, <code>zabbix\_server\_version\_check</code> or <code>zabbix\_web\_version\_check</code> instead \([https\://github\.com/ansible\-collections/community\.zabbix/issues/1755](https\://github\.com/ansible\-collections/community\.zabbix/issues/1755)\)\.
+
+<a id="vmware-vmware-rest"></a>
+#### vmware\.vmware\_rest
+
+* vcenter\_vm\_hardware \- the module has been deprecated in favor of <code>vmware\.vmware\.vm\_hardware\_version</code> and will be removed in vmware\.vmware\_rest 6\.0\.0\.
+* vcenter\_vm\_hardware\_info \- the module has been deprecated in favor of <code>vmware\.vmware\.vm\_hardware\_version\_info</code> and will be removed in vmware\.vmware\_rest 6\.0\.0\.
+
+<a id="security-fixes"></a>
+### Security Fixes
+
+<a id="ansible-core-2"></a>
+#### Ansible\-core
+
+* ansible\-galaxy collection install \- fix validating the collection name before using it to build the installation path\. \(CVE\-2026\-130644\)
+
+<a id="bugfixes"></a>
+### Bugfixes
+
+<a id="ansible-core-3"></a>
+#### Ansible\-core
+
+* ansible\-test \- Fix the <code>\-\-include</code> option for integration tests\. Previously this option accepted an argument but could be overridden by positional argument processing\. \([https\://github\.com/ansible/ansible/issues/87839](https\://github\.com/ansible/ansible/issues/87839)\)
+* password hashing \- correct the size of the <code>crypt\_data</code> structure passed to <code>crypt\_r</code>\, which was too small for the glibc definition and could allow the library to write past the end of the buffer\.
+
+<a id="amazon-aws-1"></a>
+#### amazon\.aws
+
+* module\_utils/acm \- fix <code>KeyError</code> when listing ACM certificates that have no <code>DomainName</code>\, for example a certificate imported without a valid domain name\. The certificate ARN is now used in error messages instead \([https\://github\.com/ansible\-collections/amazon\.aws/issues/2405](https\://github\.com/ansible\-collections/amazon\.aws/issues/2405)\)\.
+
+<a id="ansible-mariadb"></a>
+#### ansible\.mariadb
+
+* mariadb\_db \- mask login password in <code>executed\_commands</code> return value to prevent credential leakage in registered variables\.
+* mariadb\_replication \- mask primary password in <code>executed\_queries</code> return value to prevent credential leakage in registered variables\.
+* mariadb\_user \- handle updating existing users when the password\_lifetime attribute is missing from mysql\.global\_priv\.priv
+
+<a id="ansible-mysql"></a>
+#### ansible\.mysql
+
+* mysql\_db\, mysql\_replication \- mask passwords in return values \(<code>executed\_commands</code> and <code>queries</code>\) instead of relying on Ansible\'s <code>no\_log</code> masking \([https\://github\.com/ansible\-collections/ansible\.mariadb/pull/31](https\://github\.com/ansible\-collections/ansible\.mariadb/pull/31)\)\.
+* mysql\_info \- handled the server ID column spelling returned by MySQL\'s <code>SHOW REPLICAS</code> statement \([https\://github\.com/ansible\-collections/ansible\.mysql/issues/848](https\://github\.com/ansible\-collections/ansible\.mysql/issues/848)\)\.
+* mysql\_user\, mysql\_role \- column\-level privileges no longer add their privilege type to an earlier table\-level entry in <code>priv</code>\, which granted unrequested privileges such as <code>SELECT ON \*\.\*</code> \([https\://github\.com/ansible\-collections/ansible\.mysql/issues/860](https\://github\.com/ansible\-collections/ansible\.mysql/issues/860)\)\.
+
+<a id="ansible-netcommon-1"></a>
+#### ansible\.netcommon
+
+* Address ansible devel changes for loader\.py by creating init\.py for actions to prevent failures during collection loading\.
+* libssh connection plugin \- pass text paths to pylibssh SFTP operations so file transfers work with pylibssh versions that require string paths\.
+* network\_cli \- with <code>ssh\_type\=libssh</code>\, fail immediately with a clear error when the remote device closes the channel while waiting for a prompt \(for example due to a device\-side exec or idle timeout\, or right after login\)\, instead of polling the closed channel until <code>persistent\_command\_timeout</code> expires and reporting a misleading command timeout\. The closed connection is dropped so that the next task starts a fresh one \([https\://github\.com/ansible\-collections/ansible\.netcommon/pull/820](https\://github\.com/ansible\-collections/ansible\.netcommon/pull/820)\)\.
+
+<a id="cisco-ios-1"></a>
+#### cisco\.ios
+
+* Clean the init\.py files within monitor\_sessions module\_utils\. This removes the failures seen with empty\-init
+* cisco\.ios\.ios\_vlans \- Exclude reserved VLAN 1\,1002\-1005 for state overridden\.
+* ios\_bgp\_global \- <code>neighbors\.bmp\_activate</code> generated the incomplete <code>neighbor X bmp\-activate</code> command \(twice\) and never <code>all</code> or <code>server N</code>\; it now renders <code>bmp\-activate all</code> or <code>bmp\-activate server N \[server M \.\.\.\]</code>\.
+* ios\_bgp\_global \- deactivate a BMP server around a change of its address\, as IOS\-XE silently ignores an address change while the server is activated\.
+* ios\_bgp\_global \- gathered facts for BMP only returned the last <code>bmp server</code> number and dropped all server options because the sub\-mode lines were never parsed\; every server and its options are now returned as <code>bmp\.servers</code>\.
+* ios\_bgp\_global \- generate a valid <code>bmp server</code> configuration without relying on a trailing <code>exit\-bmp\-server\-mode</code> appended to the <code>address</code> line\, and make BMP server options idempotent for <code>merged</code>\, <code>replaced</code>\, <code>overridden</code> and <code>deleted</code>\.
+* ios\_bgp\_global \- peer\-group declaration lines are now parsed into facts\. With <code>replaced</code> or <code>overridden</code>\, set <code>peer\_group\_declaration\: true</code> on peer\-group entries before upgrading to preserve declarations\; otherwise the declaration and its member configuration are removed\.
+* ios\_bgp\_global \- reject carriage returns and line feeds in BMP server string options so they cannot add extra IOS configuration commands\.
+* ios\_bgp\_global and ios\_bgp\_address\_family \- honor an explicit false value for <code>bmp\_activate\.all</code> in merged state by removing an existing all\-server activation\.
+* ios\_bgp\_global\, ios\_bgp\_address\_family \- reject carriage returns and line feeds in BGP neighbor addresses before rendering CLI commands\.
+* ios\_bgp\_global\, ios\_bgp\_address\_family \- remove the existing <code>bmp\-activate</code> of a neighbor before applying a changed one\, as IOS\-XE silently ignores <code>bmp\-activate</code> on an already activated neighbor\, and apply it after the neighbor\'s <code>remote\-as</code> so it is not dropped for a neighbor that does not exist yet\.
+* ios\_interfaces \- Fixed overridden state emitting redundant \"shutdown\" commands for interfaces that are already shut down\, causing every playbook run to report changed regardless of actual device state\.
+* ios\_interfaces \- Fixed overridden state not deleting logical interfaces \(subinterfaces and VLAN interfaces\) that are absent from the desired config\; they are now removed with \"no interface \<name\>\" instead of only being unconfigured and shut down\.
+* ios\_l3\_interfaces \- fix <code>replaced</code> state to emit <code>no ip address</code> before <code>ip address</code> when changing an interface\'s IP\, preventing potential address removal when the same host IP moves between subnet masks on some IOS versions\.
+* ios\_vrf\_address\_family \- fix module not generating address\-family block when no sub\-configuration is present but the address\-family is absent from the device\.
+* ios\_vrf\_address\_family \- fix route\-targets being added on every run\, and not removed by state <code>replaced</code> or <code>overridden</code> when the address\-family has no <code>route\_target</code>\.
+* ios\_vrf\_address\_family \- fix state <code>deleted</code> sending <code>no no address\-family</code> and deleting the address\-families of VRFs which are not in the task\.
+* ios\_vrf\_address\_family \- treat an address\-family without <code>safi</code> as unicast\, so state <code>merged</code> no longer removes existing configuration for it and its options are idempotent\.
+* ios\_vrf\_global \- Fix <code>state\: replaced</code> failing to update the RD of an existing VRF on IOS\-XE\, which requires <code>no rd \<old\></code> before <code>rd \<new\></code>\. The module now emits the removal command first whenever the route distinguisher changes\, then configures route\-targets again because IOS\-XE deletes them with the RD\. The same re\-apply happens when <code>state\: replaced</code> removes the RD while route\-targets are still wanted\.
+* ios\_vrf\_global \- Fixed overridden state not deleting VRFs that are absent from the desired config\; they are now removed with \"no vrf definition \<name\>\" instead of only having their attributes stripped\.
+
+<a id="cisco-iosxr"></a>
+#### cisco\.iosxr
+
+* iosxr\_bgp\_neighbor\_address\_family \- fix <code>inheritance\_disable\: false</code> and <code>multipath\: false</code> generating the enable form of the command instead of the matching <code>no</code> form\.
+* iosxr\_bgp\_neighbor\_address\_family \- fix <code>next\_hop\_unchanged</code> rendering the two command forms concatenated \(<code>next\-hop\-unchangednext\-hop\-unchanged inheritance\-disable</code>\) when both <code>set</code> and <code>inheritance\_disable</code> were supplied\. <code>set</code> and <code>inheritance\_disable</code> select mutually exclusive forms of the same IOS\-XR command and are now declared as such for <code>next\_hop\_unchanged</code>\, matching every other option in this address family\.
+* iosxr\_bgp\_neighbor\_address\_family \- fix <code>state\: merged</code> with <code>set\: false</code> generating the enable command instead of the negation command\, leaving the device unchanged while reporting <code>changed\: true</code>\. Affects <code>aigp</code>\, <code>as\_override</code>\, <code>default\_originate</code>\, <code>next\_hop\_self</code>\, <code>next\_hop\_unchanged</code>\, <code>route\_reflector\_client</code>\, <code>send\_community\_ebgp</code>\, <code>send\_community\_gshut\_ebgp</code> and <code>send\_extended\_community\_ebgp</code>\.
+* iosxr\_bgp\_neighbor\_address\_family \- fix facts gathering for <code>next\_hop\_unchanged</code>\, which never reported <code>set\: true</code> because the parser template referenced the <code>next\_hop\_self</code> capture group\.
+
+<a id="cisco-meraki-2"></a>
+#### cisco\.meraki
+
+* README \- Removed the outdated <em class="title-reference">Ansible \>\= 2\.14</em> requirement and compatibility note \(the minimum is declared in meta/runtime\.yml\) and updated the requirements to Meraki Python SDK v4\.4\.0 or newer and Python 3\.11 or newer\.
+* cellular gateway\, campus gateway and wireless controller modules \- Fixed the SDK family names \(<em class="title-reference">cellulargateway</em>\, <em class="title-reference">cellular\_gateway</em>\, <em class="title-reference">campusgateway</em>\, <em class="title-reference">campus\_gateway</em>\, <em class="title-reference">wireless\_controller</em> to <em class="title-reference">cellularGateway</em>\, <em class="title-reference">campusGateway</em>\, <em class="title-reference">wirelessController</em>\)\. Every <em class="title-reference">networks\_cellular\_gateway\_\*</em>\, <em class="title-reference">organizations\_cellular\_gateway\_\*</em>\, <em class="title-reference">networks\_campus\_gateway\_\*</em>\, <em class="title-reference">organizations\_campus\_gateway\_\*</em> and <em class="title-reference">organizations\_wireless\_controller\_\*</em> module failed with an AttributeError before calling the API\.
+* devices\_live\_tools\_cable\_test\, devices\_live\_tools\_ping\, devices\_live\_tools\_ping\_device\, devices\_live\_tools\_ports\_cycle\, devices\_live\_tools\_routing\_table\_lookups\, devices\_live\_tools\_routing\_table\_summaries\, networks\_sensor\_alerts\_profiles\, organizations\_adaptive\_policy\_groups\, organizations\_adaptive\_policy\_policies\, organizations\_inventory\_devices\_swaps\_bulk\, organizations\_splash\_assets \- The lookup of an existing object by id omitted the required path parameter \(<em class="title-reference">serial</em>\, <em class="title-reference">networkId</em> or <em class="title-reference">organizationId</em>\)\, so it always failed silently and a new object was created on every run\.
+* doc\_fragments \- Corrected the module notes\, which referred to the Cisco DNAC SDK and <em class="title-reference">dnac\_</em> parameters instead of the Cisco Meraki SDK and <em class="title-reference">meraki\_</em> parameters\.
+* meraki\_action\_batch\, meraki\_syslog\, meraki\_webhook \- Fixed malformed DOCUMENTATION blocks \(option descriptions split across lines with invalid indentation\) that could not be parsed by ansible\-doc\.
+* networks\_sensor\_mqtt\_brokers \- The <em class="title-reference">mqttBrokerId</em> option was documented with an invalid <em class="title-reference">type\: null</em>\, which broke its documentation page\. It is now documented as <em class="title-reference">type\: str</em>\, matching the argument spec\.
+* networks\_vlan\_profiles \- The lookup by <em class="title-reference">iname</em> now sends the required <em class="title-reference">networkId</em>\, and <em class="title-reference">iname</em> \(the profile identifier\) takes precedence over the display <em class="title-reference">name</em> when finding an existing profile\.
+* networks\_vlan\_profiles\_info \- Fixed an AttributeError \(missing <em class="title-reference">get\_object</em> method\) when <em class="title-reference">iname</em> is provided\.
+* networks\_wireless\_ssids\, organizations\_appliance\_security\_httpsi\_certificates \- Fixed EXAMPLES that contained unterminated or generator\-placeholder certificate strings\.
+* organizations\_appliance\_routing\_vrfs\_settings\, organizations\_appliance\_security\_intrusion\, organizations\_appliance\_vpn\_site\_to\_site\_ipsec\_peers\_slas\, organizations\_appliance\_vpn\_third\_party\_vpn\_peers\, organizations\_branding\_policies\_priorities\, organizations\_login\_security\, organizations\_saml\, organizations\_wireless\_mqtt\_settings \- state\=present always failed with \"Object does not exists\, plugin only has update\" because the current settings were never read\; these organization\-wide singleton resources now use <em class="title-reference">organizationId</em> as their identifier\.
+* organizations\_appliance\_vpn\_third\_party\_vpn\_peers\, organizations\_appliance\_vpn\_third\_party\_vpn\_peers\_info \- Fixed the SDK method names \(<em class="title-reference">getOrganizationApplianceVpnThirdPartyVPNPeers</em>\, <em class="title-reference">updateOrganizationApplianceVpnThirdPartyVPNPeers</em>\)\; the previous <em class="title-reference">\.\.\.Vpnpeers</em> names do not exist in any SDK version\.
+
+<a id="community-dns"></a>
+#### community\.dns
+
+* Update Public Suffix List\.
+
+<a id="community-docker"></a>
+#### community\.docker
+
+* docker\_compose\_v2\_pull \- handle more old\-style status messages \([https\://github\.com/ansible\-collections/community\.docker/pull/1337](https\://github\.com/ansible\-collections/community\.docker/pull/1337)\)\.
+* docker\_compose\_v2\_run \- make <code>interactive\=false</code> work \([https\://github\.com/ansible\-collections/community\.docker/issues/1324](https\://github\.com/ansible\-collections/community\.docker/issues/1324)\, [https\://github\.com/ansible\-collections/community\.docker/pull/1333](https\://github\.com/ansible\-collections/community\.docker/pull/1333)\)\.
+
+<a id="community-general-2"></a>
+#### community\.general
+
+* archive \- fix crash on Python 3\.15 when <code>format\=bz2</code> and the destination already exists \([https\://github\.com/ansible\-collections/community\.general/issues/13319](https\://github\.com/ansible\-collections/community\.general/issues/13319)\, [https\://github\.com/ansible\-collections/community\.general/pull/13334](https\://github\.com/ansible\-collections/community\.general/pull/13334)\)\.
+* btrfs\_subvolume \- report the actual error instead of an <code>AttributeError</code> when the target filesystem cannot be found or is not mounted \([https\://github\.com/ansible\-collections/community\.general/issues/7098](https\://github\.com/ansible\-collections/community\.general/issues/7098)\, [https\://github\.com/ansible\-collections/community\.general/pull/13305](https\://github\.com/ansible\-collections/community\.general/pull/13305)\)\.
+* cloudflare\_dns \- fix creating and removing null MX records \([https\://github\.com/ansible\-collections/community\.general/issues/4143](https\://github\.com/ansible\-collections/community\.general/issues/4143)\, [https\://github\.com/ansible\-collections/community\.general/pull/13389](https\://github\.com/ansible\-collections/community\.general/pull/13389)\)\.
+* counter\_enabled callback plugin \- do not display a task counter that is higher than the task total \([https\://github\.com/ansible\-collections/community\.general/issues/4053](https\://github\.com/ansible\-collections/community\.general/issues/4053)\, [https\://github\.com/ansible\-collections/community\.general/pull/13241](https\://github\.com/ansible\-collections/community\.general/pull/13241)\)\.
+* counter\_enabled callback plugin \- fix task argument formatting in task banners when <code>display\_args\_to\_stdout</code> is enabled \([https\://github\.com/ansible\-collections/community\.general/pull/13426](https\://github\.com/ansible\-collections/community\.general/pull/13426)\)\.
+* crypttab \- mark the <code>password</code> path option as <code>no\_log\=False</code> so that Ansible no longer emits the \"Module did not set no\_log for password\" warning \([https\://github\.com/ansible\-collections/community\.general/pull/13382](https\://github\.com/ansible\-collections/community\.general/pull/13382)\)\.
+* django\_manage \- report validation errors for empty or malformed commands and incompatible options on custom commands \([https\://github\.com/ansible\-collections/community\.general/pull/13381](https\://github\.com/ansible\-collections/community\.general/pull/13381)\)\.
+* ini\_file \- fix <code>exclusive\=true</code> having no effect when setting a value with <code>allow\_no\_value\=true</code> \([https\://github\.com/ansible\-collections/community\.general/issues/6173](https\://github\.com/ansible\-collections/community\.general/issues/6173)\, [https\://github\.com/ansible\-collections/community\.general/pull/13244](https\://github\.com/ansible\-collections/community\.general/pull/13244)\)\.
+* listen\_ports\_facts \- fix missing PID and process name when the <code>netstat</code> program name contains spaces \([https\://github\.com/ansible\-collections/community\.general/issues/5109](https\://github\.com/ansible\-collections/community\.general/issues/5109)\, [https\://github\.com/ansible\-collections/community\.general/pull/13407](https\://github\.com/ansible\-collections/community\.general/pull/13407)\)\.
+* lvol \- fix shrinking a logical volume when <code>pvs</code> is set \([https\://github\.com/ansible\-collections/community\.general/issues/3320](https\://github\.com/ansible\-collections/community\.general/issues/3320)\, [https\://github\.com/ansible\-collections/community\.general/pull/13377](https\://github\.com/ansible\-collections/community\.general/pull/13377)\)\.
+* nmcli \- fix idempotency for bridge connections with STP disabled \([https\://github\.com/ansible\-collections/community\.general/issues/3216](https\://github\.com/ansible\-collections/community\.general/issues/3216)\, [https\://github\.com/ansible\-collections/community\.general/pull/13344](https\://github\.com/ansible\-collections/community\.general/pull/13344)\)\.
+* nmcli \- fix idempotency of the <code>table</code> option for VRF connections \([https\://github\.com/ansible\-collections/community\.general/issues/9989](https\://github\.com/ansible\-collections/community\.general/issues/9989)\, [https\://github\.com/ansible\-collections/community\.general/pull/13259](https\://github\.com/ansible\-collections/community\.general/pull/13259)\)\.
+* nmcli \- leave the interface name unset when <code>ifname</code> is set to <code>\*</code>\, instead of using <code>\*</code> as the interface name \([https\://github\.com/ansible\-collections/community\.general/issues/5284](https\://github\.com/ansible\-collections/community\.general/issues/5284)\, [https\://github\.com/ansible\-collections/community\.general/pull/13411](https\://github\.com/ansible\-collections/community\.general/pull/13411)\)\.
+* nmcli \- report the error from <code>nmcli</code> when creating a connection fails\, instead of an unrelated error about an unknown connection \([https\://github\.com/ansible\-collections/community\.general/issues/10015](https\://github\.com/ansible\-collections/community\.general/issues/10015)\, [https\://github\.com/ansible\-collections/community\.general/pull/13264](https\://github\.com/ansible\-collections/community\.general/pull/13264)\)\.
+* opkg \- fix the failure to install a package with the <code>NAME\=VERSION</code> syntax when <code>opkg list\-installed</code> prints only the name and the version of the package \([https\://github\.com/ansible\-collections/community\.general/issues/8706](https\://github\.com/ansible\-collections/community\.general/issues/8706)\, [https\://github\.com/ansible\-collections/community\.general/pull/13258](https\://github\.com/ansible\-collections/community\.general/pull/13258)\)\.
+* packer \- place build options before the template path and include the template path in check\-mode validation commands \([https\://github\.com/ansible\-collections/community\.general/pull/13229](https\://github\.com/ansible\-collections/community\.general/pull/13229)\)\.
+* parted \- fix idempotency when resizing partitions with <code>resize\=true</code> \([https\://github\.com/ansible\-collections/community\.general/issues/3236](https\://github\.com/ansible\-collections/community\.general/issues/3236)\, [https\://github\.com/ansible\-collections/community\.general/pull/13345](https\://github\.com/ansible\-collections/community\.general/pull/13345)\)\.
+* parted \- warn when the number assigned to a new partition differs from <code>number</code> \([https\://github\.com/ansible\-collections/community\.general/issues/5090](https\://github\.com/ansible\-collections/community\.general/issues/5090)\, [https\://github\.com/ansible\-collections/community\.general/pull/13408](https\://github\.com/ansible\-collections/community\.general/pull/13408)\)\.
+* pnpm \- do not report changes when all packages from <code>package\.json</code> are already installed \([https\://github\.com/ansible\-collections/community\.general/issues/9938](https\://github\.com/ansible\-collections/community\.general/issues/9938)\, [https\://github\.com/ansible\-collections/community\.general/pull/13142](https\://github\.com/ansible\-collections/community\.general/pull/13142)\)\.
+* redis\_data \- fix the module always reporting a change and rewriting the key\, even when the key already has the requested value\. As a result\, the TTL of such a key is no longer removed when <code>keep\_ttl</code> is not set\. <code>old\_value</code> is now always returned as text \([https\://github\.com/ansible\-collections/community\.general/issues/13243](https\://github\.com/ansible\-collections/community\.general/issues/13243)\, [https\://github\.com/ansible\-collections/community\.general/pull/13306](https\://github\.com/ansible\-collections/community\.general/pull/13306)\)\.
+* redis\_data \- report <code>changed\=true</code> in check mode when the module would set or delete the key\, and fail in check mode like a real run when <code>non\_existing</code> or <code>existing</code> prevents setting the key \([https\://github\.com/ansible\-collections/community\.general/pull/13346](https\://github\.com/ansible\-collections/community\.general/pull/13346)\)\.
+* scaleway\_compute \- fix failure when <code>public\_ip</code> is set to a flexible IP ID\, and attach that IP to the created server \([https\://github\.com/ansible\-collections/community\.general/issues/11408](https\://github\.com/ansible\-collections/community\.general/issues/11408)\, [https\://github\.com/ansible\-collections/community\.general/pull/13261](https\://github\.com/ansible\-collections/community\.general/pull/13261)\)\.
+* scaleway\_organization\_info \- fix listing organizations\, and return only the ID of each organization \([https\://github\.com/ansible\-collections/community\.general/issues/3782](https\://github\.com/ansible\-collections/community\.general/issues/3782)\, [https\://github\.com/ansible\-collections/community\.general/pull/13314](https\://github\.com/ansible\-collections/community\.general/pull/13314)\)\.
+* terraform \- report replacements of resources with <code>create\_before\_destroy</code> as changes in check and diff mode \([https\://github\.com/ansible\-collections/community\.general/pull/13343](https\://github\.com/ansible\-collections/community\.general/pull/13343)\)\.
+* urpmi \- fix installation of packages caused by trying to concatenate a list with a string \([https\://github\.com/ansible\-collections/community\.general/pull/13231](https\://github\.com/ansible\-collections/community\.general/pull/13231)\)\.
+* wakeonlan \- send a standard 102 byte magic packet with 16 repetitions of the MAC address instead of 20\, so devices that check the packet length wake up \([https\://github\.com/ansible\-collections/community\.general/issues/11648](https\://github\.com/ansible\-collections/community\.general/issues/11648)\, [https\://github\.com/ansible\-collections/community\.general/pull/13246](https\://github\.com/ansible\-collections/community\.general/pull/13246)\)\.
+* zypper\_repository \- recognize an existing repository by a URL with an empty host or a different trailing slash\, and with <code>state\=absent</code> remove every repository found instead of the given name \([https\://github\.com/ansible\-collections/community\.general/pull/13304](https\://github\.com/ansible\-collections/community\.general/pull/13304)\)\.
+* zypper\_repository\_info \- report a missing <code>xml\.dom\.minidom</code> library with the standard message instead of failing with <code>NameError</code> \([https\://github\.com/ansible\-collections/community\.general/pull/13260](https\://github\.com/ansible\-collections/community\.general/pull/13260)\)\.
+
+<a id="community-postgresql"></a>
+#### community\.postgresql
+
+* postgresql\_alter\_system \- compare boolean values in every spelling PostgreSQL accepts\, such as <code>true</code>\, <code>yes</code> or <code>1</code>\, and enum values case\-insensitively\, so setting the same value again in another spelling or case\, such as <code>WARNING</code> for <code>log\_min\_messages</code>\, no longer reports a change \([https\://github\.com/ansible\-collections/community\.postgresql/pull/998](https\://github\.com/ansible\-collections/community\.postgresql/pull/998)\)\.
+* postgresql\_alter\_system \- compare the desired value with the value pending in the configuration files when a parameter waits for a restart\, so running the same task again no longer reports a change \([https\://github\.com/ansible\-collections/community\.postgresql/issues/597](https\://github\.com/ansible\-collections/community\.postgresql/issues/597)\)\.
+* postgresql\_alter\_system \- compare values of parameters of type real as floating point numbers with the 6 significant digits shown by <code>pg\_settings</code>\. Values such as <code>1\.0</code> failed with <code>cannot be converted to int</code>\, and so did every run for a parameter whose current value is shown in scientific notation\, such as <code>1e\-05</code>\. Parameters of type real with a time unit\, such as <code>vacuum\_cost\_delay</code>\, accept fractional values too \([https\://github\.com/ansible\-collections/community\.postgresql/pull/997](https\://github\.com/ansible\-collections/community\.postgresql/pull/997)\)\.
+* postgresql\_alter\_system \- treat <code>output\_plugin\_libraries</code> \(PostgreSQL 14\.24\, 15\.19\, 16\.15\, 17\.11\, 18\.6 and later\) and <code>oauth\_validator\_libraries</code> \(PostgreSQL 18\+\) as GUC\_LIST\_QUOTE list parameters\, so setting the same list again no longer reports a change \([https\://github\.com/ansible\-collections/community\.postgresql/pull/996](https\://github\.com/ansible\-collections/community\.postgresql/pull/996)\)\.
+* postgresql\_alter\_system \- when a parameter is set for the role or the database the module connects to \(<code>ALTER ROLE/DATABASE \.\.\. SET</code>\)\, for all roles \(<code>ALTER ROLE ALL \.\.\. SET</code>\)\, for the connection or for the session\, compare the desired value with the value in the configuration files instead of the session value shown by <code>pg\_settings</code>\. Previously the module could report no change and leave the server configuration untouched \([https\://github\.com/ansible\-collections/community\.postgresql/pull/999](https\://github\.com/ansible\-collections/community\.postgresql/pull/999)\)\.
+* postgresql\_db \- when restoring a compressed dump\, report the error of <code>psql</code> or <code>pg\_restore</code> if it fails\. Before\, a restore program that exited early \(for example on an unknown option in <code>target\_opts</code> or a failed login\) made the decompressor die of <code>SIGPIPE</code>\, and the module returned <code>rc\=\-13</code> with an empty message \([https\://github\.com/ansible\-collections/community\.postgresql/issues/916](https\://github\.com/ansible\-collections/community\.postgresql/issues/916)\)\.
+* postgresql\_privs \- fixed revocation of default privileges to respect the requested <code>privs</code> and <code>objs</code> when <code>state\: absent</code> is used \([https\://github\.com/ansible\-collections/community\.postgresql/issues/582](https\://github\.com/ansible\-collections/community\.postgresql/issues/582)\)\. To retain the previous behavior of revoking all default privileges on TABLES\, FUNCTIONS\, SEQUENCES and TYPES\, use <code>objs\: ALL\_DEFAULT</code> with <code>privs\: ALL</code>\.
+* postgresql\_publication \- fix change detection for publish\_via\_partition\_root \([https\://github\.com/ansible\-collections/community\.postgresql/pull/984](https\://github\.com/ansible\-collections/community\.postgresql/pull/984)\)
+* postgresql\_query\, postgresql\_script \- when a list of strings is passed in <code>positional\_args</code> or <code>named\_args</code>\, quote its elements as PostgreSQL array elements instead of passing Python\'s single quotes as part of each element \([https\://github\.com/ansible\-collections/community\.postgresql/issues/411](https\://github\.com/ansible\-collections/community\.postgresql/issues/411)\)\.
+* postgresql\_query\, postgresql\_script \- when a list passed in <code>positional\_args</code> or <code>named\_args</code> contains <code>None</code>\, send that element as SQL <code>NULL</code> instead of the text <code>None</code>\, which was stored as a string in a text array and failed for other array types such as <code>int\[\]</code>\.
+
+<a id="community-zabbix-3"></a>
+#### community\.zabbix
+
+* zabbix\_agent \- Fix the macOS package version check\, which compared against the undefined <code>zabbix\_version\_long</code> instead of <code>zabbix\_agent\_version\_long</code> \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1788](https\://github\.com/ansible\-collections/community\.zabbix/pull/1788)\)\.
+* zabbix\_agent \- Fix the role failing on macOS when loading OS\-specific variables\, as <code>vars/Darwin\.yml</code> did not exist \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1788](https\://github\.com/ansible\-collections/community\.zabbix/pull/1788)\)\.
+* zabbix\_agent \- On Windows\, load config files from the MSI\'s <code>zabbix\_agentd\.d</code> include dir\. The role pointed <code>Include</code> at <code>zabbix\_agent\.d</code>\, which the MSI doesn\'t create\, with a forward\-slash wildcard the Windows agent never matched\, so files in the include dir were ignored\. <code>Include</code> and <code>LogFile</code> paths are now written with backslashes \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1800](https\://github\.com/ansible\-collections/community\.zabbix/pull/1800)\)\.
+* zabbix\_agent \- On macOS\, restart the agent through its launchd label <code>com\.zabbix\.zabbix\_agentd</code>\. The handler kickstarted a label that didn\'t exist \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1800](https\://github\.com/ansible\-collections/community\.zabbix/pull/1800)\)\.
+* zabbix\_agent \- fix Windows agent <code>Include</code> paths in <code>zabbix\_agent2\.conf</code> reverting to Linux defaults \(<code>/etc/zabbix/zabbix\_agent2\.d</code>\)\; <code>\_zabbix\_agent\_include\_dirs</code> referenced the now\-deprecated <code>zabbix\_agent\_win\_install\_dir\_conf</code> without a fallback\, which made it evaluate as undefined and <code>default\(\_includes\)</code> fall through to the Linux paths\. Same regression as previously reported in [https\://github\.com/ansible\-collections/community\.zabbix/issues/1378](https\://github\.com/ansible\-collections/community\.zabbix/issues/1378) and [https\://github\.com/ansible\-collections/community\.zabbix/issues/1580](https\://github\.com/ansible\-collections/community\.zabbix/issues/1580) \([https\://github\.com/ansible\-collections/community\.zabbix/issues/1717](https\://github\.com/ansible\-collections/community\.zabbix/issues/1717)\)\.
+* zabbix\_agent \- fix Windows agent installation hanging indefinitely when MSI public properties contain spaces\; switch <code>win\_command</code> from <code>argv\:</code> to <code>cmd\:</code> form so values can use the <code>PROPERTY\=\"value\"</code> quoting msiexec requires \([https\://github\.com/ansible\-collections/community\.zabbix/issues/1717](https\://github\.com/ansible\-collections/community\.zabbix/issues/1717)\)\.
+* zabbix\_agent \- fix <em class="title-reference">zabbix\-agent\.service</em> deactivation task when the service has a <em class="title-reference">not\-found</em> systemd status \([https\://github\.com/ansible\-collections/community\.zabbix/issues/1742](https\://github\.com/ansible\-collections/community\.zabbix/issues/1742)\)\.
+* zabbix\_agent \- fix host creation through the API failing with <code>\'dict object\' has no attribute \'psk\,unencrypted\'</code> when <code>zabbix\_agent\_tlspsk\_auto</code> is enabled or <code>zabbix\_agent\_tlsaccept</code> lists several connection types\. The values are now combined into the <code>tls\_accept</code> bitmask \([https\://github\.com/ansible\-collections/community\.zabbix/issues/1654](https\://github\.com/ansible\-collections/community\.zabbix/issues/1654)\)\.
+* zabbix\_agent \- only write <code>TLSAccept</code> when <code>zabbix\_agent\_tlsaccept</code> is defined\. The template checked <code>zabbix\_agent\_tlsconnect</code> instead\, so <code>TLSAccept</code> was commented out when only <code>zabbix\_agent\_tlsaccept</code> was set\, and written empty when only <code>zabbix\_agent\_tlsconnect</code> was set \([https\://github\.com/ansible\-collections/community\.zabbix/issues/1338](https\://github\.com/ansible\-collections/community\.zabbix/issues/1338)\)\.
+* zabbix\_agent\, zabbix\_javagateway\, zabbix\_proxy\, zabbix\_server and zabbix\_web roles \- <code>enable\_version\_check</code> is honoured again\. It was renamed to <code>zabbix\_\<role\>\_version\_check</code> in 4\.0\.0 without notice\, so setting it had no effect\. The role\-specific variables now default to <code>enable\_version\_check</code> when it is set \([https\://github\.com/ansible\-collections/community\.zabbix/issues/1755](https\://github\.com/ansible\-collections/community\.zabbix/issues/1755)\)\.
+* zabbix\_agent\, zabbix\_proxy\, zabbix\_server roles \- install <code>selinux\-policy\-epel</code> on EL10\, where the zabbix SELinux module \(providing <code>zabbix\_can\_network</code> and <code>zabbix\_run\_sudo</code>\) moved out of <code>selinux\-policy</code> \([https\://github\.com/ansible\-collections/community\.zabbix/issues/1645](https\://github\.com/ansible\-collections/community\.zabbix/issues/1645)\)\.
+* zabbix\_configuration \- Fix configuration module to import host and some resource
+* zabbix\_javagateway\, zabbix\_proxy and zabbix\_web roles \- the documentation now names the role\-specific <code>zabbix\_\<role\>\_version\_check</code> variable instead of <code>enable\_version\_check</code> \([https\://github\.com/ansible\-collections/community\.zabbix/issues/1755](https\://github\.com/ansible\-collections/community\.zabbix/issues/1755)\)\.
+* zabbix\_proxy role \- fix the supported\-versions lookup\, which silently defaulted to 7\.4 on every OS when <code>zabbix\_proxy\_version</code> was unset \([https\://github\.com/ansible\-collections/community\.zabbix/pull/1785](https\://github\.com/ansible\-collections/community\.zabbix/pull/1785)\)\.
+* zabbix\_repo role \- load the OS\-specific variables with an explicit <code>first\_found</code> lookup whose search path is pinned to the role\'s <code>vars/</code> directory\. The previous bare <code>with\_first\_found</code> relied on the lookup\'s default search path covering <code>vars/</code>\, which breaks on ansible\-core 2\.20\+ when <code>ansible\_search\_path</code> is set \(it then takes precedence over <code>role\_path</code> and no longer includes <code>vars/</code>\)\; combined with the ansible\-core 2\.17\+ change that makes <code>first\_found</code> raise instead of returning an empty list\, the role aborted with \"No file was found\" before configuring any repository \([https\://github\.com/ansible\-collections/community\.zabbix/issues/1754](https\://github\.com/ansible\-collections/community\.zabbix/issues/1754)\)\.
+* zabbix\_server \- convert <code>zabbix\_server\_database\_creation</code> to a boolean in PostgreSQL tasks\, matching MySQL behavior and correctly handling string values such as <code>\"false\"</code> \([https\://github\.com/ansible\-collections/community\.zabbix/issues/1779](https\://github\.com/ansible\-collections/community\.zabbix/issues/1779)\)\.
+* zabbix\_web \- nginx vhost template now selects HTTP/2 syntax based on the installed Nginx version\.
+
+<a id="google-cloud-1"></a>
+#### google\.cloud
+
+* ansible\-mmv1\(templates\) \- Reverted to a 3\-way boolean check for custom diff logic\, this way you can force a custom diff when the values aren\'t actually different
+* ansible\-mmv1\(templates\) \- The DOCUMENTATION block was incorrectly printing <em class="title-reference">short\_description</em> at the end of the block because of alphabetical order \(bug \- [https\://github\.com/ansible\-collections/google\.cloud/issues/789](https\://github\.com/ansible\-collections/google\.cloud/issues/789)\, fix \- [https\://github\.com/thekad/ansible\-mmv1/commit/993cb04be0c6567d2846ce473e78769a696c536f](https\://github\.com/thekad/ansible\-mmv1/commit/993cb04be0c6567d2846ce473e78769a696c536f)\)
+* ansible\-mmv1\(templates\) \- The RETURNS block was showing incomplete output \(fix \- [https\://github\.com/thekad/ansible\-mmv1/commit/54a04c5d75ca09e1bb75f0d4766347373bfc22ef](https\://github\.com/thekad/ansible\-mmv1/commit/54a04c5d75ca09e1bb75f0d4766347373bfc22ef)\)
+* audit \- <code>device\_type</code> was looked up by the resource <code>kind</code>\, which no module\'s <code>response\_to\_hash\(\)</code> returns\, so every resource would have been labelled <code>missing</code>\. Each module now carries its resource type literally \([https\://github\.com/ansible\-collections/google\.cloud/pull/781](https\://github\.com/ansible\-collections/google\.cloud/pull/781)\)\.
+* audit \- <code>gcp\_container\_cluster</code> and <code>gcp\_container\_node\_pool</code> were keyed on <code>\.name</code>\, which the GKE API returns as the short name only\. Same\-named node pools in different clusters\, and same\-named clusters in different projects or locations\, collapsed into a single indirect node\; because the controller requires <code>name</code> to be unique within a job\, a job touching two of them lost every audit record it produced\. Both now key on the full resource identity \(<code>\.id</code>/<code>\.selfLink</code>\) \([https\://github\.com/ansible\-collections/google\.cloud/pull/781](https\://github\.com/ansible\-collections/google\.cloud/pull/781)\)\.
+* audit \- <code>gcp\_dns\_resource\_record\_set</code> guarded only <code>\.name</code>\, so a result carrying no <code>\.type</code> emitted the identifier <code>\"\<name\>/null\"</code> \-\- <code>null \| tostring</code> is the string <code>\"null\"</code>\, not null \-\- and every such record in a job collided on the same identifier\. <code>\.type</code> is now guarded as well \([https\://github\.com/ansible\-collections/google\.cloud/pull/781](https\://github\.com/ansible\-collections/google\.cloud/pull/781)\)\.
+* audit \- <code>gcp\_dns\_resource\_record\_set</code> was identified by name alone\; an A record and a TXT record on the same name are two resources and were collapsed into one \([https\://github\.com/ansible\-collections/google\.cloud/pull/781](https\://github\.com/ansible\-collections/google\.cloud/pull/781)\)\.
+* audit \- <code>name</code> was part of <code>canonical\_facts</code>\, which is the only key the controller deduplicates on\, so a renamed resource counted twice \([https\://github\.com/ansible\-collections/google\.cloud/pull/781](https\://github\.com/ansible\-collections/google\.cloud/pull/781)\)\.
+* audit \- the identifier fell back to <code>etag</code> when a module returned no <code>id</code>\. <code>etag</code> changes on every mutation\, so <code>gcp\_filestore\_instance</code> \-\- the only module in the collection that returns no <code>id</code> \-\- counted the same resource again each time it was modified \([https\://github\.com/ansible\-collections/google\.cloud/pull/781](https\://github\.com/ansible\-collections/google\.cloud/pull/781)\)\.
+* audit \- the indirect node counting query was shipped as <code>extensions/audit/taxonomy\.jq</code>\. The Automation Platform controller only reads <code>extensions/audit/event\_query\.yml</code>\, so the file was never loaded and this collection reported no indirect nodes at all\. It is now <code>extensions/audit/event\_query\.yml</code> \([https\://github\.com/ansible\-collections/google\.cloud/pull/781](https\://github\.com/ansible\-collections/google\.cloud/pull/781)\)\.
+* audit \- the query iterated the module result with <code>\.\[\]</code> and called <code>has\(\"results\"\)</code> on each value\, which raises <code>Cannot check whether boolean has a string key</code> on the <code>changed</code> key that every module returns\. The controller catches jq errors and discards the whole event\, so the query could not have emitted a record even if it had been loaded \([https\://github\.com/ansible\-collections/google\.cloud/pull/781](https\://github\.com/ansible\-collections/google\.cloud/pull/781)\)\.
+* audit \- the query selected resources with <code>select\(\$data\.action \| in\(\$actions\)\)</code>\, but the controller passes jq only the module result and no module in this collection returns its own name\, so nothing was ever selected\. Each module now has its own entry keyed by FQCN \([https\://github\.com/ansible\-collections/google\.cloud/pull/781](https\://github\.com/ansible\-collections/google\.cloud/pull/781)\)\.
+* event\_query \- the two Pub/Sub queries emitted <code>infra\_bucket</code> <code>app\_integration\_messaging</code>\, which is not one of the nine values the Normalized Resource Taxonomy defines\. Those nodes bucketed into a category nothing downstream aggregates\. Corrected to <code>devops\_app\_integration</code>\.
+* gcp\_utils\, inventory/gcp\_compute\, gcp\_iam\_service\_account\_key \- Replaced deprecated <em class="title-reference">ansible\.module\_utils\.\_text</em> imports with <em class="title-reference">ansible\.module\_utils\.common\.text\.converters</em>
+
+<a id="grafana-grafana-1"></a>
+#### grafana\.grafana
+
+* Corrects usage of regex\_replace on a list by \@mtraynham in [https\://github\.com/grafana/grafana\-ansible\-collection/pull/439](https\://github\.com/grafana/grafana\-ansible\-collection/pull/439)
+* Skip firewalld rule removal when service is inactive by \@elminster\-aom in [https\://github\.com/grafana/grafana\-ansible\-collection/pull/539](https\://github\.com/grafana/grafana\-ansible\-collection/pull/539)
+
+<a id="hitachivantara-vspone-block-1"></a>
+#### hitachivantara\.vspone\_block
+
+* Fixed locked GAD secondary\-volume cleanup causing \"No free LDEV\" errors on recreation\.
+* Removed stale HTTP\-client and duplicate license\-management and event\-log model files from the public collection to align its runtime source with the internal 4\.9\.1 baseline\.
+* Removed the malformed sanity ignore file instead of suppressing boilerplate checks\.
+* Removed the unused legacy exception helper and its logging method\, eliminating a stale dependency already missing from the internal source\. Standard exception logging is unchanged\.
+
+<a id="lowlydba-sqlserver"></a>
+#### lowlydba\.sqlserver
+
+* Correct module option descriptions and related documentation typos\.
+* agent\_job\, agent\_job\_step \- fixed <code>state\=absent</code> returning <code>data</code> as a list instead of a single object on some dbatools versions\, which broke templating on the removed job/step\'s properties \(e\.g\. <code>result\.data\.ComputerName</code>\)\.
+* database \- Report a successful change when removing an existing database in check mode\.
+* rg\_workload\_group \- Keep repeated removals of an absent workload group idempotent\.
+
+<a id="netapp-ontap-2"></a>
+#### netapp\.ontap
+
+* na\_ontap\_broadcast\_domain \- fixed error for missing mtu for create operation\.
+* na\_ontap\_service\_processor\_network \- Fixed issue with changing Service Processor IPv4 address when IPv6 is disabled\.
+* na\_ontap\_service\_processor\_network \- Fixed issue with modify when <em class="title-reference">is\_enabled</em> is not set\.
+
+<a id="netapp-eseries-santricity"></a>
+#### netapp\_eseries\.santricity
+
+* netapp\_e\_\* modules \- Fix invalid <code>extends\_documentation\_fragment</code> references\, which pointed to <code>netapp\_eseries\.santricity\.santricity\.netapp\.eseries</code> instead of <code>netapp\_eseries\.santricity\.netapp\.eseries</code>\.
+
+<a id="telekom-mms-icinga-director-1"></a>
+#### telekom\_mms\.icinga\_director
+
+* add icinga\_dependency\_\* to action\_group \([https\://github\.com/telekom\-mms/ansible\-collection\-icinga\-director/pull/339](https\://github\.com/telekom\-mms/ansible\-collection\-icinga\-director/pull/339)\)
+
+<a id="vmware-vmware-1"></a>
+#### vmware\.vmware
+
+* Add folder\_info module to vmware module defaults group\.
+
+<a id="vmware-vmware-rest-1"></a>
+#### vmware\.vmware\_rest
+
+* Fix optional REST logging by retaining the request method and URL on responses\.
+
+<a id="known-issues"></a>
+### Known Issues
+
+<a id="cisco-meraki-3"></a>
+#### cisco\.meraki
+
+* devices\_certificates\_revoke\, devices\_live\_tools\_route\_details\, devices\_live\_tools\_route\_details\_info\, organizations\_assurance\_wireless\_experience\_successful\_connections\_by\_network\_info\, organizations\_certificates\_authorities\, organizations\_certificates\_authorities\_info\, organizations\_certificates\_authorities\_jobs\_info\, organizations\_certificates\_authorities\_revoke\, organizations\_certificates\_revocation\_lists\_info\, organizations\_devices\_certificates\_info \- These endpoints were added in Dashboard API v1\.76\.0 and are not yet available in any released Meraki Python SDK \(the latest\, 4\.7\.0\, covers API v1\.75\.1\)\. The modules fail until an SDK release that includes them is installed\.
+* organizations\_inventory\_onboarding\_cloud\_monitoring\_export\_events\, organizations\_inventory\_onboarding\_cloud\_monitoring\_imports\, organizations\_inventory\_onboarding\_cloud\_monitoring\_imports\_info\, organizations\_inventory\_onboarding\_cloud\_monitoring\_networks\_info\, organizations\_sase\_connectors\_batch\_create \- The corresponding endpoints were removed from the Dashboard API \(present in v1\.69\.0\, absent since v1\.72\.0\)\, so these modules can no longer succeed\.
+
+<a id="new-modules"></a>
+### New Modules
+
+<a id="cisco-ios-2"></a>
+#### cisco\.ios
+
+* cisco\.ios\.ios\_flow\_monitor\_global \- Resource module to configure Flexible NetFlow on Cisco IOS XE\.
+* cisco\.ios\.ios\_flow\_monitor\_interfaces \- Resource module to configure per\-interface flow monitor assignments on Cisco IOS XE\.
+* cisco\.ios\.ios\_monitor\_sessions \- Resource module to configure SPAN monitor sessions\.
+
+<a id="community-general-3"></a>
+#### community\.general
+
+* community\.general\.internetdata\_info \- Retrieve location\, ASN and company information of an IP address from InternetData\.
+
+<a id="fortinet-fortimanager-1"></a>
+#### fortinet\.fortimanager
+
+* fortinet\.fortimanager\.fmgr\_application\_classification \- Configure application classifications\.
+* fortinet\.fortimanager\.fmgr\_application\_classificationscope \- Configure application classification scopes\.
+* fortinet\.fortimanager\.fmgr\_devprof\_system\_ntp\_keys \- Configure authentication keys for this FortiGate to perform NTP server functionality\.
+* fortinet\.fortimanager\.fmgr\_dvmdb\_generate\_ztp\_url \- Device manager database generate ztp url
+* fortinet\.fortimanager\.fmgr\_dvmdb\_group\_bytask \- Device manager database group by task
+* fortinet\.fortimanager\.fmgr\_dvmdb\_workflow\_batchmerge \- Device manager database workflow batch merge
+* fortinet\.fortimanager\.fmgr\_dvmdb\_workflow\_close \- Device manager database workflow close
+* fortinet\.fortimanager\.fmgr\_dvmdb\_workflow\_diff \- Device manager database workflow diff
+* fortinet\.fortimanager\.fmgr\_dvmdb\_workflow\_diffbase \- Device manager database workflow diff base
+* fortinet\.fortimanager\.fmgr\_dvmdb\_workflow\_merge \- Device manager database workflow merge
+* fortinet\.fortimanager\.fmgr\_dvmdb\_workflow\_patch \- Device manager database workflow patch
+* fortinet\.fortimanager\.fmgr\_exec\_fgfm\_autolinkdevice \- Force start autolink process on link\-pending device\.
+* fortinet\.fortimanager\.fmgr\_llm\_server \- Configure LLM Proxy servers\.
+* fortinet\.fortimanager\.fmgr\_securityconsole\_package\_export \- Securityconsole package export
+* fortinet\.fortimanager\.fmgr\_securityconsole\_package\_import \- Securityconsole package import
+* fortinet\.fortimanager\.fmgr\_switchcontroller\_ptp\_interfacepolicy \- PTP interface\-policy configuration\.
+* fortinet\.fortimanager\.fmgr\_switchcontroller\_ptp\_policy \- PTP policy configuration\.
+* fortinet\.fortimanager\.fmgr\_system\_dhcp\_template \- Configure DHCP server templates\.
+* fortinet\.fortimanager\.fmgr\_system\_dhcp\_template\_excluderange \- Exclude one or more ranges of IP addresses from being assigned to clients\.
+* fortinet\.fortimanager\.fmgr\_system\_dhcp\_template\_iprange \- DHCP IP range configuration\.
+* fortinet\.fortimanager\.fmgr\_system\_dhcp\_template\_options \- DHCP options\.
+* fortinet\.fortimanager\.fmgr\_system\_dhcp\_template\_reservedaddress \- Options for the DHCP server to assign IP settings to specific MAC addresses\.
+* fortinet\.fortimanager\.fmgr\_system\_npu\_congestionhandlingmode \- MVL congestion mode configuration\.
+* fortinet\.fortimanager\.fmgr\_um\_query\_productapi \- Get detailed information about IPS packages and signatures using the um/query/productapi endpoint\.
+* fortinet\.fortimanager\.fmgr\_webfilter\_profile\_ftgdimageclassification \- FortiGuard image classification filter settings\.
+* fortinet\.fortimanager\.fmgr\_webfilter\_profile\_ftgdimageclassification\_rules \- Category thresholds configuration\.
+
+<a id="unchanged-collections"></a>
+### Unchanged Collections
+
+* ansible\.posix \(still version 2\.2\.2\)
+* ansible\.utils \(still version 6\.1\.1\)
+* ansible\.windows \(still version 3\.9\.2\)
+* arista\.eos \(still version 12\.3\.0\)
+* check\_point\.mgmt \(still version 7\.0\.1\)
+* chocolatey\.chocolatey \(still version 1\.6\.0\)
+* cisco\.aci \(still version 3\.0\.0\)
+* cisco\.intersight \(still version 2\.23\.0\)
+* cisco\.mso \(still version 3\.0\.0\)
+* cisco\.nxos \(still version 13\.0\.0\)
+* cisco\.ucs \(still version 1\.16\.0\)
+* cloudscale\_ch\.cloud \(still version 2\.8\.0\)
+* community\.aws \(still version 12\.0\.0\)
+* community\.ciscosmb \(still version 1\.0\.12\)
+* community\.clickhouse \(still version 2\.4\.0\)
+* community\.grafana \(still version 2\.3\.0\)
+* community\.hashi\_vault \(still version 7\.1\.0\)
+* community\.hrobot \(still version 2\.8\.0\)
+* community\.library\_inventory\_filtering\_v1 \(still version 1\.1\.5\)
+* community\.libvirt \(still version 2\.4\.0\)
+* community\.mongodb \(still version 1\.8\.1\)
+* community\.mysql \(still version 5\.0\.2\)
+* community\.okd \(still version 6\.0\.0\)
+* community\.proxmox \(still version 2\.1\.0\)
+* community\.proxysql \(still version 1\.8\.0\)
+* community\.rabbitmq \(still version 1\.7\.0\)
+* community\.sap\_libs \(still version 1\.7\.1\)
+* community\.sops \(still version 2\.5\.1\)
+* community\.vmware \(still version 7\.0\.0\)
+* community\.windows \(still version 3\.3\.0\)
+* containers\.podman \(still version 1\.21\.2\)
+* dellemc\.enterprise\_sonic \(still version 4\.1\.0\)
+* dellemc\.openmanage \(still version 11\.0\.0\)
+* dellemc\.powerflex \(still version 3\.2\.0\)
+* dellemc\.unity \(still version 2\.1\.0\)
+* everpure\.flasharray \(still version 1\.46\.0\)
+* everpure\.flashblade \(still version 1\.29\.0\)
+* f5networks\.f5\_modules \(still version 1\.45\.0\)
+* fortinet\.fortios \(still version 2\.6\.0\)
+* graphiant\.naas \(still version 26\.10\.0\)
+* hetzner\.hcloud \(still version 7\.2\.0\)
+* hitachivantara\.vspone\_object \(still version 1\.2\.0\)
+* ibm\.storage\_virtualize \(still version 3\.5\.0\)
+* ieisystem\.inmanage \(still version 4\.0\.0\)
+* infinidat\.infinibox \(still version 1\.8\.6\)
+* infoblox\.nios\_modules \(still version 1\.10\.0\)
+* inspur\.ispim \(still version 2\.2\.4\)
+* kaytus\.ksmanage \(still version 4\.0\.0\)
+* kubernetes\.core \(still version 6\.6\.0\)
+* kubevirt\.core \(still version 2\.3\.0\)
+* microsoft\.ad \(still version 1\.12\.1\)
+* microsoft\.iis \(still version 1\.3\.0\)
+* netapp\.storagegrid \(still version 21\.17\.0\)
+* ngine\_io\.cloudstack \(still version 3\.3\.0\)
+* ovirt\.ovirt \(still version 3\.2\.2\)
+* pcg\.alpaca\_operator \(still version 2\.2\.0\)
+* purestorage\.flasharray \(still version 1\.45\.0\)
+* purestorage\.flashblade \(still version 1\.28\.0\)
+* splunk\.es \(still version 6\.0\.1\)
+* theforeman\.foreman \(still version 6\.0\.0\)
+* vultr\.cloud \(still version 1\.14\.1\)
+* vyos\.vyos \(still version 6\.2\.0\)
+* wti\.remote \(still version 1\.0\.11\)
 
 <a id="v15-0-0"></a>
 ## v15\.0\.0
 
-- <a href="#release-summary">Release Summary</a>
+- <a href="#release-summary-1">Release Summary</a>
 - <a href="#removed-collections">Removed Collections</a>
 - <a href="#added-collections">Added Collections</a>
-- <a href="#ansible-core">Ansible\-core</a>
+- <a href="#ansible-core-4">Ansible\-core</a>
 - <a href="#included-collections">Included Collections</a>
-- <a href="#major-changes">Major Changes</a>
-    - <a href="#ansible-core-1">Ansible\-core</a>
-    - <a href="#ansible-mysql">ansible\.mysql</a>
+- <a href="#major-changes-1">Major Changes</a>
+    - <a href="#ansible-core-5">Ansible\-core</a>
+    - <a href="#ansible-mysql-1">ansible\.mysql</a>
     - <a href="#cisco-aci">cisco\.aci</a>
     - <a href="#community-clickhouse">community\.clickhouse</a>
     - <a href="#community-vmware">community\.vmware</a>
     - <a href="#dellemc-openmanage">dellemc\.openmanage</a>
     - <a href="#fortinet-fortios">fortinet\.fortios</a>
-    - <a href="#netapp-ontap">netapp\.ontap</a>
+    - <a href="#netapp-ontap-3">netapp\.ontap</a>
     - <a href="#splunk-es">splunk\.es</a>
-    - <a href="#vmware-vmware-rest">vmware\.vmware\_rest</a>
-- <a href="#minor-changes">Minor Changes</a>
-    - <a href="#ansible-core-2">Ansible\-core</a>
-    - <a href="#amazon-aws">amazon\.aws</a>
-    - <a href="#ansible-mysql-1">ansible\.mysql</a>
-    - <a href="#ansible-netcommon">ansible\.netcommon</a>
+    - <a href="#vmware-vmware-rest-2">vmware\.vmware\_rest</a>
+- <a href="#minor-changes-1">Minor Changes</a>
+    - <a href="#ansible-core-6">Ansible\-core</a>
+    - <a href="#amazon-aws-2">amazon\.aws</a>
+    - <a href="#ansible-mysql-2">ansible\.mysql</a>
+    - <a href="#ansible-netcommon-2">ansible\.netcommon</a>
     - <a href="#ansible-utils">ansible\.utils</a>
     - <a href="#ansible-windows">ansible\.windows</a>
     - <a href="#arista-eos">arista\.eos</a>
     - <a href="#cisco-aci-1">cisco\.aci</a>
-    - <a href="#cisco-ios">cisco\.ios</a>
-    - <a href="#cisco-iosxr">cisco\.iosxr</a>
-    - <a href="#cisco-meraki">cisco\.meraki</a>
+    - <a href="#cisco-ios-3">cisco\.ios</a>
+    - <a href="#cisco-iosxr-1">cisco\.iosxr</a>
+    - <a href="#cisco-meraki-4">cisco\.meraki</a>
     - <a href="#cisco-mso">cisco\.mso</a>
     - <a href="#cisco-nxos">cisco\.nxos</a>
     - <a href="#cloudscale-ch-cloud">cloudscale\_ch\.cloud</a>
     - <a href="#community-aws">community\.aws</a>
     - <a href="#community-ciscosmb">community\.ciscosmb</a>
     - <a href="#community-clickhouse-1">community\.clickhouse</a>
-    - <a href="#community-crypto">community\.crypto</a>
-    - <a href="#community-dns">community\.dns</a>
-    - <a href="#community-docker">community\.docker</a>
-    - <a href="#community-general">community\.general</a>
+    - <a href="#community-crypto-1">community\.crypto</a>
+    - <a href="#community-dns-1">community\.dns</a>
+    - <a href="#community-docker-1">community\.docker</a>
+    - <a href="#community-general-4">community\.general</a>
     - <a href="#community-hrobot">community\.hrobot</a>
     - <a href="#community-libvirt">community\.libvirt</a>
     - <a href="#community-okd">community\.okd</a>
-    - <a href="#community-postgresql">community\.postgresql</a>
+    - <a href="#community-postgresql-1">community\.postgresql</a>
     - <a href="#community-proxmox">community\.proxmox</a>
-    - <a href="#community-routeros">community\.routeros</a>
+    - <a href="#community-routeros-1">community\.routeros</a>
     - <a href="#community-sops">community\.sops</a>
     - <a href="#community-vmware-1">community\.vmware</a>
     - <a href="#community-windows">community\.windows</a>
     - <a href="#containers-podman">containers\.podman</a>
     - <a href="#dellemc-openmanage-1">dellemc\.openmanage</a>
     - <a href="#dellemc-powerflex">dellemc\.powerflex</a>
-    - <a href="#fortinet-fortimanager">fortinet\.fortimanager</a>
-    - <a href="#google-cloud">google\.cloud</a>
+    - <a href="#fortinet-fortimanager-2">fortinet\.fortimanager</a>
+    - <a href="#google-cloud-2">google\.cloud</a>
     - <a href="#graphiant-naas">graphiant\.naas</a>
     - <a href="#hetzner-hcloud">hetzner\.hcloud</a>
-    - <a href="#hitachivantara-vspone-block">hitachivantara\.vspone\_block</a>
+    - <a href="#hitachivantara-vspone-block-2">hitachivantara\.vspone\_block</a>
     - <a href="#hitachivantara-vspone-object">hitachivantara\.vspone\_object</a>
     - <a href="#ibm-storage-virtualize">ibm\.storage\_virtualize</a>
     - <a href="#infoblox-nios-modules">infoblox\.nios\_modules</a>
     - <a href="#kubernetes-core">kubernetes\.core</a>
-    - <a href="#lowlydba-sqlserver">lowlydba\.sqlserver</a>
+    - <a href="#lowlydba-sqlserver-1">lowlydba\.sqlserver</a>
     - <a href="#microsoft-ad">microsoft\.ad</a>
     - <a href="#microsoft-iis">microsoft\.iis</a>
-    - <a href="#netapp-ontap-1">netapp\.ontap</a>
+    - <a href="#netapp-ontap-4">netapp\.ontap</a>
     - <a href="#netapp-storagegrid">netapp\.storagegrid</a>
-    - <a href="#netapp-eseries-santricity">netapp\_eseries\.santricity</a>
+    - <a href="#netapp-eseries-santricity-1">netapp\_eseries\.santricity</a>
     - <a href="#ngine-io-cloudstack">ngine\_io\.cloudstack</a>
     - <a href="#purestorage-flasharray">purestorage\.flasharray</a>
     - <a href="#purestorage-flashblade">purestorage\.flashblade</a>
     - <a href="#splunk-es-1">splunk\.es</a>
-    - <a href="#telekom-mms-icinga-director">telekom\_mms\.icinga\_director</a>
+    - <a href="#telekom-mms-icinga-director-2">telekom\_mms\.icinga\_director</a>
     - <a href="#theforeman-foreman">theforeman\.foreman</a>
-    - <a href="#vmware-vmware">vmware\.vmware</a>
-    - <a href="#vmware-vmware-rest-1">vmware\.vmware\_rest</a>
+    - <a href="#vmware-vmware-2">vmware\.vmware</a>
+    - <a href="#vmware-vmware-rest-3">vmware\.vmware\_rest</a>
     - <a href="#vyos-vyos">vyos\.vyos</a>
-- <a href="#breaking-changes--porting-guide">Breaking Changes / Porting Guide</a>
-    - <a href="#ansible-core-3">Ansible\-core</a>
-    - <a href="#amazon-aws-1">amazon\.aws</a>
+- <a href="#breaking-changes--porting-guide-1">Breaking Changes / Porting Guide</a>
+    - <a href="#ansible-core-7">Ansible\-core</a>
+    - <a href="#amazon-aws-3">amazon\.aws</a>
     - <a href="#ansible-windows-1">ansible\.windows</a>
-    - <a href="#cisco-iosxr-1">cisco\.iosxr</a>
+    - <a href="#cisco-iosxr-2">cisco\.iosxr</a>
     - <a href="#cisco-nxos-1">cisco\.nxos</a>
     - <a href="#community-aws-1">community\.aws</a>
-    - <a href="#community-general-1">community\.general</a>
+    - <a href="#community-general-5">community\.general</a>
     - <a href="#community-okd-1">community\.okd</a>
-    - <a href="#community-postgresql-1">community\.postgresql</a>
+    - <a href="#community-postgresql-2">community\.postgresql</a>
     - <a href="#community-vmware-2">community\.vmware</a>
     - <a href="#hetzner-hcloud-1">hetzner\.hcloud</a>
     - <a href="#infoblox-nios-modules-1">infoblox\.nios\_modules</a>
-    - <a href="#lowlydba-sqlserver-1">lowlydba\.sqlserver</a>
-    - <a href="#netapp-eseries-santricity-1">netapp\_eseries\.santricity</a>
+    - <a href="#lowlydba-sqlserver-2">lowlydba\.sqlserver</a>
+    - <a href="#netapp-eseries-santricity-2">netapp\_eseries\.santricity</a>
     - <a href="#theforeman-foreman-1">theforeman\.foreman</a>
-    - <a href="#vmware-vmware-rest-2">vmware\.vmware\_rest</a>
-- <a href="#deprecated-features">Deprecated Features</a>
-    - <a href="#ansible-core-4">Ansible\-core</a>
-    - <a href="#amazon-aws-2">amazon\.aws</a>
+    - <a href="#vmware-vmware-rest-4">vmware\.vmware\_rest</a>
+- <a href="#deprecated-features-1">Deprecated Features</a>
+    - <a href="#ansible-core-8">Ansible\-core</a>
+    - <a href="#amazon-aws-4">amazon\.aws</a>
     - <a href="#cisco-mso-1">cisco\.mso</a>
     - <a href="#community-aws-2">community\.aws</a>
     - <a href="#community-clickhouse-2">community\.clickhouse</a>
-    - <a href="#community-crypto-1">community\.crypto</a>
-    - <a href="#community-dns-1">community\.dns</a>
-    - <a href="#community-general-2">community\.general</a>
-    - <a href="#community-postgresql-2">community\.postgresql</a>
+    - <a href="#community-crypto-2">community\.crypto</a>
+    - <a href="#community-dns-2">community\.dns</a>
+    - <a href="#community-general-6">community\.general</a>
+    - <a href="#community-postgresql-3">community\.postgresql</a>
     - <a href="#community-proxmox-1">community\.proxmox</a>
     - <a href="#community-rabbitmq">community\.rabbitmq</a>
     - <a href="#community-vmware-3">community\.vmware</a>
     - <a href="#hetzner-hcloud-2">hetzner\.hcloud</a>
     - <a href="#kubernetes-core-1">kubernetes\.core</a>
-    - <a href="#netapp-eseries-santricity-2">netapp\_eseries\.santricity</a>
+    - <a href="#netapp-eseries-santricity-3">netapp\_eseries\.santricity</a>
     - <a href="#purestorage-flashblade-1">purestorage\.flashblade</a>
     - <a href="#theforeman-foreman-2">theforeman\.foreman</a>
-    - <a href="#vmware-vmware-rest-3">vmware\.vmware\_rest</a>
+    - <a href="#vmware-vmware-rest-5">vmware\.vmware\_rest</a>
 - <a href="#removed-features-previously-deprecated">Removed Features \(previously deprecated\)</a>
-    - <a href="#ansible-core-5">Ansible\-core</a>
+    - <a href="#ansible-core-9">Ansible\-core</a>
     - <a href="#cisco-mso-2">cisco\.mso</a>
-    - <a href="#community-general-3">community\.general</a>
-    - <a href="#community-postgresql-3">community\.postgresql</a>
+    - <a href="#community-general-7">community\.general</a>
+    - <a href="#community-postgresql-4">community\.postgresql</a>
     - <a href="#community-vmware-4">community\.vmware</a>
     - <a href="#dellemc-openmanage-2">dellemc\.openmanage</a>
     - <a href="#hetzner-hcloud-3">hetzner\.hcloud</a>
     - <a href="#ngine-io-cloudstack-1">ngine\_io\.cloudstack</a>
-    - <a href="#vmware-vmware-rest-4">vmware\.vmware\_rest</a>
+    - <a href="#vmware-vmware-rest-6">vmware\.vmware\_rest</a>
     - <a href="#vyos-vyos-1">vyos\.vyos</a>
-- <a href="#security-fixes">Security Fixes</a>
-    - <a href="#ansible-core-6">Ansible\-core</a>
+- <a href="#security-fixes-1">Security Fixes</a>
+    - <a href="#ansible-core-10">Ansible\-core</a>
     - <a href="#ansible-posix">ansible\.posix</a>
-    - <a href="#community-general-4">community\.general</a>
+    - <a href="#community-general-8">community\.general</a>
     - <a href="#dellemc-powerflex-1">dellemc\.powerflex</a>
     - <a href="#graphiant-naas-1">graphiant\.naas</a>
     - <a href="#splunk-es-2">splunk\.es</a>
-- <a href="#bugfixes">Bugfixes</a>
-    - <a href="#ansible-core-7">Ansible\-core</a>
-    - <a href="#amazon-aws-3">amazon\.aws</a>
-    - <a href="#ansible-mysql-2">ansible\.mysql</a>
-    - <a href="#ansible-netcommon-1">ansible\.netcommon</a>
+- <a href="#bugfixes-1">Bugfixes</a>
+    - <a href="#ansible-core-11">Ansible\-core</a>
+    - <a href="#amazon-aws-5">amazon\.aws</a>
+    - <a href="#ansible-mysql-3">ansible\.mysql</a>
+    - <a href="#ansible-netcommon-3">ansible\.netcommon</a>
     - <a href="#ansible-posix-1">ansible\.posix</a>
     - <a href="#ansible-utils-1">ansible\.utils</a>
     - <a href="#ansible-windows-2">ansible\.windows</a>
     - <a href="#arista-eos-1">arista\.eos</a>
     - <a href="#cisco-aci-2">cisco\.aci</a>
-    - <a href="#cisco-ios-1">cisco\.ios</a>
-    - <a href="#cisco-iosxr-2">cisco\.iosxr</a>
-    - <a href="#cisco-meraki-1">cisco\.meraki</a>
+    - <a href="#cisco-ios-4">cisco\.ios</a>
+    - <a href="#cisco-iosxr-3">cisco\.iosxr</a>
+    - <a href="#cisco-meraki-5">cisco\.meraki</a>
     - <a href="#cisco-mso-3">cisco\.mso</a>
     - <a href="#cisco-nxos-2">cisco\.nxos</a>
     - <a href="#cloudscale-ch-cloud-1">cloudscale\_ch\.cloud</a>
     - <a href="#community-aws-3">community\.aws</a>
     - <a href="#community-clickhouse-3">community\.clickhouse</a>
-    - <a href="#community-crypto-2">community\.crypto</a>
-    - <a href="#community-dns-2">community\.dns</a>
-    - <a href="#community-docker-1">community\.docker</a>
-    - <a href="#community-general-5">community\.general</a>
+    - <a href="#community-crypto-3">community\.crypto</a>
+    - <a href="#community-dns-3">community\.dns</a>
+    - <a href="#community-docker-2">community\.docker</a>
+    - <a href="#community-general-9">community\.general</a>
     - <a href="#community-libvirt-1">community\.libvirt</a>
-    - <a href="#community-postgresql-4">community\.postgresql</a>
+    - <a href="#community-postgresql-5">community\.postgresql</a>
     - <a href="#community-proxmox-2">community\.proxmox</a>
     - <a href="#community-sap-libs">community\.sap\_libs</a>
     - <a href="#community-sops-1">community\.sops</a>
@@ -183,63 +1063,63 @@ This changelog describes changes since Ansible 14\.0\.0\.
     - <a href="#containers-podman-1">containers\.podman</a>
     - <a href="#dellemc-powerflex-2">dellemc\.powerflex</a>
     - <a href="#fortinet-fortios-1">fortinet\.fortios</a>
-    - <a href="#google-cloud-1">google\.cloud</a>
+    - <a href="#google-cloud-3">google\.cloud</a>
     - <a href="#graphiant-naas-2">graphiant\.naas</a>
     - <a href="#hetzner-hcloud-4">hetzner\.hcloud</a>
     - <a href="#ibm-storage-virtualize-1">ibm\.storage\_virtualize</a>
     - <a href="#infoblox-nios-modules-2">infoblox\.nios\_modules</a>
     - <a href="#kubernetes-core-2">kubernetes\.core</a>
-    - <a href="#lowlydba-sqlserver-2">lowlydba\.sqlserver</a>
+    - <a href="#lowlydba-sqlserver-3">lowlydba\.sqlserver</a>
     - <a href="#microsoft-ad-1">microsoft\.ad</a>
     - <a href="#microsoft-iis-1">microsoft\.iis</a>
-    - <a href="#netapp-ontap-2">netapp\.ontap</a>
+    - <a href="#netapp-ontap-5">netapp\.ontap</a>
     - <a href="#netapp-storagegrid-1">netapp\.storagegrid</a>
-    - <a href="#netapp-eseries-santricity-3">netapp\_eseries\.santricity</a>
-    - <a href="#netbox-netbox">netbox\.netbox</a>
+    - <a href="#netapp-eseries-santricity-4">netapp\_eseries\.santricity</a>
+    - <a href="#netbox-netbox-1">netbox\.netbox</a>
     - <a href="#ngine-io-cloudstack-2">ngine\_io\.cloudstack</a>
     - <a href="#purestorage-flasharray-1">purestorage\.flasharray</a>
     - <a href="#purestorage-flashblade-2">purestorage\.flashblade</a>
     - <a href="#splunk-es-3">splunk\.es</a>
-    - <a href="#telekom-mms-icinga-director-1">telekom\_mms\.icinga\_director</a>
+    - <a href="#telekom-mms-icinga-director-3">telekom\_mms\.icinga\_director</a>
     - <a href="#theforeman-foreman-3">theforeman\.foreman</a>
-    - <a href="#vmware-vmware-1">vmware\.vmware</a>
-    - <a href="#vmware-vmware-rest-5">vmware\.vmware\_rest</a>
+    - <a href="#vmware-vmware-3">vmware\.vmware</a>
+    - <a href="#vmware-vmware-rest-7">vmware\.vmware\_rest</a>
     - <a href="#vultr-cloud">vultr\.cloud</a>
     - <a href="#vyos-vyos-2">vyos\.vyos</a>
-- <a href="#known-issues">Known Issues</a>
-    - <a href="#ansible-core-8">Ansible\-core</a>
+- <a href="#known-issues-1">Known Issues</a>
+    - <a href="#ansible-core-12">Ansible\-core</a>
 - <a href="#new-plugins">New Plugins</a>
     - <a href="#callback">Callback</a>
     - <a href="#filter">Filter</a>
     - <a href="#inventory">Inventory</a>
     - <a href="#lookup">Lookup</a>
-- <a href="#new-modules">New Modules</a>
-    - <a href="#ansible-mysql-3">ansible\.mysql</a>
+- <a href="#new-modules-1">New Modules</a>
+    - <a href="#ansible-mysql-4">ansible\.mysql</a>
     - <a href="#ansible-windows-3">ansible\.windows</a>
     - <a href="#cisco-mso-4">cisco\.mso</a>
     - <a href="#cloudscale-ch-cloud-2">cloudscale\_ch\.cloud</a>
     - <a href="#community-clickhouse-4">community\.clickhouse</a>
-    - <a href="#community-crypto-3">community\.crypto</a>
-    - <a href="#community-dns-3">community\.dns</a>
-    - <a href="#community-general-6">community\.general</a>
+    - <a href="#community-crypto-4">community\.crypto</a>
+    - <a href="#community-dns-4">community\.dns</a>
+    - <a href="#community-general-10">community\.general</a>
     - <a href="#community-proxmox-3">community\.proxmox</a>
     - <a href="#dellemc-openmanage-3">dellemc\.openmanage</a>
     - <a href="#dellemc-powerflex-3">dellemc\.powerflex</a>
-    - <a href="#fortinet-fortimanager-1">fortinet\.fortimanager</a>
+    - <a href="#fortinet-fortimanager-3">fortinet\.fortimanager</a>
     - <a href="#kubernetes-core-3">kubernetes\.core</a>
     - <a href="#microsoft-ad-2">microsoft\.ad</a>
     - <a href="#microsoft-iis-2">microsoft\.iis</a>
-    - <a href="#netapp-ontap-3">netapp\.ontap</a>
+    - <a href="#netapp-ontap-6">netapp\.ontap</a>
     - <a href="#netapp-storagegrid-2">netapp\.storagegrid</a>
     - <a href="#ngine-io-cloudstack-3">ngine\_io\.cloudstack</a>
     - <a href="#purestorage-flasharray-2">purestorage\.flasharray</a>
     - <a href="#purestorage-flashblade-3">purestorage\.flashblade</a>
-    - <a href="#telekom-mms-icinga-director-2">telekom\_mms\.icinga\_director</a>
-    - <a href="#vmware-vmware-2">vmware\.vmware</a>
-    - <a href="#vmware-vmware-rest-6">vmware\.vmware\_rest</a>
-- <a href="#unchanged-collections">Unchanged Collections</a>
+    - <a href="#telekom-mms-icinga-director-4">telekom\_mms\.icinga\_director</a>
+    - <a href="#vmware-vmware-4">vmware\.vmware</a>
+    - <a href="#vmware-vmware-rest-8">vmware\.vmware\_rest</a>
+- <a href="#unchanged-collections-1">Unchanged Collections</a>
 
-<a id="release-summary"></a>
+<a id="release-summary-1"></a>
 ### Release Summary
 
 Release Date\: 2026\-11\-17
@@ -261,7 +1141,7 @@ You can still install a removed collection manually with <code>ansible\-galaxy c
 * everpure\.flasharray \(version 1\.46\.0\)
 * everpure\.flashblade \(version 1\.29\.0\)
 
-<a id="ansible-core"></a>
+<a id="ansible-core-4"></a>
 ### Ansible\-core
 
 Ansible 15\.0\.0 contains ansible\-core version 2\.22\.0\.
@@ -351,10 +1231,10 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 | vultr.cloud                  | 1.14.0         | 1.14.1         |                                                                                                                                                                                                              |
 | vyos.vyos                    | 6.0.0          | 6.2.0          |                                                                                                                                                                                                              |
 
-<a id="major-changes"></a>
+<a id="major-changes-1"></a>
 ### Major Changes
 
-<a id="ansible-core-1"></a>
+<a id="ansible-core-5"></a>
 #### Ansible\-core
 
 * Secret masking \- Ansible now automatically redacts known secret values from the output it generates\, such as <code>display</code> output \(including verbose\, warning\, deprecation\, and error output\)\, module logging\, and task results passed to callback plugins\. Masking is non\-destructive\; the real value remains available to tasks\, conditionals\, and registered variables\, only the rendered output is redacted with <code>\$REDACTED\$</code>\.
@@ -363,7 +1243,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * ansible \- Drop support for Python 3\.12 on the controller\.
 * callback plugins \- task results passed to callback plugins now always have any registered secrets replaced with <code>\$REDACTED\$</code>\, so callbacks no longer need to mask the result themselves\. The <code>ANSIBLE\_SUPPORTS\_MASKING</code> callback class attribute introduced in ansible\-core 2\.22\.0b1 to opt into receiving unmasked results has been removed and is now ignored\.
 
-<a id="ansible-mysql"></a>
+<a id="ansible-mysql-1"></a>
 #### ansible\.mysql
 
 * MariaDB support is deprecated and is scheduled for removal in version 6\.0\.0 of this collection\. If you already use this collection with MariaDB\, please install the <em class="title-reference">ansible\.mariadb</em> collection from Ansible Galaxy and change FQCNs in tasks in your playbooks to use ansible\.mariadb equivalents\, for example\, <em class="title-reference">ansible\.mysql\.mysql\_info</em> \-\> <em class="title-reference">ansible\.mariadb\.mariadb\_info</em>\, etc\. No other changes are needed\. This collection was cloned to the <em class="title-reference">ansible\.mariadb</em> collection to allow its contributors and maintainers to focus on MariaDB\-related automation development\. This <em class="title-reference">ansible\.mysql</em> collection still supports MariaDB \(only bugfixes and security fixes\) until its release 6\.0\.0 \(not earlier than mid 2027\)\, then its support will be dropped\!
@@ -411,7 +1291,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * Supported new versions 7\.6\.7 and 8\.0\.0\.
 * Updated the Q\&A for importing a certificate in the fortios\_certificate\_remote module\.
 
-<a id="netapp-ontap"></a>
+<a id="netapp-ontap-3"></a>
 #### netapp\.ontap
 
 * na\_ontap\_active\_directory \- AWS Lambda support added to the module\.
@@ -474,16 +1354,16 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 
 * ci \- integration tests now run against both Splunk Server 9\.4 and 10\.4 with Enterprise Security \(ES\)\, providing full coverage across supported major versions and catching regressions against real Splunk ES instances\.
 
-<a id="vmware-vmware-rest"></a>
+<a id="vmware-vmware-rest-2"></a>
 #### vmware\.vmware\_rest
 
 * Update minimum required ansible\-core version to 2\.16 in meta/runtime\.yml
 * vcenter\_vm\_guest\_filesystem\_directories \- The module now raises an error when the vSphere API request fails \(for example when creating a directory that already exists\) instead of silently returning a successful\, unchanged result\. Playbooks that relied on the previous behavior should handle the failure explicitly\.
 
-<a id="minor-changes"></a>
+<a id="minor-changes-1"></a>
 ### Minor Changes
 
-<a id="ansible-core-2"></a>
+<a id="ansible-core-6"></a>
 #### Ansible\-core
 
 * Add new OrderedSet class for situations a unique ordered list is needed
@@ -531,7 +1411,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * winrm connection plugin \- improved error message to include target host when stdin transfer fails \([https\://github\.com/ansible/ansible/issues/86749](https\://github\.com/ansible/ansible/issues/86749)\)
 * worker process \- When controller and forked child workers must share a TTY\, the <code>WORKER\_SESSION\_ISOLATION</code> config item can be set to <code>false</code> \(via variable/config/envvar\) to disable forked worker session isolation\.
 
-<a id="amazon-aws"></a>
+<a id="amazon-aws-2"></a>
 #### amazon\.aws
 
 * CI test matrices updated against ansible\-core 2\.21 in addition to 2\.18\, 2\.19\, and 2\.20 \([https\://github\.com/ansible\-collections/amazon\.aws/pull/3142](https\://github\.com/ansible\-collections/amazon\.aws/pull/3142)\)\.
@@ -599,14 +1479,14 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * secretsmanager\_secret \- refactored to use LookupErrorHandler decorator\, reducing cognitive complexity from 36 to \<15\. \([https\://github\.com/ansible\-collections/amazon\.aws/pull/2914](https\://github\.com/ansible\-collections/amazon\.aws/pull/2914)\)
 * ssm\_parameter \- refactored to use LookupErrorHandler decorator\, reducing cognitive complexity from 28 to \<15\. \([https\://github\.com/ansible\-collections/amazon\.aws/pull/2914](https\://github\.com/ansible\-collections/amazon\.aws/pull/2914)\)
 
-<a id="ansible-mysql-1"></a>
+<a id="ansible-mysql-2"></a>
 #### ansible\.mysql
 
 * CI \- MySQL 8\.0\.38 has been removed from the CI test matrix because MySQL 8\.0 reached End of Life in April 2026\. The collection still supports MySQL 8\.0 at runtime through version\-conditional code paths\.
 * CI \- PyMySQL 0\.9\.3 and 1\.0\.2 have been removed from the CI test matrix\. PyMySQL 0\.9\.3 is unmaintained and has an unfixed CVE\-2024\-36039\. PyMySQL 1\.0\.2 is redundant with 1\.1\.1 as both cover the same code path\. PyMySQL 0\.10\.1 has been promoted to the main test matrix\.
 * modules \- add a warning to redirect users to use ansible\.mariadb when a MariaDB server is detected \([https\://github\.com/ansible\-collections/ansible\.mysql/issues/845](https\://github\.com/ansible\-collections/ansible\.mysql/issues/845)\)\.
 
-<a id="ansible-netcommon"></a>
+<a id="ansible-netcommon-2"></a>
 #### ansible\.netcommon
 
 * Remediate deprecated <code>ansible\.module\_utils\.common\.\_collections\_compat</code> module and replaced with <code>collections\.abc</code> from the Python standard library\.
@@ -659,7 +1539,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * Allow aci\_domain\_to\_encap\_pool to query all bindings without requiring domain\_type\, and all VMM domain bindings without requiring vm\_provider\.
 * Allow aci\_l3out\_interface\, aci\_l3out\_floating\_svi\, aci\_l3out\_floating\_svi\_path\, aci\_l3out\_floating\_svi\_secondary\_ip\, aci\_l3out\_floating\_svi\_path\_secondary\_ip\, and aci\_l3out\_extsubnet to query all objects by no longer requiring parent attributes for the query state\.
 
-<a id="cisco-ios"></a>
+<a id="cisco-ios-3"></a>
 #### cisco\.ios
 
 * Remediate deprecated <code>warnings</code> parameter in <code>exit\_json</code> calls by using <code>emit\_warnings</code> from <code>ansible\.netcommon</code> across cisco\.ios modules to address deprecation warning from ansible\-core 2\.23\.
@@ -670,7 +1550,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * Updated standalone modules \(<code>ios\_banner</code>\, <code>ios\_command</code>\, <code>ios\_config</code>\, <code>ios\_facts</code>\, <code>ios\_ping</code>\, <code>ios\_system</code>\, <code>ios\_user</code>\, <code>ios\_vrf</code>\) to emit warnings via <code>AnsibleModule\.warn\(\)</code> before calling <code>exit\_json</code>\.
 * ios\_snmp\_server \- add <code>traps\.vrrpv3</code> bool parameter to configure <code>snmp\-server enable traps vrrpv3</code>\.
 
-<a id="cisco-iosxr"></a>
+<a id="cisco-iosxr-1"></a>
 #### cisco\.iosxr
 
 * Fixed for iosxr\_lldp\_interfaces\, iosxr\_lldp\_global\, iosxr\_lag\_interfaces\, iosxr\_lacp\_interfaces\, iosxr\_lacp\, iosxr\_l3\_interfaces\, iosxr\_l2\_interfaces\, iosxr\_interfaces\, iosxr\_acls\, iosxr\_static\_routes\, iosxr\_ping\, iosxr\_banner\, iosxr\_config\, iosxr\_system\, iosxr\_command\, iosxr\_user\, iosxr\_netconf
@@ -681,7 +1561,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * Remediate deprecated <code>warnings</code> parameter in <code>exit\_json</code> calls by using <code>AnsibleModule\.warn\(\)</code> across all iosxr modules to address deprecation warning from ansible\-core 2\.23\.
 * Remediate deprecated <em class="title-reference">ansible\.module\_utils\.common\.\_collections\_compat</em> module and replaced with <em class="title-reference">collections\.abc</em> from the Python standard library\.
 
-<a id="cisco-meraki"></a>
+<a id="cisco-meraki-4"></a>
 #### cisco\.meraki
 
 * Fixed problem with networks\_wireless\_ssids module\.
@@ -855,7 +1735,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * clickhouse\_user \- pass password to ClickHouse using query parameters\. Prevent breaking query when containing soem special characters\.
 * settings \- convert data size short formats to bytes\. It makes system settings\, user and role module idempotent when passing values like Gi\, G etc\.
 
-<a id="community-crypto"></a>
+<a id="community-crypto-1"></a>
 #### community\.crypto
 
 * Update vendored list of OID names from OpenSSL \([https\://github\.com/ansible\-collections/community\.crypto/pull/1057](https\://github\.com/ansible\-collections/community\.crypto/pull/1057)\)\.
@@ -867,7 +1747,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * openssl\_privatekey\_info filter plugin \- if <code>return\_private\_key\_data\=true</code>\, the private data returned is marked as sensitive on ansible\-core 2\.22\+ \([https\://github\.com/ansible\-collections/community\.crypto/pull/1076](https\://github\.com/ansible\-collections/community\.crypto/pull/1076)\)\.
 * openssl\_privatekey\_pipe \- if <code>return\_content\=true</code>\, the private key\'s content returned is marked as sensitive on ansible\-core 2\.22\+ \([https\://github\.com/ansible\-collections/community\.crypto/pull/1076](https\://github\.com/ansible\-collections/community\.crypto/pull/1076)\)\.
 
-<a id="community-dns"></a>
+<a id="community-dns-1"></a>
 #### community\.dns
 
 * hetzner\_dns\_record\_info\, hetzner\_dns\_record\_set\_info \- if <code>zone\_name</code> is provided together with <code>record</code> for the new JSON API\, and <code>what</code> is not <code>all\_records</code>\, also filter by prefix\. This was already done if <code>prefix</code> had been specified \([https\://github\.com/ansible\-collections/community\.dns/pull/340](https\://github\.com/ansible\-collections/community\.dns/pull/340)\)\.\"
@@ -875,13 +1755,13 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * unquote\_txt filter plugin \- a new <code>lenient</code> option allows to be more lenient when decoding TXT values\. Right now this allows missing ending double quotation marks \([https\://github\.com/ansible\-collections/community\.dns/pull/339](https\://github\.com/ansible\-collections/community\.dns/pull/339)\)\.
 * wait\_for\_txt \- <code>records\[\]\.values</code> has been renamed to its alias <code>records\[\]\.entries</code>\. No change in roles and playbooks is needed\, it is just that documentation now shows the new preferred name <code>entries</code>\, with <code>values</code> as an alias \([https\://github\.com/ansible\-collections/community\.dns/pull/362](https\://github\.com/ansible\-collections/community\.dns/pull/362)\)\.
 
-<a id="community-docker"></a>
+<a id="community-docker-1"></a>
 #### community\.docker
 
 * docker\_swarm \- on ansible\-core 2\.22\+\, the <code>Manager</code> and <code>Worker</code> join tokens and <code>UnlockKey</code> are marked as secrets \([https\://github\.com/ansible\-collections/community\.docker/pull/1312](https\://github\.com/ansible\-collections/community\.docker/pull/1312)\)\.
 * docker\_swarm\_service \- add <code>command\_as\_args</code> option\. When set to <code>true</code>\, <code>command</code> and <code>args</code> are concatenated and mapped to <code>ContainerSpec\.Args</code> \(matching <code>docker service create IMAGE \[COMMAND\] \[ARG\.\.\.\]</code>\)\, preserving the image <code>ENTRYPOINT</code>\. The default remains <code>false</code> \(historical mapping of <code>command</code> to <code>ContainerSpec\.Command</code> and <code>args</code> to <code>ContainerSpec\.Args</code>\) for backward compatibility \([https\://github\.com/ansible\-collections/community\.docker/issues/1044](https\://github\.com/ansible\-collections/community\.docker/issues/1044)\, [https\://github\.com/ansible\-collections/community\.docker/issues/212](https\://github\.com/ansible\-collections/community\.docker/issues/212)\, [https\://github\.com/ansible\-collections/community\.docker/pull/1307](https\://github\.com/ansible\-collections/community\.docker/pull/1307)\)\.
 
-<a id="community-general"></a>
+<a id="community-general-4"></a>
 #### community\.general
 
 * The collection now depends on community\.library\_inventory\_filtering\_v1\. This runtime dependency is used by inventory plugins only\, and will be automatically installed by <code>ansible\-galaxy collection install</code>\. If you install community\.general by cloning its repository or extracting its release tarball to a specific location\, you also need to make sure to install community\.library\_inventory\_filtering\_v1 manually if you use one of the affected inventory plugins \([https\://github\.com/ansible\-collections/community\.general/pull/12302](https\://github\.com/ansible\-collections/community\.general/pull/12302)\)\.
@@ -1191,7 +2071,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * Replace <code>ansible\.module\_utils\.six</code> imports \(<code>iteritems</code>\, <code>string\_types</code>\) with Python 3 stdlib equivalents \([https\://github\.com/openshift/community\.okd/pull/286](https\://github\.com/openshift/community\.okd/pull/286)\)\.
 * Replace deprecated <code>ansible\.module\_utils\.\_text</code> imports with <code>ansible\.module\_utils\.common\.text\.converters</code> to fix compatibility with ansible\-core 2\.24\+ \([https\://github\.com/openshift/community\.okd/issues/275](https\://github\.com/openshift/community\.okd/issues/275)\)\.
 
-<a id="community-postgresql"></a>
+<a id="community-postgresql-1"></a>
 #### community\.postgresql
 
 * Replace the deprecated <code>ansible\.module\_utils\.six</code> compatibility shims with their Python standard library equivalents\. <code>ansible\.module\_utils\.six</code> is deprecated in ansible\-core 2\.21 and is scheduled for removal in 2\.24\.
@@ -1234,7 +2114,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * proxmox\_storage \- add support for <code>lvm</code> and  <code>lvm\-thin</code> storage types \([https\://github\.com/ansible\-collections/community\.proxmox/issues/158](https\://github\.com/ansible\-collections/community\.proxmox/issues/158)\)\.
 * proxmox\_storage \- add update functionality \([https\://github\.com/ansible\-collections/community\.proxmox/pull/476](https\://github\.com/ansible\-collections/community\.proxmox/pull/476)\)\.
 
-<a id="community-routeros"></a>
+<a id="community-routeros-1"></a>
 #### community\.routeros
 
 * api\_info\, api\_modify \- add support for the <code>dhcp\-agent\-circuit\-id</code>\, <code>dhcp\-agent\-remote\-id</code>\, <code>dhcpv6\-agent\-circuit\-id</code>\, <code>dhcpv6\-agent\-remote\-id</code>\, and <code>dhcpv6\-snooping</code> parameters in the <code>interface bridge</code> path for RouterOS \>\= 7\.23 \([https\://github\.com/ansible\-collections/community\.routeros/pull/468](https\://github\.com/ansible\-collections/community\.routeros/pull/468)\)\.
@@ -1317,14 +2197,14 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * Updated GitHub Actions workflow for improved CI stability\.
 * Updated minimum supported ansible\-core version to 2\.16\.0 for compatibility with Ansible Automation Platform 2\.4 lifecycle and Python 3\.12\.
 
-<a id="fortinet-fortimanager"></a>
+<a id="fortinet-fortimanager-2"></a>
 #### fortinet\.fortimanager
 
 * Added 19 new modules\.
 * Reduced the overall project size\.
 * Supported FortiManager schemas 7\.4\.11\, 7\.6\.7\, 8\.0\.0
 
-<a id="google-cloud"></a>
+<a id="google-cloud-2"></a>
 #### google\.cloud
 
 * gcp\_alloydb\_\* \- update to most recent version generated from MMv1
@@ -1394,7 +2274,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * load\_balancer\_service \- Added the <code>http\.timeout\_idle</code> argument to configure the idle timeout in seconds for HTTP services\.
 * load\_balancer\_type\_info \- Added the Load Balancer Type <code>deprecation</code> object to the return values \(<code>load\_balancer\_type\_info\[\]\.deprecation</code>\)\.
 
-<a id="hitachivantara-vspone-block"></a>
+<a id="hitachivantara-vspone-block-2"></a>
 #### hitachivantara\.vspone\_block
 
 * Added a new input parameter “force\_create” in the “gad\_bulk” module to allow GAD pair creation even when resources are locked\, must be used only within the “resource\_management\_with\_lock” module\.
@@ -1463,7 +2343,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * use <em class="title-reference">collections\.abc</em> instead of deprecated <em class="title-reference">ansible\.module\_utils\.common\.\_collections\_compat</em> \([https\://github\.com/ansible\-collections/kubernetes\.core/pull/1057](https\://github\.com/ansible\-collections/kubernetes\.core/pull/1057)\)\.
 * waiter \- Add <code>job\_complete</code> predicate to support waiting for Job resources to reach <code>Complete</code> or <code>Failed</code> condition \([https\://github\.com/ansible\-collections/kubernetes\.core/issues/1201](https\://github\.com/ansible\-collections/kubernetes\.core/issues/1201)\)\.
 
-<a id="lowlydba-sqlserver"></a>
+<a id="lowlydba-sqlserver-1"></a>
 #### lowlydba\.sqlserver
 
 * Add a Pester unit test suite under <code>tests/unit/plugins/module\_utils/</code> covering the <code>module\_utils</code> helpers \(<code>Get\-LowlyDbaSqlServerAuthSpec</code>\, <code>Get\-SqlCredential</code>\, <code>ConvertTo\-SerializableObject</code>\)\, and wire it into CI as a standalone job since <code>ansible\-test units</code> only supports Python \([https\://github\.com/lowlydba/lowlydba\.sqlserver/issues/382](https\://github\.com/lowlydba/lowlydba\.sqlserver/issues/382)\)\.
@@ -1483,7 +2363,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 
 * microsoft\.iis\.website \- Add preload support for websites using the <code>preload\_enabled</code> option
 
-<a id="netapp-ontap-1"></a>
+<a id="netapp-ontap-4"></a>
 #### netapp\.ontap
 
 * Replaced deprecated imports across collection\.
@@ -1507,7 +2387,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * na\_sg\_grid\_info \- retrieve information for autosupport\, proxy\, node\-health and syslog on StorageGRID\.
 * na\_sg\_grid\_login \- added <em class="title-reference">api\_url</em> as an alias for the <em class="title-reference">hostname</em> parameter to improve usability\.
 
-<a id="netapp-eseries-santricity"></a>
+<a id="netapp-eseries-santricity-1"></a>
 #### netapp\_eseries\.santricity
 
 * na\_santricity\_facts \- Add block\_size\_kb to netapp\_volumes\_by\_initiators facts\.
@@ -1641,7 +2521,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * checks\.yml \- introduced a new dedicated workflow triggered only on <code>pull\_request\_target</code> to isolate privileged jobs \(<code>changelog</code> and <code>sonar</code>\) that require write access or secrets from the code\-testing workflow\. Each workflow now has a distinct name to differentiate them in GitHub Actions and branch protection rules\.
 * meta/runtime\.yml \- lowered <code>requires\_ansible</code> from <code>\>\=2\.17\.0</code> to <code>\>\=2\.16\.0</code>
 
-<a id="telekom-mms-icinga-director"></a>
+<a id="telekom-mms-icinga-director-2"></a>
 #### telekom\_mms\.icinga\_director
 
 * add support for managing and querying Icinga Director import sources\, jobs\, and sync rules \([https\://github\.com/telekom\-mms/ansible\-collection\-icinga\-director/pull/312](https\://github\.com/telekom\-mms/ansible\-collection\-icinga\-director/pull/312)\)
@@ -1655,7 +2535,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * auth\_source\_ldap \- add <code>cacert</code> parameter to set CA certificates for LDAP server verification \([https\://github\.com/theforeman/foreman\-ansible\-modules/pull/1985](https\://github\.com/theforeman/foreman\-ansible\-modules/pull/1985)\)
 * host\, hostgroup \- internally convert <code>content\_view</code>/<code>lifecycle\_environment</code> to content view environment ID for compatibility with newer Katello API versions \([https\://github\.com/theforeman/foreman\-ansible\-modules/pull/1977](https\://github\.com/theforeman/foreman\-ansible\-modules/pull/1977)\)
 
-<a id="vmware-vmware"></a>
+<a id="vmware-vmware-2"></a>
 #### vmware\.vmware
 
 * cluster\_drs\_vm\_overrides \- add module to manage DRS VM override settings on vSphere clusters
@@ -1687,7 +2567,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * vms inventory \- add <code>gather\_path</code> option \(default <code>true</code>\) to omit the C\(path\) host variable when it is not needed\. Path computation traverses the parent folder chain via pyVmomi lazy loading\, which issues one synchronous vCenter RPC per folder level per object\; setting <code>gather\_path</code> to <code>false</code> saves roughly 1\-2 seconds per object on a local network connection \([https\://github\.com/ansible\-collections/vmware\.vmware/pull/XXX](https\://github\.com/ansible\-collections/vmware\.vmware/pull/XXX)\)\.
 * vms inventory \- fetch tags for all VMs in a single REST call using C\(list\_attached\_tags\_on\_objects\) instead of one call per VM\. Resolves each unique tag object exactly once\. Replaces the two\-loop structure with a single loop over a materialised source list\, satisfying the constraint that C\(initialize\_rest\_client\) must be called before iteration \([https\://github\.com/ansible\-collections/vmware\.vmware/pull/XXX](https\://github\.com/ansible\-collections/vmware\.vmware/pull/XXX)\)\.
 
-<a id="vmware-vmware-rest-1"></a>
+<a id="vmware-vmware-rest-3"></a>
 #### vmware\.vmware\_rest
 
 * Add support for ansible\-core 2\.21
@@ -1717,10 +2597,10 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * vyos\_vpn\_ipsec\_s2s \- Add IPsec site\-to\-site peer resource module support\.
 * vyos\_vrf \- Add VRF support
 
-<a id="breaking-changes--porting-guide"></a>
+<a id="breaking-changes--porting-guide-1"></a>
 ### Breaking Changes / Porting Guide
 
-<a id="ansible-core-3"></a>
+<a id="ansible-core-7"></a>
 #### Ansible\-core
 
 * AnsibleModule \- <code>log\(\)</code> and the automatic invocation logging now only redact values registered as secrets \(such as <code>no\_log</code> option values\) and no longer apply the <code>heuristic\_log\_sanitize\(\)</code> heuristics\, for example <code>user\:password\@host</code> in URLs is no longer rewritten unless the password is a registered secret\. <code>no\_log</code> and password\-like options are logged as <code>\$REDACTED\$</code> instead of <code>NOT\_LOGGING\_PARAMETER</code> or <code>NOT\_LOGGING\_PASSWORD</code>\.
@@ -1729,7 +2609,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * ansible\-config \- all actions now default to <code>\-t all</code>\, so configuration files using sections owned by plugins \(for example\, <code>\[ssh\_connection\]</code>\) are no longer reported as unknown sections\, and keys within those sections are actually validated\. Use <code>\-t base</code> to retain the previous behavior \([https\://github\.com/ansible/ansible/issues/86398](https\://github\.com/ansible/ansible/issues/86398)\)\.
 * uri \- response keys are no longer rewritten to strip <code>no\_log</code> values \(previously done with <code>sanitize\_keys\(\)</code>\)\; registered secrets are masked in output instead\.
 
-<a id="amazon-aws-1"></a>
+<a id="amazon-aws-3"></a>
 #### amazon\.aws
 
 * Collection \- Minimum supported Python version is now 3\.9 \([https\://github\.com/ansible\-collections/amazon\.aws/pull/2922](https\://github\.com/ansible\-collections/amazon\.aws/pull/2922)\)\.
@@ -1749,7 +2629,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 
 * dsc3 \- Check mode now runs <code>dsc config set \-\-what\-if</code> instead of <code>dsc config test</code> so the reported changes align with what <code>dsc</code> would do\. Group resources such as <code>Microsoft\.DSC/Group</code> and <code>Microsoft\.DSC/Include</code> do not support what\-if and fail in check mode\.
 
-<a id="cisco-iosxr-1"></a>
+<a id="cisco-iosxr-2"></a>
 #### cisco\.iosxr
 
 * The gRPC connection plugin requires <code>protobuf\>\=3\.20\.0</code> and <code>grpcio\>\=1\.48\.4</code> on the Ansible controller\. Update the controller environment before using this connection plugin\. Other connection plugins are unaffected\.
@@ -1777,7 +2657,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * waf\_rule \- This module has been removed following the retirement of AWS WAF Classic\. Please migrate to AWS WAF \(WAFv2\) modules \([https\://github\.com/ansible\-collections/community\.aws/pull/2413](https\://github\.com/ansible\-collections/community\.aws/pull/2413)\)\.
 * waf\_web\_acl \- This module has been removed following the retirement of AWS WAF Classic\. Please migrate to AWS WAF \(WAFv2\) modules \([https\://github\.com/ansible\-collections/community\.aws/pull/2413](https\://github\.com/ansible\-collections/community\.aws/pull/2413)\)\.
 
-<a id="community-general-1"></a>
+<a id="community-general-5"></a>
 #### community\.general
 
 * pfexec become plugin \- the default for <code>wrap\_exe</code> changed from <code>false</code> to <code>true</code> \([https\://github\.com/ansible\-collections/community\.general/pull/12891](https\://github\.com/ansible\-collections/community\.general/pull/12891)\)\.
@@ -1787,7 +2667,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 
 * Minimum supported version of ansible\-core is now 2\.16 \([https\://github\.com/openshift/community\.okd/pull/292](https\://github\.com/openshift/community\.okd/pull/292)\)\.
 
-<a id="community-postgresql-1"></a>
+<a id="community-postgresql-2"></a>
 #### community\.postgresql
 
 * postgresql\_membership \- <code>state\=exact</code> now reports <code>granted</code> with an entry for every requested group\, as <code>state\=present</code> does\, so <code>result\.granted \=\= \{\}</code> no longer holds on an unchanged run\.
@@ -1810,7 +2690,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 
 * nios\_next\_network lookup \- the <code>cidr</code> argument is now required and must be an integer\. Previously\, omitting <code>cidr</code> silently defaulted to <code>24</code>\; playbooks that relied on this default now fail with <code>AnsibleError\: missing required argument\: cidr</code>\. Update such playbooks to pass <code>cidr</code> explicitly \([https\://github\.com/infobloxopen/infoblox\-ansible/pull/315](https\://github\.com/infobloxopen/infoblox\-ansible/pull/315)\)\.
 
-<a id="lowlydba-sqlserver-1"></a>
+<a id="lowlydba-sqlserver-2"></a>
 #### lowlydba\.sqlserver
 
 * Raise <code>requires\_ansible</code> to <code>\>\=2\.19</code>\. The previously declared floor of <code>\>\=2\.12</code> was never tested by CI\, which only runs sanity and integration tests against <code>stable\-2\.19</code> and newer \([https\://github\.com/lowlydba/lowlydba\.sqlserver/issues/380](https\://github\.com/lowlydba/lowlydba\.sqlserver/issues/380)\)\.
@@ -1820,7 +2700,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * login \- an explicit <code>false</code> for <code>password\_policy\_enforced</code> or <code>password\_expiration\_enabled</code> now disables the setting on the login instead of leaving it unchanged \([https\://github\.com/lowlydba/lowlydba\.sqlserver/issues/374](https\://github\.com/lowlydba/lowlydba\.sqlserver/issues/374)\)\.
 * sa \- an explicit <code>false</code> for <code>password\_policy\_enforced</code> or <code>password\_expiration\_enabled</code> now disables the setting on the login instead of leaving it unchanged \([https\://github\.com/lowlydba/lowlydba\.sqlserver/issues/374](https\://github\.com/lowlydba/lowlydba\.sqlserver/issues/374)\)\.
 
-<a id="netapp-eseries-santricity-1"></a>
+<a id="netapp-eseries-santricity-2"></a>
 #### netapp\_eseries\.santricity
 
 * na\_santricity\_volume and nar\_santricity\_host \- Rename volume option raid\_level to ddp\_raid\_level for dynamic disk pool volumes\.
@@ -1831,7 +2711,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * activation\_keys role \- The defaults for <code>lifecycle\_environment</code> and <code>content\_view</code> were removed and the variables are now optional\. This allows using <code>content\_view\_environments</code> to assign Content View Environments instead\.
 * convert2rhel role \- The <code>foreman\_convert2rhel\_content\_view</code> variable was replaced by <code>foreman\_convert2rhel\_content\_view\_environments</code> to support Katello 5\.0 which removed the old CV API\. This breaks compatibility with Katello older than 4\.15\.
 
-<a id="vmware-vmware-rest-2"></a>
+<a id="vmware-vmware-rest-4"></a>
 #### vmware\.vmware\_rest
 
 * appliance\_monitoring\_query \- The <code>interval</code>\, <code>function</code>\, <code>start\_time</code> and <code>end\_time</code> parameters have been grouped under a new required <code>item</code> dictionary parameter to match the vSphere 9\.1\.0 API specification\. The module will not work with older versions of the API\.
@@ -1845,7 +2725,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * vcenter\_vm\_guest\_filesystem\_directories \- The \'present\'\, \'absent\'\, \'create\_temporary\' states have been removed and replaced with options that better reflect the action taken by the API\.
 * vcenter\_vm\_guest\_filesystem\_directories \- The state option has no default value and must be specified\.
 
-<a id="deprecated-features"></a>
+<a id="deprecated-features-1"></a>
 ### Deprecated Features
 
 * The cisco\.ucs collection will be removed from Ansible 16\.
@@ -1867,7 +2747,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
   See [Collections Removal Process for collections not satisfying the collection requirements](https\://docs\.ansible\.com/projects/ansible/devel/community/collection\_contributors/collection\_package\_removal\.html\#collections\-not\-satisfying\-the\-collection\-requirements) for more details\, including for how this can be cancelled \([https\://forum\.ansible\.com/t/46085](https\://forum\.ansible\.com/t/46085)\)\.
   After removal\, users can still install this collection with <code>ansible\-galaxy collection install dellemc\.unity</code>\.
 
-<a id="ansible-core-4"></a>
+<a id="ansible-core-8"></a>
 #### Ansible\-core
 
 * AGNOSTIC\_BECOME\_PROMPT setting\, no external tools should need this any more\.
@@ -1880,7 +2760,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * task result \- Inferred task failure from a non\-zero <code>rc</code> key and absence of a <code>failed</code> key emits a runtime deprecation warning\. Actions and modules must explicitly communicate failure by setting the <code>failed</code> key\, using APIs that do so\, or raising an unhandled exception\. In ansible\-core 2\.24\, the <code>rc</code> key will receive no special handling during task result processing\.
 * task result \- Returning <code>skipped</code> from a module or action plugin is deprecated and will be removed in ansible\-core 2\.25\. Use task\-level conditionals \(<code>when\:</code>\) to control execution\.
 
-<a id="amazon-aws-2"></a>
+<a id="amazon-aws-4"></a>
 #### amazon\.aws
 
 * Collection \- Support for Python 3\.9 is deprecated and will be removed in a release after 2027\-04\-01\, following AWS SDK for Python\'s end of support for Python 3\.9 in April 2026 \([https\://github\.com/ansible\-collections/amazon\.aws/pull/2922](https\://github\.com/ansible\-collections/amazon\.aws/pull/2922)\)\.
@@ -1931,7 +2811,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * clickhouse\_user \- list based settings and profiles are marked as deprecated and sheduled for removal in 3\.0\.0 \([https\://github\.com/ansible\-collections/community\.clickhouse/issues/218](https\://github\.com/ansible\-collections/community\.clickhouse/issues/218)\)\.
 * mark ansible\-core\-2\.17 as deprecated\. Support will be removed in future\.
 
-<a id="community-crypto-1"></a>
+<a id="community-crypto-2"></a>
 #### community\.crypto
 
 * get\_certificate \- the <code>select\_crypto\_backend</code> option is deprecated and will be removed from community\.crypto 4\.0\.0 \([https\://github\.com/ansible\-collections/community\.crypto/pull/1072](https\://github\.com/ansible\-collections/community\.crypto/pull/1072)\)\.
@@ -1950,13 +2830,13 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * x509\_certificate\_info \- the <code>select\_crypto\_backend</code> option is deprecated and will be removed from community\.crypto 4\.0\.0 \([https\://github\.com/ansible\-collections/community\.crypto/pull/1072](https\://github\.com/ansible\-collections/community\.crypto/pull/1072)\)\.
 * x509\_certificate\_pipe \- the <code>select\_crypto\_backend</code> option is deprecated and will be removed from community\.crypto 4\.0\.0 \([https\://github\.com/ansible\-collections/community\.crypto/pull/1072](https\://github\.com/ansible\-collections/community\.crypto/pull/1072)\)\.
 
-<a id="community-dns-1"></a>
+<a id="community-dns-2"></a>
 #### community\.dns
 
 * nameserver\_record\_info \- the return value <code>results\[\]\.result\[\]\.values</code> is deprecated and will be removed from community\.dns 5\.0\.0\. Use <code>results\[\]\.result\[\]\.entries</code> instead\, which has been available for some time \([https\://github\.com/ansible\-collections/community\.dns/pull/362](https\://github\.com/ansible\-collections/community\.dns/pull/362)\)\.
 * wait\_for\_txt \- the return value <code>records\[\]\.values</code> is deprecated and will be removed from community\.dns 5\.0\.0\. Use <code>records\[\]\.entries</code> instead\, which has been available for some time \([https\://github\.com/ansible\-collections/community\.dns/pull/362](https\://github\.com/ansible\-collections/community\.dns/pull/362)\)\.
 
-<a id="community-general-2"></a>
+<a id="community-general-6"></a>
 #### community\.general
 
 * All redirections of Dell iDRAC/OME content to dellemc\.openmanage are deprecated and will be removed in community\.general 18\.0\.0\. Please update your roles/playbooks \([https\://github\.com/ansible\-collections/community\.general/pull/12489](https\://github\.com/ansible\-collections/community\.general/pull/12489)\)\.
@@ -2011,7 +2891,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * osx\_say \- the redirect to community\.general\.say is deprecated and will be removed in community\.general 18\.0\.0\. Please update your roles/playbooks \([https\://github\.com/ansible\-collections/community\.general/pull/12489](https\://github\.com/ansible\-collections/community\.general/pull/12489)\)\.
 * yum\_versionlock \- the module is deprecated and will be removed from community\.general 16\.0\.0\. Use <code>community\.general\.dnf\_versionlock</code> instead \([https\://github\.com/ansible\-collections/community\.general/pull/13173](https\://github\.com/ansible\-collections/community\.general/pull/13173)\)\.
 
-<a id="community-postgresql-2"></a>
+<a id="community-postgresql-3"></a>
 #### community\.postgresql
 
 * postgresql\_membership \- the top\-level <code>groups</code> option is deprecated and will be removed in <code>community\.postgresql 6\.0\.0</code>\. <code>granted\_by\_any</code> with the <code>groups</code> key of <code>memberships</code> behaves the same on every version\; <code>target\_roles</code> stays at the top level\, and an empty <code>memberships</code> list with <code>state\=exact</code> replaces an empty <code>groups</code> list\.
@@ -2076,7 +2956,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * k8s\_exec \- the <code>return\_code</code> return value has been deprecated and will be removed in version 7\.0\.0\. Use <code>rc</code> instead \([https\://github\.com/ansible\-collections/kubernetes\.core/issues/1239](https\://github\.com/ansible\-collections/kubernetes\.core/issues/1239)\)\.
 * k8s\_service \- the <code>merge\_type\=json</code> option has been deprecated and will be removed in version 7\.0\.0\. Use <code>kubernetes\.core\.k8s\_json\_patch</code> module instead \([https\://github\.com/ansible\-collections/kubernetes\.core/issues/1239](https\://github\.com/ansible\-collections/kubernetes\.core/issues/1239)\)\.
 
-<a id="netapp-eseries-santricity-2"></a>
+<a id="netapp-eseries-santricity-3"></a>
 #### netapp\_eseries\.santricity
 
 * na\_santricity\_volume and nar\_santricity\_host \- The <code>raid\_level</code> volume option alias is deprecated and will be removed in version 3\.0\.0\. Use <code>ddp\_raid\_level</code> instead\.
@@ -2091,7 +2971,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 
 * activation\_key \- the <code>content\_view</code> and <code>lifecycle\_environment</code> parameters are deprecated\, please use <code>content\_view\_environments</code> instead \([https\://github\.com/theforeman/foreman\-ansible\-modules/pull/1982](https\://github\.com/theforeman/foreman\-ansible\-modules/pull/1982)\)
 
-<a id="vmware-vmware-rest-3"></a>
+<a id="vmware-vmware-rest-5"></a>
 #### vmware\.vmware\_rest
 
 * Deprecate appliance\_health\_applmgmt\_info module\. Use vmware\.vmware\.appliance\_info
@@ -2127,7 +3007,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
   See [Collections Removal Process for collections not satisfying the collection requirements](https\://docs\.ansible\.com/projects/ansible/devel/community/collection\_contributors/collection\_package\_removal\.html\#collections\-not\-satisfying\-the\-collection\-requirements) for more details \([https\://forum\.ansible\.com/t/45816](https\://forum\.ansible\.com/t/45816)\)\.
   Users can still install this collection with <code>ansible\-galaxy collection install cyberark\.pas</code>\.
 
-<a id="ansible-core-5"></a>
+<a id="ansible-core-9"></a>
 #### Ansible\-core
 
 * Remove deprecated <code>ANSIBLE\_CONNECTION\_PATH</code> option
@@ -2141,7 +3021,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * Remove mso\_schema\_site\_anp\_epg\_bulk\_staticport module\: use mso\_schema\_site\_anp\_epg\_staticport with force\_replace\=true instead\.
 * Remove mso\_schema\_template\_deploy module\: use ndo\_template\_deploy instead\.
 
-<a id="community-general-3"></a>
+<a id="community-general-7"></a>
 #### community\.general
 
 * The collection no longer supports ansible\-core 2\.18\. It requires at least ansible\-core 2\.19\.0\+ \([https\://github\.com/ansible\-collections/community\.general/pull/12891](https\://github\.com/ansible\-collections/community\.general/pull/12891)\)\.
@@ -2186,7 +3066,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * pacemaker\_cluster \- the deprecated <code>cleanup</code> state has been removed\. Use the community\.general\.pacemaker\_resource module instead \([https\://github\.com/ansible\-collections/community\.general/pull/12891](https\://github\.com/ansible\-collections/community\.general/pull/12891)\)\.
 * puppet \- the deprecated <code>timeout</code> option has been removed\. Use the task\-level <code>timeout</code> instead \([https\://github\.com/ansible\-collections/community\.general/pull/12891](https\://github\.com/ansible\-collections/community\.general/pull/12891)\)\.
 
-<a id="community-postgresql-3"></a>
+<a id="community-postgresql-4"></a>
 #### community\.postgresql
 
 * postgresql modules \- the <code>login</code>\, <code>host</code>\, <code>unix\_socket</code> and <code>port</code> aliases have been removed in <code>community\.postgresql 5\.0\.0</code>\. Use the <code>login\_user</code>\, <code>login\_host</code>\, <code>login\_unix\_socket</code> and <code>login\_port</code> options instead \([https\://github\.com/ansible\-collections/community\.postgresql/issues/847](https\://github\.com/ansible\-collections/community\.postgresql/issues/847)\)\.
@@ -2271,7 +3151,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 
 * The deprecated routing to module names with <code>cs\_</code> prefix has been removed\. Use the new module names instead\.
 
-<a id="vmware-vmware-rest-4"></a>
+<a id="vmware-vmware-rest-6"></a>
 #### vmware\.vmware\_rest
 
 * appliance\_access\_consolecli \- The deprecated module has been removed \([https\://github\.com/ansible\-collections/vmware\.vmware\_rest/pull/648](https\://github\.com/ansible\-collections/vmware\.vmware\_rest/pull/648)\)
@@ -2337,10 +3217,10 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 
 * vyos\.vyos \- support for ansible\-core 2\.15 has been dropped\; the minimum supported ansible\-core version is now 2\.16\.0\.
 
-<a id="security-fixes"></a>
+<a id="security-fixes-1"></a>
 ### Security Fixes
 
-<a id="ansible-core-6"></a>
+<a id="ansible-core-10"></a>
 #### Ansible\-core
 
 * <code>ansible\-galaxy collection install</code> \- fix validating <code>FILES\.json</code> entries are contained in the collection before creating them\. \(CVE\-2026\-89091\)
@@ -2361,7 +3241,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 
 * authorized\_key \- fix local privilege escalation via symlink\-following when running as root \([https\://github\.com/ansible\-collections/ansible\.posix/issues/759](https\://github\.com/ansible\-collections/ansible\.posix/issues/759)\)\.
 
-<a id="community-general-4"></a>
+<a id="community-general-8"></a>
 #### community\.general
 
 * proton\_pass lookup plugin \- no longer exposes the personal access token in error messages\, verbose output\, or the process list \([https\://github\.com/ansible\-collections/community\.general/issues/12710](https\://github\.com/ansible\-collections/community\.general/issues/12710)\, [https\://github\.com/ansible\-collections/community\.general/pull/12726](https\://github\.com/ansible\-collections/community\.general/pull/12726)\)\.
@@ -2382,10 +3262,10 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 
 * tests\.yml \- replaced <code>pull\_request\_target</code> trigger with <code>pull\_request</code> for all code\-testing jobs \(<code>sanity</code>\, <code>unit\-galaxy</code>\, <code>ansible\-lint</code>\, <code>build\-import</code>\)\. Using <code>pull\_request\_target</code> exposed repository secrets to workflows that execute untrusted fork code\, creating a potential secret\-exfiltration vector \(pwn request\)\.
 
-<a id="bugfixes"></a>
+<a id="bugfixes-1"></a>
 ### Bugfixes
 
-<a id="ansible-core-7"></a>
+<a id="ansible-core-11"></a>
 #### Ansible\-core
 
 * Add deprecation status to the tree and oneline callback DOCUMENTATION\. \([https\://github\.com/ansible/ansible/issues/87020](https\://github\.com/ansible/ansible/issues/87020)\)
@@ -2464,7 +3344,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * user \- warn if move\_home is true and home directory does not exist \([https\://github\.com/ansible/ansible/issues/37398](https\://github\.com/ansible/ansible/issues/37398)\)\.
 * wait\_for \- use <code>errno\.ENOENT</code> symbolic constant instead of hardcoded value for improved code portability\.
 
-<a id="amazon-aws-3"></a>
+<a id="amazon-aws-5"></a>
 #### amazon\.aws
 
 * aws\_sqs\_queue \- Fix UUID generation in EDA event source plugin to set <code>meta\.uuid</code> as a flat key readable by ansible\-rulebook\, validate the SQS <code>MessageId</code> as a proper RFC 4122 UUID\, and fall back to a deterministic UUID5 when invalid \([https\://github\.com/ansible\-collections/amazon\.aws/pull/3034](https\://github\.com/ansible\-collections/amazon\.aws/pull/3034)\)\.
@@ -2478,6 +3358,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * cloudformation \- Fix SHA1 hashing for FIPS mode compatibility by adding usedforsecurity\=False parameter to support Python running in FIPS\-enabled environments \([https\://github\.com/ansible\-collections/amazon\.aws/pull/2921](https\://github\.com/ansible\-collections/amazon\.aws/pull/2921)\)\.
 * ec2\_spot\_instance \- fix the <code>network\_interfaces\.ipv6\_addresses</code> suboption\, which was defined as <code>ipv6address</code> and serialized to the invalid boto3 key <code>Ipv6address</code> instead of <code>Ipv6Address</code>\, causing a <code>ParamValidationError</code> when requesting a spot instance with an IPv6 address \([https\://github\.com/ansible\-collections/amazon\.aws/issues/2557](https\://github\.com/ansible\-collections/amazon\.aws/issues/2557)\, [https\://github\.com/ansible\-collections/amazon\.aws/pull/3110](https\://github\.com/ansible\-collections/amazon\.aws/pull/3110)\)\.
 * module\_utils \- fix fail\_json\_aws\(\) to work with Python 3\.14 and ansible\-core 2\.19\+ by using try/except to detect fail\_json exception parameter support instead of traceback\.format\_exc\(\) which fails outside exception context in Python 3\.14 \([https\://github\.com/ansible\-collections/amazon\.aws/pull/3103](https\://github\.com/ansible\-collections/amazon\.aws/pull/3103)\)\.
+* module\_utils/acm \- fix <code>KeyError</code> when listing ACM certificates that have no <code>DomainName</code>\, for example a certificate imported without a valid domain name\. The certificate ARN is now used in error messages instead \([https\://github\.com/ansible\-collections/amazon\.aws/issues/2405](https\://github\.com/ansible\-collections/amazon\.aws/issues/2405)\)\.
 * module\_utils/s3 \- Fix MD5 hashing for FIPS mode compatibility by adding usedforsecurity\=False parameter to support Python running in FIPS\-enabled environments \([https\://github\.com/ansible\-collections/amazon\.aws/pull/2921](https\://github\.com/ansible\-collections/amazon\.aws/pull/2921)\)\.
 * rds\_cluster \- Fixed <code>KeyError</code> when stopping or starting clusters because <code>changing\_cluster\_options</code> assumed <code>ApplyImmediately</code> was always present in the parameters \([https\://github\.com/ansible\-collections/amazon\.aws/pull/3041](https\://github\.com/ansible\-collections/amazon\.aws/pull/3041)\)\.
 * rds\_cluster \- fix <code>final\_snapshot\_identifier</code> being silently dropped when deleting a DB cluster with <code>skip\_final\_snapshot\=false</code>\, which made the deletion fail\. The option is now <code>final\_db\_snapshot\_identifier</code>\, matching <code>rds\_instance</code> and the <code>FinalDBSnapshotIdentifier</code> API parameter\, with <code>final\_snapshot\_identifier</code> kept as an alias \([https\://github\.com/ansible\-collections/amazon\.aws/issues/3084](https\://github\.com/ansible\-collections/amazon\.aws/issues/3084)\)\.
@@ -2487,12 +3368,12 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * secretsmanager\_secret \- fixed bug where falsy values \(0\, empty string\, False\) were incorrectly filtered when on\_missing/on\_denied was set to skip or warn\. Now only None values are filtered\. \([https\://github\.com/ansible\-collections/amazon\.aws/pull/2914](https\://github\.com/ansible\-collections/amazon\.aws/pull/2914)\)
 * ubuntu clients over ssm connection plugin failed with timeouts\. dash on ubuntu needs oneline\-commands without \'n\' \([https\://github\.com/ansible\-collections/amazon\.aws/pull/3036](https\://github\.com/ansible\-collections/amazon\.aws/pull/3036)\)
 
-<a id="ansible-mysql-2"></a>
+<a id="ansible-mysql-3"></a>
 #### ansible\.mysql
 
 * mysql\_user \- fix errors on MySQL 9\.7\.0\+ caused by removal of SHA1\(\) SQL function and mysql\_native\_password plugin\. The module now uses <code>IDENTIFIED BY</code> for password management on MySQL 9\.7\.0\+\.
 
-<a id="ansible-netcommon-1"></a>
+<a id="ansible-netcommon-3"></a>
 #### ansible\.netcommon
 
 * cli\_config\: Apply C\(diff\_ignore\_lines\) when comparing the before/after running\-config snapshots on platforms that support neither onbox diff nor generate diff\, so volatile configuration lines no longer cause C\(changed\=true\) on every run \([https\://github\.com/ansible\-collections/ansible\.netcommon/issues/156](https\://github\.com/ansible\-collections/ansible\.netcommon/issues/156)\)\.
@@ -2563,7 +3444,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * Fix aci\_domain\_to\_encap\_pool to no longer delete the domain when state is absent\, and to filter query results by domain\_type when no domain is specified\.
 * Fix aci\_l4l7\_concrete\_interface to allow a concrete interface to be created without a path binding by no longer requiring interface\, pod\_id\, and node\_id when state is present\.
 
-<a id="cisco-ios-1"></a>
+<a id="cisco-ios-4"></a>
 #### cisco\.ios
 
 * ios\_acls \- Correct port to protocol mapping for port 5001 and 5002\.
@@ -2585,7 +3466,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * plugins/modules/ios\_user\.py \- Fix matching existing SSH keys in running configurations while allowing optional trailing whitespace  when using the purge\_keys parameter\.
 * terminal \- Add <code>\% IPv6 routing not enabled</code> to <code>terminal\_stderr\_re</code> so that configuring BGP IPv6/VPNv6 address\-family without <code>ipv6 unicast\-routing</code> correctly raises an error instead of silently succeeding \([https\://github\.com/ansible\-collections/cisco\.ios/issues/1301](https\://github\.com/ansible\-collections/cisco\.ios/issues/1301)\)\.
 
-<a id="cisco-iosxr-2"></a>
+<a id="cisco-iosxr-3"></a>
 #### cisco\.iosxr
 
 * bgp\_global \- Fixed neighbor shutdown state parsing to correctly handle \'no shutdown\' command\, ensuring proper idempotency when toggling neighbor shutdown state\.
@@ -2595,7 +3476,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * netconf \- Parse large XML config strings with <code>huge\_tree\=True</code> in <code>edit\_config</code> to prevent lxml from rejecting payloads exceeding the default 10MB text\-node limit\.
 * route\_maps \- Fix <code>set med \+\<N\></code> / <code>set med \-\<N\></code> parsing in <code>Route\_mapsTemplate</code> so that incremental MED statements using device\-native attached\-sign syntax are no longer silently skipped during fact gathering\.
 
-<a id="cisco-meraki-1"></a>
+<a id="cisco-meraki-5"></a>
 #### cisco\.meraki
 
 * Invocation parameter added to the result\.
@@ -2606,6 +3487,8 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * devices\_live\_tools\_multicast\_routing \- Fixed the internal <em class="title-reference">multicastRoutingId</em> key mapping \(previously stored as <em class="title-reference">multicast\_routing\_id</em>\) and removed it from the update\-comparison logic\.
 * devices\_live\_tools\_ping \- Removed the <em class="title-reference">id</em> entry from the update\-comparison logic\.
 * devices\_live\_tools\_ping\_device \- Removed the <em class="title-reference">id</em> entry from the update\-comparison logic\.
+* devices\_management\_interface \- Removed the bare exception handler in get\_object\_by\_name\(\) that swallowed API read failures \(including the module\'s own fail\_json\) and misreported them as the object not existing\.
+* devices\_management\_interface \- Removed the erroneous mapping of the create operation to rebootDevice\; state\=present now always updates the management interface\, since it is a resource that always pre\-exists and has no create operation\.
 * devices\_sensor\_commands \- Renamed <em class="title-reference">command\_id</em> to <em class="title-reference">commandId</em> and removed the <em class="title-reference">commandId</em> entry from the update\-comparison logic\.
 * devices\_switch\_ports \- Renamed <em class="title-reference">port\_id</em> to <em class="title-reference">portId</em> and removed the <em class="title-reference">portId</em> entry from the update\-comparison logic\.
 * devices\_switch\_routing\_interfaces \- Removed the erroneous <em class="title-reference">interfaceId</em> entry from the update\-comparison logic\.
@@ -2722,6 +3605,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * organizations\_wireless\_zigbee\_devices \- Renamed <em class="title-reference">organization\_id</em> to <em class="title-reference">organizationId</em> and removed the <em class="title-reference">organizationId</em> and <em class="title-reference">id</em> entries from the update\-comparison logic\.
 * organizations\_wireless\_zigbee\_disenrollments \- Fixed the internal <em class="title-reference">organizationId</em>/<em class="title-reference">disenrollmentId</em> key mapping and removed them from the update\-comparison logic\.
 * organizations\_wireless\_zigbee\_door\_locks \- Fixed the internal <em class="title-reference">organizationId</em>/<em class="title-reference">doorLockId</em> key mapping and removed them from the update\-comparison logic\.
+* plugin\_utils/meraki \- exec\_meraki\(\) now fails the task when a write operation\'s API response explicitly reports \"success\"\: false \(as rebootDevice and similar fire\-and\-forget endpoints do on rejection\)\, instead of letting the calling module report changed\=true/failed\=false\. Responses without a \"success\" key\, and read operations\, are unaffected\.
 
 <a id="cisco-mso-3"></a>
 #### cisco\.mso
@@ -2801,7 +3685,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * clickhouse\_quota \- fix interval idempotency\. Since now interval units will be converted to seconds before executing query\. \([https\://github\.com/ansible\-collections/community\.clickhouse/issues/226](https\://github\.com/ansible\-collections/community\.clickhouse/issues/226)\)
 * clickhouse\_role \- fix cluster for drop role \([https\://github\.com/ansible\-collections/community\.clickhouse/pull/215](https\://github\.com/ansible\-collections/community\.clickhouse/pull/215)\)\.
 
-<a id="community-crypto-2"></a>
+<a id="community-crypto-3"></a>
 #### community\.crypto
 
 * gpg\_fingerprint lookup plugin\, gpg\_fingerprint filter plugin \- prevent GnuPG from unnecessarily starting gpg\-agent \([https\://github\.com/ansible\-collections/community\.crypto/issues/1026](https\://github\.com/ansible\-collections/community\.crypto/issues/1026)\, [https\://github\.com/ansible\-collections/community\.crypto/pull/1029](https\://github\.com/ansible\-collections/community\.crypto/pull/1029)\)\.
@@ -2810,7 +3694,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * openssl\_pkcs12 \- prevent use of MLDSA private keys\, which are not supported by PKCS\#12\, or at least cryptography\'s implementation \([https\://github\.com/ansible\-collections/community\.crypto/pull/1044](https\://github\.com/ansible\-collections/community\.crypto/pull/1044)\)\.
 * openssl\_privatekey\_pipe \- on ansible\-core 2\.22\+\, avoid deprecated function \([https\://github\.com/ansible\-collections/community\.crypto/pull/1082](https\://github\.com/ansible\-collections/community\.crypto/pull/1082)\)\.
 
-<a id="community-dns-2"></a>
+<a id="community-dns-3"></a>
 #### community\.dns
 
 * Update Public Suffix List\.
@@ -2818,7 +3702,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * nameserver\_record\_info \- make <code>NSEC3</code> decoding compatible with dnspython 2\.9\.0 \([https\://github\.com/ansible\-collections/community\.dns/pull/360](https\://github\.com/ansible\-collections/community\.dns/pull/360)\)\.
 * various DNS modules \- if <code>zone\_id</code> was combined with an IDN <code>prefix</code>\, the prefix was not converted to punycode \([https\://github\.com/ansible\-collections/community\.dns/pull/340](https\://github\.com/ansible\-collections/community\.dns/pull/340)\)\.
 
-<a id="community-docker-1"></a>
+<a id="community-docker-2"></a>
 #### community\.docker
 
 * Handle empty \'docker compose images\' stdout in case of errors \([https\://github\.com/ansible\-collections/community\.docker/pull/1305](https\://github\.com/ansible\-collections/community\.docker/pull/1305)\)\.
@@ -2828,7 +3712,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * docker\_containers inventory plugin \- the environment fallbacks for <code>docker\_host</code>\, <code>tls\_hostname</code>\, <code>api\_version</code>\, <code>timeout</code>\, <code>tls</code>\, and <code>validate\_certs</code> now finally work \([https\://github\.com/ansible\-collections/community\.docker/issues/1298](https\://github\.com/ansible\-collections/community\.docker/issues/1298)\, [https\://github\.com/ansible\-collections/community\.docker/pull/1299](https\://github\.com/ansible\-collections/community\.docker/pull/1299)\)\.
 * docker\_image\, docker\_image\_pull\, docker\_container \- also handle errors if only <code>errorDetail</code> is set\, but not <code>error</code>\. The <code>error</code> field has been [deprecated in Moby apparently a very long time ago](https\://github\.com/moby/moby/commit/3043c2641990d94298c6377b7ef14709263a4709) \([https\://github\.com/ansible\-collections/community\.docker/pull/1302](https\://github\.com/ansible\-collections/community\.docker/pull/1302)\)\.
 
-<a id="community-general-5"></a>
+<a id="community-general-9"></a>
 #### community\.general
 
 * aix\_devices \- fix <code>chdev</code> command failures being incorrectly reported as successful results\, now properly fails the task when device attribute changes cannot be applied \([https\://github\.com/ansible\-collections/community\.general/pull/12185](https\://github\.com/ansible\-collections/community\.general/pull/12185)\)\.
@@ -3015,7 +3899,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * virt\_install \- remove incorrect <code>required\=True</code> from <code>install\.os</code> parameter to allow <code>install\.no\_install\=true</code> without specifying an OS\.
 * virt\_volume \- fixed capacity/allocation unit parsing to recognize all unit strings documented by libvirt\'s storage volume XML format \(e\.g\. GiB\, MiB\, KB\, TB\)\, instead of silently treating unrecognized units as a multiplier of 1 and attempting a bogus resize \([https\://github\.com/ansible\-collections/community\.libvirt/issues/281](https\://github\.com/ansible\-collections/community\.libvirt/issues/281)\)\.
 
-<a id="community-postgresql-4"></a>
+<a id="community-postgresql-5"></a>
 #### community\.postgresql
 
 * postgres module\_utils \- fix <code>session\_role</code> containing a double quote producing invalid SQL in the <code>SET ROLE</code> issued on connect\, which affects every module in this collection\.
@@ -3142,7 +4026,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * Fixed an issue where forwarder always returns diff when using check\_mode in the system\_dns\_database module even when no changes were made\. Github Issue
 * Fixed the Github issue
 
-<a id="google-cloud-1"></a>
+<a id="google-cloud-3"></a>
 #### google\.cloud
 
 * gcp\_compute inventory plugin \- deduplicate resolved projects when <code>folders\:</code> lists both a folder and one of its descendants\, which previously caused that descendant\'s projects \(and therefore its hosts\) to be resolved twice\.
@@ -3235,7 +4119,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * k8s\_drain \- Fix logic for handling pods with local storage to correctly check for empty\_dir volumes in replicated pods and pods managed by DaemonSets \([https\://github\.com/ansible\-collections/kubernetes\.core/pull/1095](https\://github\.com/ansible\-collections/kubernetes\.core/pull/1095)\)\.
 * k8s\_info \- Handle empty template output gracefully by returning <code>changed\=false</code> instead of failing when Jinja2 template renders to an empty string \([https\://github\.com/ansible\-collections/kubernetes\.core/issues/1042](https\://github\.com/ansible\-collections/kubernetes\.core/issues/1042)\)\.
 
-<a id="lowlydba-sqlserver-2"></a>
+<a id="lowlydba-sqlserver-3"></a>
 #### lowlydba\.sqlserver
 
 * ag\_listener \- <code>ip\_address</code>\, <code>subnet\_mask</code> and <code>dhcp</code> were only used when creating a new listener\, so changing them on an existing listener reported no change and left it untouched\. These settings can\'t be altered in place\, so a mismatch between the requested and current IP configuration now drops and re\-creates the listener via <code>Remove\-DbaAgListener</code> and <code>Add\-DbaAgListener</code> \([https\://github\.com/lowlydba/lowlydba\.sqlserver/issues/376](https\://github\.com/lowlydba/lowlydba\.sqlserver/issues/376)\)\.
@@ -3282,7 +4166,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * website \- fix failure to set bindings \(unsupported protocols result in partial filtering\) \([https\://github\.com/ansible\-collections/microsoft\.iis/pull/71](https\://github\.com/ansible\-collections/microsoft\.iis/pull/71)\)
 * website\_info \- Fix logic for determining <code>use\_ccs</code> is set to take into account new SSL flags added in Server 1809 or newer \- [https\://github\.com/ansible\-collections/microsoft\.iis/pull/57](https\://github\.com/ansible\-collections/microsoft\.iis/pull/57)
 
-<a id="netapp-ontap-2"></a>
+<a id="netapp-ontap-5"></a>
 #### netapp\.ontap
 
 * na\_ontap\_iscsi\_security \- Fixed issue with querying iscsi security settings for a given initiator based on svm\.
@@ -3303,13 +4187,13 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * na\_sg\_org\_container \- fix issue with setting object versioning state for buckets\.
 * na\_sg\_org\_group \- fix idempotency issue when managing S3 bucket policies\.
 
-<a id="netapp-eseries-santricity-3"></a>
+<a id="netapp-eseries-santricity-4"></a>
 #### netapp\_eseries\.santricity
 
 * na\_santricity\_volume and nar\_santricity\_host \- Restore backwards compatibility for the renamed <code>raid\_level</code> volume option by accepting it as an alias of <code>ddp\_raid\_level</code>\.
 * nar\_santricity\_common \- Improve system API URL validation by forcing URL checks to run outside check mode and ignoring skipped URI results\.
 
-<a id="netbox-netbox"></a>
+<a id="netbox-netbox-1"></a>
 #### netbox\.netbox
 
 * Reverted the slug\-generation change introduced in 3\.23\.0\, restoring the pre\-3\.23\.0 behavior \(leading and trailing separators are no longer trimmed\)\. The 3\.23\.0 change altered auto\-generated slugs\, breaking idempotency for playbooks that rely on the derived slug as a lookup key\, and it shipped in a minor release contrary to semantic versioning\. The upstream\-aligned slug generation will return in a future major release \([https\://github\.com/netbox\-community/ansible\_modules/issues/1563](https\://github\.com/netbox\-community/ansible\_modules/issues/1563)\)\.
@@ -3506,7 +4390,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 
 * plugins/module\_utils/splunk\.py \- wrapped the <code>ansible\.utils</code> collection import in a <code>try/except</code> block so that <code>ansible\-test sanity \-\-test import</code> no longer raises <code>ModuleNotFoundError</code> in the isolated sanity environment\.
 
-<a id="telekom-mms-icinga-director-1"></a>
+<a id="telekom-mms-icinga-director-3"></a>
 #### telekom\_mms\.icinga\_director
 
 * fix\: prevent simultaneous deploy handler \([https\://github\.com/telekom\-mms/ansible\-collection\-icinga\-director/pull/323](https\://github\.com/telekom\-mms/ansible\-collection\-icinga\-director/pull/323)\)
@@ -3516,7 +4400,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 
 * content\_view \- scope lifecycle\_environments by organization to avoid errors with duplicate names across organizations \([https\://github\.com/theforeman/foreman\-ansible\-modules/pull/1980](https\://github\.com/theforeman/foreman\-ansible\-modules/pull/1980)\)
 
-<a id="vmware-vmware-1"></a>
+<a id="vmware-vmware-3"></a>
 #### vmware\.vmware
 
 * event\_query \- <code>deploy\_content\_library\_ovf</code>\, <code>deploy\_content\_library\_template</code> and <code>deploy\_folder\_template</code> report a virtual machine\, but were labelled <code>content\_library</code> and <code>folder</code> \([https\://github\.com/ansible\-collections/vmware\.vmware/pull/414](https\://github\.com/ansible\-collections/vmware\.vmware/pull/414)\)\.
@@ -3544,7 +4428,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * vm\_snapshot \- remove empty string default for the description field\. Descriptions will only be updated if you specify one\. Fixes [https\://github\.com/ansible\-collections/vmware\.vmware/issues/395](https\://github\.com/ansible\-collections/vmware\.vmware/issues/395)
 * vm\_snapshot\_revert \- search the snapshot tree fully to find a matching snapshot Fixes [https\://github\.com/ansible\-collections/vmware\.vmware/issues/330](https\://github\.com/ansible\-collections/vmware\.vmware/issues/330)
 
-<a id="vmware-vmware-rest-5"></a>
+<a id="vmware-vmware-rest-7"></a>
 #### vmware\.vmware\_rest
 
 * appliance\_networking \- Add <code>present</code> to the <code>state</code> choices so the <code>ipv6\_enabled</code> update can actually be applied\. Previously <code>state</code> only accepted <code>reset</code>\, leaving the IPv4/IPv6 update path unreachable\.
@@ -3588,10 +4472,10 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * vyos\_user \- Set explicit <code>no\_log\=False</code> on <code>update\_password</code> so Ansible does not treat it as sensitive and hide it from task output\.
 * vyos\_vlan \- fix purge generating invalid <code>delete \.\.\. vif None</code> commands for bare interfaces without VLAN sub\-interfaces\.
 
-<a id="known-issues"></a>
+<a id="known-issues-1"></a>
 ### Known Issues
 
-<a id="ansible-core-8"></a>
+<a id="ansible-core-12"></a>
 #### Ansible\-core
 
 * Secret masking \- when <code>ANSIBLE\_DEBUG\=1</code> is set\, the raw stdout and stderr of commands executed on the target\, including module results\, are displayed before the secrets contained in the module result have been registered for masking\. Secrets which are only known to the module\, such as <code>no\_log</code> option values\, may therefore be shown in plaintext in debug output\.
@@ -3621,10 +4505,10 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 
 * community\.general\.proton\_pass \- Fetch secrets from Proton Pass via the <code>pass\-cli</code> command\-line tool\.
 
-<a id="new-modules"></a>
+<a id="new-modules-1"></a>
 ### New Modules
 
-<a id="ansible-mysql-3"></a>
+<a id="ansible-mysql-4"></a>
 #### ansible\.mysql
 
 * ansible\.mysql\.mysql\_binlog\_info \- Gather MySQL or MariaDB binary log information
@@ -3667,13 +4551,13 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * community\.clickhouse\.clickhouse\_script \- Run SQL queries from a file
 * community\.clickhouse\.clickhouse\_settings\_profile \- Creates\, removes or modify a ClickHouse settings profile using the clickhouse\-driver Client interface
 
-<a id="community-crypto-3"></a>
+<a id="community-crypto-4"></a>
 #### community\.crypto
 
 * community\.crypto\.openssl\_pkcs12\_extract \- Extract certificate and private key from PKCS\#12 archive\.
 * community\.crypto\.openssl\_pkcs12\_info \- Return certificates and \(optionally\) private key of a PKCS\#12 file\.
 
-<a id="community-dns-3"></a>
+<a id="community-dns-4"></a>
 #### community\.dns
 
 * community\.dns\.infomaniak\_dns\_record \- Add or delete a single record in Infomaniak DNS service\.
@@ -3683,7 +4567,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * community\.dns\.infomaniak\_dns\_record\_sets \- Bulk synchronize DNS record sets in Infomaniak DNS service\.
 * community\.dns\.infomaniak\_dns\_zone\_info \- Retrieve zone information in Infomaniak DNS service\.
 
-<a id="community-general-6"></a>
+<a id="community-general-10"></a>
 #### community\.general
 
 * community\.general\.appimage \- Manage AppImage packages\.
@@ -3723,7 +4607,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * dellemc\.powerflex\.storage\_node \- Manage storage node on Dell PowerFlex 5\.x
 * dellemc\.powerflex\.thin\_clone \- Create Thin Clones on Dell PowerFlex 5\.x \(Gen2\)
 
-<a id="fortinet-fortimanager-1"></a>
+<a id="fortinet-fortimanager-3"></a>
 #### fortinet\.fortimanager
 
 * fortinet\.fortimanager\.fmgr\_antivirus\_profile\_websocket \- Configure WEBSOCKET AntiVirus options\.
@@ -3773,7 +4657,7 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * microsoft\.iis\.authentication \- Configures authentication options in IIS\.
 * microsoft\.iis\.page\_order \- Configures default document order in IIS\.
 
-<a id="netapp-ontap-3"></a>
+<a id="netapp-ontap-6"></a>
 #### netapp\.ontap
 
 * netapp\.ontap\.na\_ontap\_user\_role\_config \- NetApp ONTAP local user account restrictions
@@ -3816,12 +4700,12 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * purestorage\.flashblade\.purefb\_s3\_export\_policy \- Manage FlashBlade S3 Export Policies
 * purestorage\.flashblade\.purefb\_s3acc\_export \- Manage FlashBlade Object Store Account exports
 
-<a id="telekom-mms-icinga-director-2"></a>
+<a id="telekom-mms-icinga-director-4"></a>
 #### telekom\_mms\.icinga\_director
 
 * telekom\_mms\.icinga\_director\.icinga\_importsource \- Manage import sources in Icinga2 Director
 
-<a id="vmware-vmware-2"></a>
+<a id="vmware-vmware-4"></a>
 #### vmware\.vmware
 
 * vmware\.vmware\.esxi\_info \- Gathers information about one or more ESXi hosts
@@ -3829,13 +4713,13 @@ If not mentioned explicitly\, the changes are reported in the combined changelog
 * vmware\.vmware\.esxi\_service \- Manage the state and startup policy of a service on an ESXi host
 * vmware\.vmware\.esxi\_service\_info \- Gather information about the services on an ESXi host
 
-<a id="vmware-vmware-rest-6"></a>
+<a id="vmware-vmware-rest-8"></a>
 #### vmware\.vmware\_rest
 
 * vmware\.vmware\_rest\.content\_library\_info \- Gather information about vCenter content libraries\.
 * vmware\.vmware\_rest\.content\_library\_subscriptions\_info \- Gather information about the subscriptions of a published content library\.
 
-<a id="unchanged-collections"></a>
+<a id="unchanged-collections-1"></a>
 ### Unchanged Collections
 
 * chocolatey\.chocolatey \(still version 1\.6\.0\)

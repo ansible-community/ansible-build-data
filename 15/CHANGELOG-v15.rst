@@ -7,6 +7,844 @@ This changelog describes changes since Ansible 14.0.0.
 .. contents::
   :depth: 2
 
+v15.1.0
+=======
+
+.. contents::
+  :local:
+  :depth: 2
+
+Release Summary
+---------------
+
+Release Date: 2026-12-01
+
+`Porting Guide <https://docs.ansible.com/projects/ansible/devel/porting_guides.html>`_
+
+Ansible-core
+------------
+
+Ansible 15.1.0 contains ansible-core version 2.22.1.
+This is a newer version than version 2.22.0 contained in the previous Ansible release.
+
+The changes are reported in the combined changelog below.
+
+Changed Collections
+-------------------
+
+If not mentioned explicitly, the changes are reported in the combined changelog below.
+
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Collection                  | Ansible 15.0.0 | Ansible 15.1.0 | Notes                                                                                                                                                                                                           |
++=============================+================+================+=================================================================================================================================================================================================================+
+| amazon.aws                  | 12.0.0         | 12.1.0         |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ansible.mariadb             | 6.0.2          | 6.0.3          |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ansible.mysql               | 5.2.0          | 5.2.1          |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ansible.netcommon           | 8.7.1          | 8.8.0          |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| azure.azcollection          | 4.2.0          | 4.3.0          | Unfortunately, this collection does not provide changelog data in a format that can be processed by the changelog generator.                                                                                    |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| cisco.ios                   | 11.6.0         | 11.7.1         |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| cisco.iosxr                 | 13.0.0         | 13.0.1         |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| cisco.meraki                | 2.25.1         | 2.26.1         |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| community.crypto            | 3.5.1          | 3.6.0          |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| community.dns               | 4.3.1          | 4.3.2          |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| community.docker            | 5.4.0          | 5.4.1          |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| community.general           | 14.0.1         | 14.1.0         |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| community.postgresql        | 5.1.1          | 5.1.3          |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| community.routeros          | 3.23.0         | 3.24.0         |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| community.zabbix            | 4.2.0          | 4.3.0          |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| cyberark.conjur             | 1.3.14         | 1.3.15         | You can find the collection's changelog at `https://github.com/cyberark/ansible-conjur-collection/blob/master/CHANGELOG.md <https://github.com/cyberark/ansible-conjur-collection/blob/master/CHANGELOG.md>`__. |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| fortinet.fortimanager       | 2.15.0         | 2.16.0         |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| google.cloud                | 1.15.0         | 1.16.0         |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| grafana.grafana             | 6.1.0          | 6.2.0          |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| hitachivantara.vspone_block | 4.9.0          | 4.9.2          |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| lowlydba.sqlserver          | 3.1.0          | 3.1.1          |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| netapp.ontap                | 24.0.0         | 24.1.0         |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| netapp_eseries.santricity   | 2.0.3          | 2.0.4          |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| netbox.netbox               | 3.23.1         | 3.24.0         |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| openstack.cloud             | 2.6.0          | 2.7.0          | Unfortunately, this collection does not provide changelog data in a format that can be processed by the changelog generator.                                                                                    |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ravendb.ravendb             | 1.0.4          | 1.1.1          | Unfortunately, this collection does not provide changelog data in a format that can be processed by the changelog generator.                                                                                    |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| telekom_mms.icinga_director | 2.6.1          | 2.7.0          |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| vmware.vmware               | 2.12.0         | 2.13.0         |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| vmware.vmware_rest          | 5.0.0          | 5.1.0          |                                                                                                                                                                                                                 |
++-----------------------------+----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Major Changes
+-------------
+
+community.zabbix
+~~~~~~~~~~~~~~~~
+
+- zabbix_agent role - add support for Zabbix 8.0 LTS. When ``zabbix_agent_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_agent_version`` to keep the previous version.
+- zabbix_javagateway role - add support for Zabbix 8.0 LTS. When ``zabbix_javagateway_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_javagateway_version`` to keep the previous version.
+- zabbix_proxy role - add support for Zabbix 8.0 LTS. When ``zabbix_proxy_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_proxy_version`` to keep the previous version.
+- zabbix_server role - add support for Zabbix 8.0 LTS. When ``zabbix_server_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_server_version`` to keep the previous version.
+- zabbix_web role - add support for Zabbix 8.0 LTS. When ``zabbix_web_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_web_version`` to keep the previous version.
+- zabbix_web_service role - add support for Zabbix 8.0 LTS. When ``zabbix_web_service_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_web_service_version`` to keep the previous version.
+
+netapp.ontap
+~~~~~~~~~~~~
+
+- na_ontap_ems_destination - GCNV support added to the module.
+- na_ontap_job_schedule - GCNV support added to the module.
+- na_ontap_name_service_switch - GCNV support added to the module.
+- na_ontap_nfs - GCNV support added to the module.
+- na_ontap_qos_policy_group - GCNV support added to the module.
+- na_ontap_security_ipsec_ca_certificate - AWS Lambda support added to the module.
+- na_ontap_snapmirror_policy - GCNV support added to the module.
+
+Minor Changes
+-------------
+
+Ansible-core
+~~~~~~~~~~~~
+
+- ansible-test - Update base and default containers.
+
+amazon.aws
+~~~~~~~~~~
+
+- ec2_vpc_nat_gateway - Added ``availability_mode`` and ``vpc_id`` parameters for regional NAT gateway support (https://github.com/ansible-collections/amazon.aws/pull/2989).
+- ec2_vpc_nat_gateway - The ``release_eip`` option now correctly releases all EIP addresses when deleting a NAT gateway with multiple addresses (https://github.com/ansible-collections/amazon.aws/pull/2989).
+- ec2_vpc_nat_gateway_info - Added return field documentation for regional NAT gateway fields ``availability_mode``, ``auto_scaling_ips``, ``auto_provision_zones``, and ``route_table_id`` (https://github.com/ansible-collections/amazon.aws/pull/2989).
+
+ansible.netcommon
+~~~~~~~~~~~~~~~~~
+
+- enable become plugin - mark the ``become_pass`` option as sensitive so that ansible-core 2.22+ will automatically redact its values in outputs (https://github.com/ansible-collections/ansible.netcommon/pull/816).
+- grpc connection plugin - mark the ``password`` option as sensitive so that ansible-core 2.22+ will automatically redact its values in outputs (https://github.com/ansible-collections/ansible.netcommon/pull/816).
+- httpapi connection plugin - mark the ``password`` option as sensitive so that ansible-core 2.22+ will automatically redact its values in outputs (https://github.com/ansible-collections/ansible.netcommon/pull/816).
+- libssh connection plugin - mark the ``password`` and ``private_key_passphrase`` options as sensitive so that ansible-core 2.22+ will automatically redact its values in outputs (https://github.com/ansible-collections/ansible.netcommon/pull/816).
+- netconf connection plugin - mark the ``password`` option as sensitive so that ansible-core 2.22+ will automatically redact its values in outputs (https://github.com/ansible-collections/ansible.netcommon/pull/816).
+- network_cli connection plugin - mark the ``password`` option as sensitive so that ansible-core 2.22+ will automatically redact its values in outputs (https://github.com/ansible-collections/ansible.netcommon/pull/816).
+
+cisco.ios
+~~~~~~~~~
+
+- ios_bgp_address_family - add ``neighbors.bmp_activate.servers`` to activate several BMP servers for a neighbor. ``bmp_activate.server`` keeps working and is folded into ``servers``.
+- ios_bgp_global - add ``bmp.servers`` to manage multiple BMP servers (1-4) with ``number``, ``activate``, ``address``, ``description``, ``failure_retry_delay``, ``flapping_delay``, ``initial_delay``, ``set_ip_dscp``, ``stats_reporting_period`` and ``update_source``. ``bmp.server`` and ``bmp.server_options`` keep working and are folded into ``bmp.servers``, but ``bmp.servers`` is preferred.
+- ios_bgp_global - add ``neighbors.bmp_activate.servers`` to activate several BMP servers for a neighbor. ``bmp_activate.server`` keeps working and is folded into ``servers``.
+- ios_bgp_global - add ``peer_group_declaration`` to declare or remove BGP peer-groups, alongside string-based ``peer_group`` member assignments.
+- ios_flow_monitor_global - new resource module to manage Flexible NetFlow records, exporters, samplers, and monitors on Cisco IOS XE.
+- ios_flow_monitor_interfaces - new resource module to manage per-interface flow monitor assignments on Cisco IOS XE.
+- ios_l3_interfaces - add ``tcp_adjust_mss`` (``ip tcp adjust-mss``) and ``ipv6_tcp_adjust_mss`` (``ipv6 tcp adjust-mss``) to adjust the TCP MSS of SYN packets that pass through an interface. The valid range depends on the platform and the IOS XE version and is not validated by the module.
+- ios_monitor_sessions - New resource module for declarative management of SPAN (Switched Port Analyzer) monitor sessions on Cisco IOS-XE devices. Supports all standard states (merged, replaced, overridden, deleted, rendered, gathered, parsed) and handles IOS-XE range notation and per-direction source interface consolidation.
+- ios_monitor_sessions - add ERSPAN source sessions for IOS-XE routers such as C8000V that reject local SPAN.
+- ios_route_maps - Add support for C(set large-community) in route-map entries, including multi-value lists, the additive flag, and large-community none.
+
+cisco.meraki
+~~~~~~~~~~~~
+
+- CI - Added ansible-core 2.16 to the sanity test matrix and updated the partner certification checker workflow to v6.0.0.
+- Collection updated to the Cisco Meraki Dashboard API v1.76.0.
+- administered_licensing_subscription_entitlements_info - Added the `subscriptionType` parameter.
+- devices_appliance_dhcp_subnets_info - Added new plugin. Return the DHCP subnet information for an appliance.
+- devices_appliance_interfaces_ports - Added new plugin. Update configurations for an appliance's specified port.
+- devices_appliance_interfaces_ports_update - Added the `profile` parameter.
+- devices_appliance_prefixes_delegated_info - Added new plugin. Return current delegated IPv6 prefixes on an appliance.
+- devices_appliance_prefixes_delegated_vlan_assignments_info - Added new plugin. Return prefixes assigned to all IPv6 enabled VLANs on an appliance.
+- devices_camera_analytics_overview_info - Added new plugin. Returns an overview of aggregate analytics data for a timespan.
+- devices_camera_analytics_recent_info - Added new plugin. Returns most recent record for analytics zones.
+- devices_camera_analytics_zones_history_info - Added new plugin. Return historical records for analytic zones.
+- devices_camera_analytics_zones_info - Added new plugin. Returns all configured analytic zones for this camera.
+- devices_camera_sense_object_detection_models_info - Added new plugin. Returns the MV Sense object detection model list for the given camera.
+- devices_certificates_revoke - Added new plugin. Revoke a device certificate.
+- devices_clients_info - Added new plugin. List the clients of a device, up to a maximum of a month ago.
+- devices_live_tools_arp_table - Added the `arpTableId` parameter.
+- devices_live_tools_arp_table_info - Added the `arpTableId`, `serial` parameters.
+- devices_live_tools_cable_test - Added the `id` parameter.
+- devices_live_tools_cable_test_info - Added the `id`, `serial` parameters.
+- devices_live_tools_mac_table - Added the `mac` parameter.
+- devices_live_tools_route_details - Added new plugin. Enqueue a live tool job to fetch route details from a device.
+- devices_live_tools_route_details_info - Added new plugin. Return a route details live tool job for a device.
+- devices_live_tools_routing_table_lookups - Added the `vrf` parameter.
+- devices_live_tools_throughput_test - Added the `throughputTestId` parameter.
+- devices_live_tools_throughput_test_info - Added the `serial`, `throughputTestId` parameters.
+- devices_live_tools_wake_on_lan - Added the `wakeOnLanId` parameter.
+- devices_live_tools_wake_on_lan_info - Added the `serial`, `wakeOnLanId` parameters.
+- devices_loss_and_latency_history_info - Added new plugin. Get the uplink loss percentage and latency in milliseconds, and goodput in kilobits per second for MX, MG and Z devices.
+- devices_switch_ports - Added the `fastPoe`, `perpetualPoe` parameters.
+- devices_switch_ports_statuses_packets_info - Added new plugin. Return the packet counters for all the ports of a switch.
+- devices_switch_routing_interfaces - Added the `bidirectionalForwardingDetection` parameter.
+- devices_switch_routing_interfaces_dhcp - Added the `dhcpDefaultRouterIps`, `dhcpDomainName` parameters.
+- devices_wireless_radio_overrides - Added new plugin. Update 2.4 GHz, 5 GHz, and 6 GHz radio settings channel, channel width, power, and enable/disable that override RF profiles.
+- devices_wireless_radio_overrides_info - Added new plugin. Return the radio overrides of a device.
+- event_query - `facts.device_type` now uses the normalized AAP indirect node counting taxonomy required by ansible-lint: `resource` for `cisco.meraki.devices` and `cisco.meraki.devices_info`, and `organizational_unit` for `cisco.meraki.networks_info`. The Meraki product type is kept in the new `meraki_product_type` fact.
+- galaxy.yml - Added `build_ignore` entries so development and CI files (tests, docs, scripts, GitHub workflows, helper scripts such as run_all_playbooks.py, local logs and local credential files) are no longer included in the collection artifact.
+- galaxy.yml - Declared the collection license with the SPDX identifier `GPL-3.0-or-later`, so the license type is shown on Automation Hub and Galaxy.
+- networks_appliance_clients_security_events_info - Added new plugin. List the security events for a client.
+- networks_appliance_firewall_inbound_cellular_firewall_rules - Added new plugin. Update the inbound cellular firewall rules of an MX network.
+- networks_appliance_firewall_inbound_cellular_firewall_rules_info - Added new plugin. Return the inbound cellular firewall rules for an MX network.
+- networks_appliance_rf_profiles - Added the `rfProfileId` parameter.
+- networks_appliance_rf_profiles_info - Added the `rfProfileId` parameter.
+- networks_appliance_security_events_info - Added new plugin. List the security events for a network.
+- networks_appliance_security_https_inspection - Added new plugin. Update HTTPS inspection configuration for a network.
+- networks_appliance_security_intrusion - Added the `policy` parameter.
+- networks_appliance_single_lan - Added the `vrf` parameter.
+- networks_appliance_static_routes - Added the `vrf` parameter.
+- networks_appliance_traffic_shaping_vpn_exclusions - Added the `applicationCategoryMapping` parameter.
+- networks_appliance_uplinks_usage_history_info - Added new plugin. Get the sent and received bytes for each uplink of a network.
+- networks_appliance_vpn_bgp - Added the `ipv6`, `localAsNumber`, `priorityRoute`, `tunnelDownTermination` parameters.
+- networks_appliance_vpn_site_to_site_vpn - Added the `confirmed`, `natTraversal` parameters.
+- networks_bluetooth_clients_info - Added the `direction`, `endingBefore`, `perPage`, `startingAfter`, `t0`, `timespan`, `total_pages` parameters.
+- networks_camera_schedules_info - Added new plugin. Returns a list of all camera recording schedules.
+- networks_campus_gateway_clusters - Added new plugin. Create a cluster and add campus gateways to it.
+- networks_campus_gateway_ssids_mdns - Added new plugin. Update the mDNS gateway settings and rules for a SSID and cluster.
+- networks_clients_application_usage_info - Added new plugin. Return the application usage data for clients.
+- networks_clients_bandwidth_usage_history_info - Added new plugin. Returns a timeseries of total traffic consumption rates for all clients on a network within a given timespan, in megabits per second.
+- networks_clients_traffic_history_info - Added new plugin. Return the client's network traffic data over time.
+- networks_clients_usage_histories_info - Added new plugin. Return the usage histories for clients.
+- networks_clients_usage_history_info - Added new plugin. Return the client's daily usage history.
+- networks_firmware_upgrades - Added the `featureLossAcknowledgements` parameter.
+- networks_network_health_channel_utilization_info - Added new plugin. Get the channel utilization over each radio for all APs in a network.
+- networks_sm_devices_restrictions_info - Added new plugin. List the restrictions on a device.
+- networks_sm_profiles_info - Added the `direction`, `endingBefore`, `perPage`, `startingAfter`, `total_pages` parameters.
+- networks_splash_login_attempts_info - Added new plugin. List the splash login attempts for a network.
+- networks_switch_settings - Added the `clientTracking` parameter.
+- networks_switch_stacks_routing_interfaces - Added the `bidirectionalForwardingDetection` parameter.
+- networks_switch_stacks_routing_interfaces_dhcp - Added the `dhcpDefaultRouterIps`, `dhcpDomainName` parameters.
+- networks_traffic_info - Added new plugin. Return the traffic analysis data for this network.
+- networks_vlan_profiles - Added the `activeVlans` parameter.
+- networks_wireless_air_marshal_info - Added new plugin. List Air Marshal scan results from a network.
+- networks_wireless_clients_connectivity_events_info - Added new plugin. List the wireless connectivity events for a client within a network in the timespan.
+- networks_wireless_clients_latency_history_info - Added new plugin. Return the latency history for a client.
+- networks_wireless_devices_latency_stats_info - Added new plugin. Aggregated latency info for this network, grouped by node.
+- networks_wireless_rf_profiles - Added the `dot11be` parameter.
+- networks_wireless_ssids - Added the `campusGateway`, `dot11k` parameters.
+- networks_wireless_ssids_overrides - Added new plugin. Update the overrides for this SSID.
+- networks_wireless_ssids_overrides_info - Added new plugin. Display the overrides for this SSID.
+- networks_wireless_ssids_owe - Added new plugin. Update the OWE transition pairs for a network.
+- organizations_action_batches_info - Added the `direction`, `endingBefore`, `perPage`, `sortOrder`, `startingAfter`, `total_pages` parameters.
+- organizations_api_rest_provisioning_pipelines_info - Added new plugin. List pipelines with operation and status metadata, sorted by pipeline ID. Pipeline IDs are assigned in creation order, so newer pipelines are returned first by default; sortOrder controls that ID order.
+- organizations_appliance_devices_interfaces_ports_profiles_assignments_info - Added new plugin. Returns MX port profile assignments.
+- organizations_appliance_security_events_info - Added new plugin. List the security events for an organization.
+- organizations_appliance_security_https_inspection_by_network_info - Added new plugin. List HTTPS inspection status and configuration for appliances in the organization.
+- organizations_appliance_security_httpsi_certificates - Added new plugin. Upload an HTTPS Inspection certificate to MX devices in the same organization.
+- organizations_appliance_security_httpsi_info - Added new plugin. Retrieve the HTTPS Inspection state for all security appliances in an organization.
+- organizations_appliance_security_intrusion_policies - Added new plugin. Create a new intrusion policy for the organization.
+- organizations_appliance_security_intrusion_policies_info - Added new plugin. List the intrusion policies configured for an organization along with base policies.
+- organizations_appliance_security_intrusion_policies_overviews_info - Added new plugin. List counts for the intrusion and base policies configured for an organization.
+- organizations_appliance_security_intrusion_policies_rule_groups_overrides_declare - Added new plugin. Declare the desired rule group overrides for an intrusion policy.
+- organizations_appliance_security_intrusion_policies_rules_overrides_declare - Added new plugin. Declare the desired rule overrides for an intrusion policy.
+- organizations_appliance_security_intrusion_rule_groups_info - Added new plugin. List the rule groups that belong to a security policy.
+- organizations_appliance_security_intrusion_rule_groups_overrides - Added new plugin. Delete a rule group override for an intrusion policy.
+- organizations_appliance_security_intrusion_rule_groups_overrides_info - Added new plugin. List the rule group overrides configured for an intrusion policy.
+- organizations_appliance_security_intrusion_rule_groups_overviews_info - Added new plugin. List counts for the child rule groups and rules for each rule group in a security policy.
+- organizations_appliance_security_intrusion_rules_info - Added new plugin. List the rules that belong to a security policy.
+- organizations_appliance_security_intrusion_rules_overrides - Added new plugin. Delete a rule override for an intrusion policy.
+- organizations_appliance_security_intrusion_rules_overrides_info - Added new plugin. List the rule overrides configured for an intrusion policy.
+- organizations_appliance_uplink_statuses_info - Added new plugin. List the uplink status of every Meraki MX appliance, Z series appliance, and Secure Router in the organization.
+- organizations_appliance_vpn_stats_info - Added new plugin. Show VPN history stats for networks in an organization.
+- organizations_appliance_vpn_statuses_info - Added new plugin. Show VPN status for networks in an organization.
+- organizations_assurance_alerts_profiles - Added new plugin. Create an alert profile.
+- organizations_assurance_alerts_profiles_info - Added new plugin. List the alert profiles for this organization.
+- organizations_assurance_impacted_device_wireless_by_network_info - Added new plugin. Returns count of impacted wireless devices per network on a given organization and time range.
+- organizations_assurance_wireless_experience_successful_connections_by_network_info - Added new plugin. Returns connection and client counts aggregated by network for the requested time window.
+- organizations_branding_policies - Added the `appearance` parameter.
+- organizations_camera_onboarding_statuses - Added new plugin. Notify that credential handoff to camera has completed.
+- organizations_camera_onboarding_statuses_info - Added new plugin. Fetch onboarding status of cameras.
+- organizations_camera_roles - Added the `roleId` parameter.
+- organizations_camera_roles_info - Added the `roleId` parameter.
+- organizations_campus_gateway_clients_usage_by_network_by_cluster_info - Added new plugin. Returns client usage details for campus gateway clusters within an organization.
+- organizations_campus_gateway_clusters_failover_targets_by_cluster_info - Added new plugin. List the failover targets of the Campus Gateway clusters, grouped by cluster.
+- organizations_campus_gateway_clusters_failover_targets_info - Added new plugin. List the details of a Failover Targets for a Campus Gateway cluster.
+- organizations_campus_gateway_clusters_networks_overviews_info - Added new plugin. List networks tunneling through Campus Gateway clusters with their AP, ssids and client counts.
+- organizations_campus_gateway_clusters_provision - Added new plugin. Provisions a cluster,adds campus gateways to it and associate/dissociate failover targets.
+- organizations_campus_gateway_clusters_ssids_info - Added new plugin. List SSIDs tunneling through Campus Gateway clusters.
+- organizations_campus_gateway_clusters_tunnelable_info - Added new plugin. List available campus gateway clusters that can be used for wireless network tunneling.
+- organizations_campus_gateway_clusters_tunneling_batch_update - Added new plugin. Update MCG cluster-network tunnel settings for multiple networks.
+- organizations_campus_gateway_clusters_tunneling_by_cluster_by_network_info - Added new plugin. List all the MCG cluster-network tunnel settings.
+- organizations_campus_gateway_connections_info - Added new plugin. List the details of APs tunneling through the Campus Gateway clusters.
+- organizations_campus_gateway_connections_overview_info - Added new plugin. List the count of connections APs with tunneling status up and down through the Campus Gateway clusters.
+- organizations_campus_gateway_devices_system_cpu_load_info - Added new plugin. Return the latest CPU load averages reported by Campus Gateway devices.
+- organizations_certificates_authorities - Added new plugin. Delete a certificate authority.
+- organizations_certificates_authorities_info - Added new plugin. List certificate authorities for an organization.
+- organizations_certificates_authorities_jobs_info - Added new plugin. Return the status and result of a certificate authority job.
+- organizations_certificates_authorities_revoke - Added new plugin. Revoke a trusted feature certificate authority.
+- organizations_certificates_revocation_lists_info - Added new plugin. Return full certificate revocation lists CRLs for the organization's certificate authorities.
+- organizations_config_templates_switch_profiles_ports - Added the `fastPoe`, `perpetualPoe` parameters.
+- organizations_configuration_changes_info - Added new plugin. View the Change Log for your organization.
+- organizations_devices_certificates_info - Added new plugin. List device certificates for the organization.
+- organizations_inventory_devices_swaps_bulk - Added new plugin. Swap the devices identified by devices.old with a devices.new, then perform the afterAction on the devices.old.
+- organizations_inventory_devices_swaps_bulk_info - Added new plugin. List of device swaps for a given request ID {id} .
+- organizations_networks_groups - Added new plugin. Create a network group.
+- organizations_networks_groups_bulk_assign - Added new plugin. Add networks to a network group.
+- organizations_networks_groups_bulk_unassign - Added new plugin. Remove networks from a network group.
+- organizations_networks_groups_info - Added new plugin. List the network groups in an organization.
+- organizations_networks_groups_overview_by_group_info - Added new plugin. List the client and status overview information for the network groups in an organization.
+- organizations_policies_global_firewall_rulesets_rules - Added the `logging` parameter.
+- organizations_policies_global_group_policies_firewall_rulesets_assignments - Added the `staged` parameter.
+- organizations_policies_global_group_policies_firewall_rulesets_assignments_commit - Added new plugin. Commit staged Organization-Wide Policy Ruleset Assignments.
+- organizations_policies_global_group_policies_networks_assignments_bulk_assign - Added new plugin. Assign Network Enforcement Targets to an Organization-Wide Policy.
+- organizations_policies_global_group_policies_networks_assignments_bulk_delete - Added new plugin. Remove Network Enforcement Targets from an Organization-Wide Policy.
+- organizations_policies_global_group_policies_networks_assignments_info - Added new plugin. List Network Enforcement Target Assignments for Organization-Wide policies for the specified organization.
+- organizations_policies_global_group_policies_networks_info - Added new plugin. List all available Network Enforcement Targets for an Organization and their associated Organization-Wide Policies if applicable.
+- organizations_sase_sites_detach - Added the `items` parameter.
+- organizations_sm_admins_roles - Added the `roleId` parameter.
+- organizations_sm_admins_roles_info - Added the `roleId` parameter.
+- organizations_summary_sustainability_daily_consumer_metrics_networks_info - Added new plugin. Lists daily consumer metrics for networks.
+- organizations_summary_sustainability_summary_consumer_metrics_device_categories_aggregated_info - Added new plugin. Lists summary consumer metrics aggregated by device category.
+- organizations_summary_sustainability_summary_consumer_metrics_device_categories_info - Added new plugin. Lists available device categories for sustainability metrics with their corresponding device types.
+- organizations_summary_sustainability_summary_consumer_metrics_devices_info - Added new plugin. Lists summary consumer metrics for devices.
+- organizations_summary_sustainability_summary_consumer_metrics_networks_aggregated_info - Added new plugin. Returns aggregated consumer metrics for all networks in the organization.
+- organizations_summary_sustainability_summary_consumer_metrics_networks_info - Added new plugin. Lists summary consumer metrics for networks.
+- organizations_summary_switch_power_history_info - Added new plugin. Returns the total PoE power draw for all switch ports in the organization over the requested timespan by default the last 24 hours.
+- organizations_webhooks_alert_types_info - Added new plugin. Return a list of alert types to be used with managing webhook alerts.
+- organizations_wireless_clients_connections_impacted_by_network_by_ssid_info - Added new plugin. Summarize the number of wireless clients impacted by connection failures on network SSIDs, across an organization.
+- organizations_wireless_clients_usage_by_network_by_ssid_info - Added new plugin. Returns client usage details for wireless network SSIDs within an organization.
+- organizations_wireless_clients_usage_by_network_info - Added new plugin. Returns client usage details for wireless networks within an organization.
+- organizations_wireless_clients_usage_by_ssid_info - Added new plugin. Returns client usage details for SSIDs within an organization.
+- organizations_wireless_radio_overrides_by_device_info - Added new plugin. Return a list of radio overrides.
+- organizations_wireless_ssids_owe_by_network_info - Added new plugin. Returns an array of objects, each containing OWE transition pairs for the corresponding network.
+- organizations_wireless_ssids_profiles - Added new plugin. Create a new SSID profile in an organization.
+- organizations_wireless_ssids_profiles_assignments - Added new plugin. Assigns an SSID profile to an SSID in the organization.
+- organizations_wireless_ssids_profiles_assignments_by_network_info - Added new plugin. List the SSID profile assignments in an organization, grouped by network.
+- organizations_wireless_ssids_profiles_assignments_info - Added new plugin. List the SSID profile assignments in an organization.
+- organizations_wireless_ssids_profiles_info - Added new plugin. Returns the SSID profiles for an organization.
+- organizations_wireless_ssids_profiles_overviews_info - Added new plugin. Returns the SSID profiles' overview information for an organization.
+- plugin_utils/meraki - Added the `meraki_caller` connection option (environment variable `MERAKI_PYTHON_SDK_CALLER`) to set the identifier sent to the API for usage tracking; it defaults to `MerakiAnsibleCollection/2.26.0 Cisco`.
+- plugin_utils/meraki - Unified `meraki_compare_equality` and `meraki_compare_equality2` into a single comparison used by every module. Fields missing from the API response are now treated as empty values of the requested type, and values that differ only by type (for example `"1"` and `1`) are considered equal, which avoids reporting `changed` when nothing differs. `meraki_compare_equality2` is kept as a deprecated alias.
+- plugin_utils/meraki, module_utils/network/meraki/meraki - Import `to_native` from `ansible.module_utils.common.text.converters` instead of the deprecated `ansible.module_utils._text`, which is removed in ansible-core 2.24.
+- tests/config.yml - Declared `python_requires: '>=3.11'`, the minimum Python version required by the Meraki Python SDK 4.x.
+
+community.crypto
+~~~~~~~~~~~~~~~~
+
+- acme_* modules - add ``ca_path`` option (https://github.com/ansible-collections/community.crypto/pull/1092).
+
+community.general
+~~~~~~~~~~~~~~~~~
+
+- a_module test plugin - remove import fallback for ansible-core versions before 2.19 (https://github.com/ansible-collections/community.general/pull/13410).
+- filesystem - add the ``resize_compare_disk_blocks`` option to detect growth of ext2, ext3, and ext4 filesystems (https://github.com/ansible-collections/community.general/pull/13238).
+- flatpak - add ``from_file`` option to install flatpaks from local ``.flatpakref`` or bundle files (https://github.com/ansible-collections/community.general/issues/13307, https://github.com/ansible-collections/community.general/pull/13310).
+- from_csv filter plugin - add ``escapechar`` option (https://github.com/ansible-collections/community.general/issues/4032, https://github.com/ansible-collections/community.general/pull/13378).
+- hashids_* filter plugins - remove import fallback for ansible-core versions before 2.19 (https://github.com/ansible-collections/community.general/issues/12609, https://github.com/ansible-collections/community.general/pull/13410).
+- ipa_dnsrecord - add ``fqdn_values`` option to append a trailing dot to host name values (https://github.com/ansible-collections/community.general/issues/3947, https://github.com/ansible-collections/community.general/pull/13210).
+- nmcli - add ``src`` suboption to ``routes4_extended`` and ``routes6_extended`` to set the preferred source address of a route (https://github.com/ansible-collections/community.general/issues/13216, https://github.com/ansible-collections/community.general/pull/13311).
+- nmcli - add support for configuring the IPv6 token with ``token6`` (https://github.com/ansible-collections/community.general/pull/13312).
+- nsupdate - add ``tls`` to the ``protocol`` option to send queries using DNS over TLS (https://github.com/ansible-collections/community.general/issues/12199, https://github.com/ansible-collections/community.general/pull/13189).
+- read_csv - add ``escapechar`` option (https://github.com/ansible-collections/community.general/issues/4032, https://github.com/ansible-collections/community.general/pull/13378).
+- redfish_command - add ``VirtualMediaEjectAll`` command to eject all inserted virtual media (https://github.com/ansible-collections/community.general/issues/3042, https://github.com/ansible-collections/community.general/pull/13342).
+- redfish_info - return the system's ``UUID`` from the ``GetSystemInventory`` command (https://github.com/ansible-collections/community.general/pull/13239).
+- redis_data, redis_data_incr, redis_data_info - add ``db`` option to select the Redis database (https://github.com/ansible-collections/community.general/issues/7404, https://github.com/ansible-collections/community.general/pull/13236).
+- unicode_normalize filter plugin - remove import fallback for ansible-core versions before 2.19 (https://github.com/ansible-collections/community.general/issues/12609, https://github.com/ansible-collections/community.general/pull/13410).
+- zypper - allow ``update_cache=true`` without ``name`` to only refresh the repositories (https://github.com/ansible-collections/community.general/issues/3570, https://github.com/ansible-collections/community.general/pull/13207).
+- zypper_repository - add ``remove_others`` option to remove every other repository once the given one is present (https://github.com/ansible-collections/community.general/issues/7034, https://github.com/ansible-collections/community.general/pull/13219).
+
+community.routeros
+~~~~~~~~~~~~~~~~~~
+
+- api_info, api_modify - add support for RouterOS >= 7.25 option ``arp-accept`` in the ``interface ethernet`` and ``interface eoip`` paths (https://github.com/ansible-collections/community.routeros/pull/483).
+- api_info, api_modify - add support for RouterOS >= 7.25 option ``client-mtu`` in the ``interface wireguard peers`` path (https://github.com/ansible-collections/community.routeros/pull/483).
+- api_info, api_modify - add support for RouterOS >= 7.25 option ``ipv6-only-preferred`` in the ``ip dhcp-server`` path (https://github.com/ansible-collections/community.routeros/pull/483).
+- api_info, api_modify - add support for RouterOS >= 7.25 options ``mlag-init-delay`` and ``mlag-lacp-fallback`` in the ``interface bridge`` path (https://github.com/ansible-collections/community.routeros/pull/482).
+- api_info, api_modify - adds support for the ``add-dns-entries`` and ``add-dns-entries-suffix`` parameter in the ``ip dhcp-server`` path for RouterOS >= 7.24 (https://github.com/ansible-collections/community.routeros/pull/481).
+
+community.zabbix
+~~~~~~~~~~~~~~~~
+
+- All roles - Set minimum supported version for community.mysql to 3.10.0
+- add support for Debian-13
+- added `zabbix_php_fpm_conf_listen_group`, controls group access to php-fpm socket
+- added `zabbix_php_fpm_conf_listen_owner`, controls ownership and access to php-fpm socket
+- added `zabbix_web_php_fpm_max_requests`, how many requests a worker will process before respawning
+- change in default user, group and mode for zabbix.conf.php
+- removed `zabbix_php_fpm_conf_listen`, didn't do anything useful
+- roles - stop testing Debian 11 (bullseye) in CI, as it is end of life and its security archive is no longer installable. The roles still allow Debian 11, but it is now untested.
+- zabbix_agent - Add ``zabbix_agent_log_dir`` to set the directory of the default log file (https://github.com/ansible-collections/community.zabbix/pull/1800).
+- zabbix_agent - Build the default ``zabbix_agent_include_dirs`` from ``zabbix_agent_conf_dir`` instead of hardcoding ``/etc/zabbix`` (https://github.com/ansible-collections/community.zabbix/pull/1800).
+- zabbix_agent - Configure the agent on macOS. The role now templates the agent config, creates the include dirs and installs a launch daemon, instead of skipping the configure step (https://github.com/ansible-collections/community.zabbix/pull/1800).
+- zabbix_agent - On Intel Macs, install the last published amd64 release instead of requiring ``zabbix_agent_download_url``. It is installed from a tarball by default; set ``zabbix_agent_mac_install_type`` to ``pkg`` to use the .pkg (https://github.com/ansible-collections/community.zabbix/pull/1800).
+- zabbix_agent - On macOS, download the arm64 package by default instead of amd64. Zabbix no longer publishes the amd64 package for current releases; set ``zabbix_agent_download_url`` on Intel Macs (https://github.com/ansible-collections/community.zabbix/pull/1788).
+- zabbix_agent - On macOS, look up ``zabbix_agent_version_long`` from the Zabbix releases API when it is not set, as on Windows (https://github.com/ansible-collections/community.zabbix/pull/1788).
+- zabbix_agent - Unify platform-specific download variables into ``zabbix_agent_download_url`` with platform-computed defaults in ``vars/Windows.yml`` and ``vars/Darwin.yml``. The downloaded package is saved as ``zabbix_agent_download_filename`` (https://github.com/ansible-collections/community.zabbix/pull/1788).
+- zabbix_agent - Warn when ``zabbix_win_package``, ``zabbix_win_download_url``, ``zabbix_win_download_link`` or ``zabbix_mac_download_url`` are set. They were removed in 4.0.0 and have been silently ignored since (https://github.com/ansible-collections/community.zabbix/pull/1788).
+- zabbix_agent - add support for Ubuntu 26 (Resolute), which only ships Zabbix 7.0, 7.4 and 8.0 repositories.
+- zabbix_agent - added zabbix_agent_packages variable (list) to support installing agent2 plugin packages alongside the main agent package; deprecated zabbix_agent_package (https://github.com/ansible-collections/community.zabbix/issues/1091).
+- zabbix_agent - macOS hosts now link the ``macOS by Zabbix agent`` template by default instead of ``Linux by Zabbix agent`` (https://github.com/ansible-collections/community.zabbix/pull/1788).
+- zabbix_javagateway role - add support for Ubuntu 26.04 with Zabbix 7.0, 7.4 and 8.0.
+- zabbix_proxy - added support for MySQL 8+ and new variables for configuring MySQL authentication plugins
+- zabbix_proxy role - ``zabbix_proxy_tlsaccept`` and ``zabbix_proxy_tlsconnect`` now default to ``unencrypted`` and are always written to the configuration file. They take the configuration file values ``unencrypted``, ``psk`` and ``cert``; ``no_encryption`` is still accepted and written as ``unencrypted``.
+- zabbix_proxy role - add support for Ubuntu 26.04 with Zabbix 7.0, 7.4 and 8.0.
+- zabbix_server - add ``zabbix_server_mysql_login_unix_socket`` variable to support connecting to MySQL via Unix socket in the version check and schema import tasks.
+- zabbix_server - added support for MySQL 8+ and new variables for configuring MySQL authentication plugins
+- zabbix_server role - add support for Ubuntu 26.04 with Zabbix 7.0, 7.4 and 8.0.
+- zabbix_web - add `zabbix_web_custom_zabbix_conf_php` variable to allow for the addition of custom raw PHP config in zabbix.conf.php
+- zabbix_web role - add support for Ubuntu 26.04 with Zabbix 7.0, 7.4 and 8.0.
+- zabbix_web_service role - add support for Ubuntu 26.04 with Zabbix 7.0, 7.4 and 8.0.
+
+fortinet.fortimanager
+~~~~~~~~~~~~~~~~~~~~~
+
+- Added 26 new modules.
+- Supported FortiManager schemas 8.0.1 and 8.0.2.
+
+google.cloud
+~~~~~~~~~~~~
+
+- Added gcp_storage_signed_url module - generates a V4 signed URL for a GCS object, so a party without any IAM access to the bucket can perform a single HTTP request against that object until the URL expires. Supports signing via the IAM Credentials API (``signBlob``, using a service account other than the one running the module) or locally via an HMAC key, with no IAM API call and no ``serviceAccountTokenCreator`` grant required for the latter.
+- audit - added ``tests/unit/audit/test_event_query_contract.py``, which asserts the constraints the controller imposes on the query file (https://github.com/ansible-collections/google.cloud/pull/781).
+- audit - dropped the mappings for ``gcp_resource_record_set`` and ``gcp_sourcerepo_repository``; neither module exists in this collection (https://github.com/ansible-collections/google.cloud/pull/781).
+- event_query - the contract test now compiles every expression with ``jq``. Every other check in that file reads the query as text, so all of them pass on an expression that cannot run.
+- gcp_networkconnectivity_* - Add gcp_networkconnectivity_hub and gcp_networkconnectivity_spoke with accompanying _info modules (https://github.com/ansible-collections/google.cloud/pull/788)
+- gcp_sql_instance - Add ``edition`` option to ``settings`` (e.g., ``ENTERPRISE``, ``ENTERPRISE_PLUS``) to allow specifying the Cloud SQL instance edition (https://github.com/ansible-collections/google.cloud/pull/784)
+
+grafana.grafana
+~~~~~~~~~~~~~~~
+
+- Add more configuration options by @Luatan in https://github.com/grafana/grafana-ansible-collection/pull/506
+- cloud_stack: return stack connection details by @j-dumbell in https://github.com/grafana/grafana-ansible-collection/pull/558
+
+hitachivantara.vspone_block
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Applied Ansible sanity compliance fixes required for Red Hat certification.
+
+netapp.ontap
+~~~~~~~~~~~~
+
+- na_ontap_qtree - Added REST only option `qos_policy` and requires ONTAP 9.8 or later.
+- na_ontap_software_update - Updated examples.
+- na_ontap_user - New REST only option 'comment' added to the module.
+
+netbox.netbox
+~~~~~~~~~~~~~
+
+- Raised the minimum supported ansible-core version to 2.16.0 (``requires_ansible`` in ``meta/runtime.yml``). ansible-core 2.15 is end of life and no longer supported by Ansible Automation Platform.
+
+telekom_mms.icinga_director
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- fix(role): Fix loop variables, hide secrets in output, correct icinga_job docs (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/340)
+
+vmware.vmware
+~~~~~~~~~~~~~
+
+- vm_info - Add option gather_compute_objects to collect cluster, resource pool, and ESXI host IDs
+- vm_info - Add option gather_location_objects to collect datacenter and folder IDs
+- vm_info - Dramatically improve execution time when gathering info about VMs. Add additional option to skip identity API calls, further improving performance.
+- vm_powerstate - Make the datacenter parameter optional, since it is not used in most cases
+
+Breaking Changes / Porting Guide
+--------------------------------
+
+cisco.meraki
+~~~~~~~~~~~~
+
+- The minimum supported ansible-core version is now 2.16.0 (`requires_ansible: '>=2.16.0'` in meta/runtime.yml). ansible-core 2.15 is no longer supported by Ansible Automation Platform.
+- networks_wireless_clients_connection_stats_info - Removed the `vlan` parameter, which is no longer supported by the Dashboard API.
+- networks_wireless_connection_stats_info - Removed the `vlan` parameter, which is no longer supported by the Dashboard API.
+- networks_wireless_devices_connection_stats_info - Removed the `vlan` parameter, which is no longer supported by the Dashboard API.
+- networks_wireless_failed_connections_info - Removed the `vlan` parameter, which is no longer supported by the Dashboard API.
+- networks_wireless_location_scanning - Removed the `ruleId` parameter, which is no longer supported by the Dashboard API.
+- organizations_inventory_onboarding_cloud_monitoring_prepare - Removed the module; its endpoint (createOrganizationInventoryOnboardingCloudMonitoringPrepare) was removed from the Dashboard API.
+- organizations_sase_sites_attach - Removed the `callback` parameter, which is no longer supported by the Dashboard API.
+
+Deprecated Features
+-------------------
+
+community.general
+~~~~~~~~~~~~~~~~~
+
+- xattr - the states ``read``, ``all``, and ``keys``, and the default value ``read`` of the ``state`` option, are deprecated and will be removed in community.general 17.0.0; use ``community.general.xattr_info`` instead (https://github.com/ansible-collections/community.general/issues/9317, https://github.com/ansible-collections/community.general/pull/13211).
+
+community.zabbix
+~~~~~~~~~~~~~~~~
+
+- zabbix_agent - Deprecated the platform-specific download variables ``zabbix_agent_win_package``, ``zabbix_agent_win_download_url``, ``zabbix_mac_package`` and ``zabbix_mac_download_link`` in favor of ``zabbix_agent_download_url`` (https://github.com/ansible-collections/community.zabbix/pull/1788).
+- zabbix_agent - ``zabbix_agent_logfile`` is deprecated in favor of ``zabbix_agent_log_file`` (https://github.com/ansible-collections/community.zabbix/pull/1800).
+- zabbix_agent, zabbix_javagateway, zabbix_proxy, zabbix_server and zabbix_web roles - ``enable_version_check`` is deprecated and will be removed in community.zabbix 5.0.0. Use the role-specific ``zabbix_agent_version_check``, ``zabbix_javagateway_version_check``, ``zabbix_proxy_version_check``, ``zabbix_server_version_check`` or ``zabbix_web_version_check`` instead (https://github.com/ansible-collections/community.zabbix/issues/1755).
+
+vmware.vmware_rest
+~~~~~~~~~~~~~~~~~~
+
+- vcenter_vm_hardware - the module has been deprecated in favor of ``vmware.vmware.vm_hardware_version`` and will be removed in vmware.vmware_rest 6.0.0.
+- vcenter_vm_hardware_info - the module has been deprecated in favor of ``vmware.vmware.vm_hardware_version_info`` and will be removed in vmware.vmware_rest 6.0.0.
+
+Security Fixes
+--------------
+
+Ansible-core
+~~~~~~~~~~~~
+
+- ansible-galaxy collection install - fix validating the collection name before using it to build the installation path. (CVE-2026-130644)
+
+Bugfixes
+--------
+
+Ansible-core
+~~~~~~~~~~~~
+
+- ansible-test - Fix the ``--include`` option for integration tests. Previously this option accepted an argument but could be overridden by positional argument processing. (https://github.com/ansible/ansible/issues/87839)
+- password hashing - correct the size of the ``crypt_data`` structure passed to ``crypt_r``, which was too small for the glibc definition and could allow the library to write past the end of the buffer.
+
+amazon.aws
+~~~~~~~~~~
+
+- module_utils/acm - fix ``KeyError`` when listing ACM certificates that have no ``DomainName``, for example a certificate imported without a valid domain name. The certificate ARN is now used in error messages instead (https://github.com/ansible-collections/amazon.aws/issues/2405).
+
+ansible.mariadb
+~~~~~~~~~~~~~~~
+
+- mariadb_db - mask login password in ``executed_commands`` return value to prevent credential leakage in registered variables.
+- mariadb_replication - mask primary password in ``executed_queries`` return value to prevent credential leakage in registered variables.
+- mariadb_user - handle updating existing users when the password_lifetime attribute is missing from mysql.global_priv.priv
+
+ansible.mysql
+~~~~~~~~~~~~~
+
+- mysql_db, mysql_replication - mask passwords in return values (``executed_commands`` and ``queries``) instead of relying on Ansible's ``no_log`` masking (https://github.com/ansible-collections/ansible.mariadb/pull/31).
+- mysql_info - handled the server ID column spelling returned by MySQL's ``SHOW REPLICAS`` statement (https://github.com/ansible-collections/ansible.mysql/issues/848).
+- mysql_user, mysql_role - column-level privileges no longer add their privilege type to an earlier table-level entry in ``priv``, which granted unrequested privileges such as ``SELECT ON *.*`` (https://github.com/ansible-collections/ansible.mysql/issues/860).
+
+ansible.netcommon
+~~~~~~~~~~~~~~~~~
+
+- Address ansible devel changes for loader.py by creating init.py for actions to prevent failures during collection loading.
+- libssh connection plugin - pass text paths to pylibssh SFTP operations so file transfers work with pylibssh versions that require string paths.
+- network_cli - with ``ssh_type=libssh``, fail immediately with a clear error when the remote device closes the channel while waiting for a prompt (for example due to a device-side exec or idle timeout, or right after login), instead of polling the closed channel until ``persistent_command_timeout`` expires and reporting a misleading command timeout. The closed connection is dropped so that the next task starts a fresh one (https://github.com/ansible-collections/ansible.netcommon/pull/820).
+
+cisco.ios
+~~~~~~~~~
+
+- Clean the init.py files within monitor_sessions module_utils. This removes the failures seen with empty-init
+- cisco.ios.ios_vlans - Exclude reserved VLAN 1,1002-1005 for state overridden.
+- ios_bgp_global - ``neighbors.bmp_activate`` generated the incomplete ``neighbor X bmp-activate`` command (twice) and never ``all`` or ``server N``; it now renders ``bmp-activate all`` or ``bmp-activate server N [server M ...]``.
+- ios_bgp_global - deactivate a BMP server around a change of its address, as IOS-XE silently ignores an address change while the server is activated.
+- ios_bgp_global - gathered facts for BMP only returned the last ``bmp server`` number and dropped all server options because the sub-mode lines were never parsed; every server and its options are now returned as ``bmp.servers``.
+- ios_bgp_global - generate a valid ``bmp server`` configuration without relying on a trailing ``exit-bmp-server-mode`` appended to the ``address`` line, and make BMP server options idempotent for ``merged``, ``replaced``, ``overridden`` and ``deleted``.
+- ios_bgp_global - peer-group declaration lines are now parsed into facts. With ``replaced`` or ``overridden``, set ``peer_group_declaration: true`` on peer-group entries before upgrading to preserve declarations; otherwise the declaration and its member configuration are removed.
+- ios_bgp_global - reject carriage returns and line feeds in BMP server string options so they cannot add extra IOS configuration commands.
+- ios_bgp_global and ios_bgp_address_family - honor an explicit false value for ``bmp_activate.all`` in merged state by removing an existing all-server activation.
+- ios_bgp_global, ios_bgp_address_family - reject carriage returns and line feeds in BGP neighbor addresses before rendering CLI commands.
+- ios_bgp_global, ios_bgp_address_family - remove the existing ``bmp-activate`` of a neighbor before applying a changed one, as IOS-XE silently ignores ``bmp-activate`` on an already activated neighbor, and apply it after the neighbor's ``remote-as`` so it is not dropped for a neighbor that does not exist yet.
+- ios_interfaces - Fixed overridden state emitting redundant "shutdown" commands for interfaces that are already shut down, causing every playbook run to report changed regardless of actual device state.
+- ios_interfaces - Fixed overridden state not deleting logical interfaces (subinterfaces and VLAN interfaces) that are absent from the desired config; they are now removed with "no interface <name>" instead of only being unconfigured and shut down.
+- ios_l3_interfaces - fix ``replaced`` state to emit ``no ip address`` before ``ip address`` when changing an interface's IP, preventing potential address removal when the same host IP moves between subnet masks on some IOS versions.
+- ios_vrf_address_family - fix module not generating address-family block when no sub-configuration is present but the address-family is absent from the device.
+- ios_vrf_address_family - fix route-targets being added on every run, and not removed by state ``replaced`` or ``overridden`` when the address-family has no ``route_target``.
+- ios_vrf_address_family - fix state ``deleted`` sending ``no no address-family`` and deleting the address-families of VRFs which are not in the task.
+- ios_vrf_address_family - treat an address-family without ``safi`` as unicast, so state ``merged`` no longer removes existing configuration for it and its options are idempotent.
+- ios_vrf_global - Fix ``state: replaced`` failing to update the RD of an existing VRF on IOS-XE, which requires ``no rd <old>`` before ``rd <new>``. The module now emits the removal command first whenever the route distinguisher changes, then configures route-targets again because IOS-XE deletes them with the RD. The same re-apply happens when ``state: replaced`` removes the RD while route-targets are still wanted.
+- ios_vrf_global - Fixed overridden state not deleting VRFs that are absent from the desired config; they are now removed with "no vrf definition <name>" instead of only having their attributes stripped.
+
+cisco.iosxr
+~~~~~~~~~~~
+
+- iosxr_bgp_neighbor_address_family - fix ``inheritance_disable: false`` and ``multipath: false`` generating the enable form of the command instead of the matching ``no`` form.
+- iosxr_bgp_neighbor_address_family - fix ``next_hop_unchanged`` rendering the two command forms concatenated (``next-hop-unchangednext-hop-unchanged inheritance-disable``) when both ``set`` and ``inheritance_disable`` were supplied. ``set`` and ``inheritance_disable`` select mutually exclusive forms of the same IOS-XR command and are now declared as such for ``next_hop_unchanged``, matching every other option in this address family.
+- iosxr_bgp_neighbor_address_family - fix ``state: merged`` with ``set: false`` generating the enable command instead of the negation command, leaving the device unchanged while reporting ``changed: true``. Affects ``aigp``, ``as_override``, ``default_originate``, ``next_hop_self``, ``next_hop_unchanged``, ``route_reflector_client``, ``send_community_ebgp``, ``send_community_gshut_ebgp`` and ``send_extended_community_ebgp``.
+- iosxr_bgp_neighbor_address_family - fix facts gathering for ``next_hop_unchanged``, which never reported ``set: true`` because the parser template referenced the ``next_hop_self`` capture group.
+
+cisco.meraki
+~~~~~~~~~~~~
+
+- README - Removed the outdated `Ansible >= 2.14` requirement and compatibility note (the minimum is declared in meta/runtime.yml) and updated the requirements to Meraki Python SDK v4.4.0 or newer and Python 3.11 or newer.
+- cellular gateway, campus gateway and wireless controller modules - Fixed the SDK family names (`cellulargateway`, `cellular_gateway`, `campusgateway`, `campus_gateway`, `wireless_controller` to `cellularGateway`, `campusGateway`, `wirelessController`). Every `networks_cellular_gateway_*`, `organizations_cellular_gateway_*`, `networks_campus_gateway_*`, `organizations_campus_gateway_*` and `organizations_wireless_controller_*` module failed with an AttributeError before calling the API.
+- devices_live_tools_cable_test, devices_live_tools_ping, devices_live_tools_ping_device, devices_live_tools_ports_cycle, devices_live_tools_routing_table_lookups, devices_live_tools_routing_table_summaries, networks_sensor_alerts_profiles, organizations_adaptive_policy_groups, organizations_adaptive_policy_policies, organizations_inventory_devices_swaps_bulk, organizations_splash_assets - The lookup of an existing object by id omitted the required path parameter (`serial`, `networkId` or `organizationId`), so it always failed silently and a new object was created on every run.
+- doc_fragments - Corrected the module notes, which referred to the Cisco DNAC SDK and `dnac_` parameters instead of the Cisco Meraki SDK and `meraki_` parameters.
+- meraki_action_batch, meraki_syslog, meraki_webhook - Fixed malformed DOCUMENTATION blocks (option descriptions split across lines with invalid indentation) that could not be parsed by ansible-doc.
+- networks_sensor_mqtt_brokers - The `mqttBrokerId` option was documented with an invalid `type: null`, which broke its documentation page. It is now documented as `type: str`, matching the argument spec.
+- networks_vlan_profiles - The lookup by `iname` now sends the required `networkId`, and `iname` (the profile identifier) takes precedence over the display `name` when finding an existing profile.
+- networks_vlan_profiles_info - Fixed an AttributeError (missing `get_object` method) when `iname` is provided.
+- networks_wireless_ssids, organizations_appliance_security_httpsi_certificates - Fixed EXAMPLES that contained unterminated or generator-placeholder certificate strings.
+- organizations_appliance_routing_vrfs_settings, organizations_appliance_security_intrusion, organizations_appliance_vpn_site_to_site_ipsec_peers_slas, organizations_appliance_vpn_third_party_vpn_peers, organizations_branding_policies_priorities, organizations_login_security, organizations_saml, organizations_wireless_mqtt_settings - state=present always failed with "Object does not exists, plugin only has update" because the current settings were never read; these organization-wide singleton resources now use `organizationId` as their identifier.
+- organizations_appliance_vpn_third_party_vpn_peers, organizations_appliance_vpn_third_party_vpn_peers_info - Fixed the SDK method names (`getOrganizationApplianceVpnThirdPartyVPNPeers`, `updateOrganizationApplianceVpnThirdPartyVPNPeers`); the previous `...Vpnpeers` names do not exist in any SDK version.
+
+community.dns
+~~~~~~~~~~~~~
+
+- Update Public Suffix List.
+
+community.docker
+~~~~~~~~~~~~~~~~
+
+- docker_compose_v2_pull - handle more old-style status messages (https://github.com/ansible-collections/community.docker/pull/1337).
+- docker_compose_v2_run - make ``interactive=false`` work (https://github.com/ansible-collections/community.docker/issues/1324, https://github.com/ansible-collections/community.docker/pull/1333).
+
+community.general
+~~~~~~~~~~~~~~~~~
+
+- archive - fix crash on Python 3.15 when ``format=bz2`` and the destination already exists (https://github.com/ansible-collections/community.general/issues/13319, https://github.com/ansible-collections/community.general/pull/13334).
+- btrfs_subvolume - report the actual error instead of an ``AttributeError`` when the target filesystem cannot be found or is not mounted (https://github.com/ansible-collections/community.general/issues/7098, https://github.com/ansible-collections/community.general/pull/13305).
+- cloudflare_dns - fix creating and removing null MX records (https://github.com/ansible-collections/community.general/issues/4143, https://github.com/ansible-collections/community.general/pull/13389).
+- counter_enabled callback plugin - do not display a task counter that is higher than the task total (https://github.com/ansible-collections/community.general/issues/4053, https://github.com/ansible-collections/community.general/pull/13241).
+- counter_enabled callback plugin - fix task argument formatting in task banners when ``display_args_to_stdout`` is enabled (https://github.com/ansible-collections/community.general/pull/13426).
+- crypttab - mark the ``password`` path option as ``no_log=False`` so that Ansible no longer emits the "Module did not set no_log for password" warning (https://github.com/ansible-collections/community.general/pull/13382).
+- django_manage - report validation errors for empty or malformed commands and incompatible options on custom commands (https://github.com/ansible-collections/community.general/pull/13381).
+- ini_file - fix ``exclusive=true`` having no effect when setting a value with ``allow_no_value=true`` (https://github.com/ansible-collections/community.general/issues/6173, https://github.com/ansible-collections/community.general/pull/13244).
+- listen_ports_facts - fix missing PID and process name when the ``netstat`` program name contains spaces (https://github.com/ansible-collections/community.general/issues/5109, https://github.com/ansible-collections/community.general/pull/13407).
+- lvol - fix shrinking a logical volume when ``pvs`` is set (https://github.com/ansible-collections/community.general/issues/3320, https://github.com/ansible-collections/community.general/pull/13377).
+- nmcli - fix idempotency for bridge connections with STP disabled (https://github.com/ansible-collections/community.general/issues/3216, https://github.com/ansible-collections/community.general/pull/13344).
+- nmcli - fix idempotency of the ``table`` option for VRF connections (https://github.com/ansible-collections/community.general/issues/9989, https://github.com/ansible-collections/community.general/pull/13259).
+- nmcli - leave the interface name unset when ``ifname`` is set to ``*``, instead of using ``*`` as the interface name (https://github.com/ansible-collections/community.general/issues/5284, https://github.com/ansible-collections/community.general/pull/13411).
+- nmcli - report the error from ``nmcli`` when creating a connection fails, instead of an unrelated error about an unknown connection (https://github.com/ansible-collections/community.general/issues/10015, https://github.com/ansible-collections/community.general/pull/13264).
+- opkg - fix the failure to install a package with the ``NAME=VERSION`` syntax when ``opkg list-installed`` prints only the name and the version of the package (https://github.com/ansible-collections/community.general/issues/8706, https://github.com/ansible-collections/community.general/pull/13258).
+- packer - place build options before the template path and include the template path in check-mode validation commands (https://github.com/ansible-collections/community.general/pull/13229).
+- parted - fix idempotency when resizing partitions with ``resize=true`` (https://github.com/ansible-collections/community.general/issues/3236, https://github.com/ansible-collections/community.general/pull/13345).
+- parted - warn when the number assigned to a new partition differs from ``number`` (https://github.com/ansible-collections/community.general/issues/5090, https://github.com/ansible-collections/community.general/pull/13408).
+- pnpm - do not report changes when all packages from ``package.json`` are already installed (https://github.com/ansible-collections/community.general/issues/9938, https://github.com/ansible-collections/community.general/pull/13142).
+- redis_data - fix the module always reporting a change and rewriting the key, even when the key already has the requested value. As a result, the TTL of such a key is no longer removed when ``keep_ttl`` is not set. ``old_value`` is now always returned as text (https://github.com/ansible-collections/community.general/issues/13243, https://github.com/ansible-collections/community.general/pull/13306).
+- redis_data - report ``changed=true`` in check mode when the module would set or delete the key, and fail in check mode like a real run when ``non_existing`` or ``existing`` prevents setting the key (https://github.com/ansible-collections/community.general/pull/13346).
+- scaleway_compute - fix failure when ``public_ip`` is set to a flexible IP ID, and attach that IP to the created server (https://github.com/ansible-collections/community.general/issues/11408, https://github.com/ansible-collections/community.general/pull/13261).
+- scaleway_organization_info - fix listing organizations, and return only the ID of each organization (https://github.com/ansible-collections/community.general/issues/3782, https://github.com/ansible-collections/community.general/pull/13314).
+- terraform - report replacements of resources with ``create_before_destroy`` as changes in check and diff mode (https://github.com/ansible-collections/community.general/pull/13343).
+- urpmi - fix installation of packages caused by trying to concatenate a list with a string (https://github.com/ansible-collections/community.general/pull/13231).
+- wakeonlan - send a standard 102 byte magic packet with 16 repetitions of the MAC address instead of 20, so devices that check the packet length wake up (https://github.com/ansible-collections/community.general/issues/11648, https://github.com/ansible-collections/community.general/pull/13246).
+- zypper_repository - recognize an existing repository by a URL with an empty host or a different trailing slash, and with ``state=absent`` remove every repository found instead of the given name (https://github.com/ansible-collections/community.general/pull/13304).
+- zypper_repository_info - report a missing ``xml.dom.minidom`` library with the standard message instead of failing with ``NameError`` (https://github.com/ansible-collections/community.general/pull/13260).
+
+community.postgresql
+~~~~~~~~~~~~~~~~~~~~
+
+- postgresql_alter_system - compare boolean values in every spelling PostgreSQL accepts, such as ``true``, ``yes`` or ``1``, and enum values case-insensitively, so setting the same value again in another spelling or case, such as ``WARNING`` for ``log_min_messages``, no longer reports a change (https://github.com/ansible-collections/community.postgresql/pull/998).
+- postgresql_alter_system - compare the desired value with the value pending in the configuration files when a parameter waits for a restart, so running the same task again no longer reports a change (https://github.com/ansible-collections/community.postgresql/issues/597).
+- postgresql_alter_system - compare values of parameters of type real as floating point numbers with the 6 significant digits shown by ``pg_settings``. Values such as ``1.0`` failed with ``cannot be converted to int``, and so did every run for a parameter whose current value is shown in scientific notation, such as ``1e-05``. Parameters of type real with a time unit, such as ``vacuum_cost_delay``, accept fractional values too (https://github.com/ansible-collections/community.postgresql/pull/997).
+- postgresql_alter_system - treat ``output_plugin_libraries`` (PostgreSQL 14.24, 15.19, 16.15, 17.11, 18.6 and later) and ``oauth_validator_libraries`` (PostgreSQL 18+) as GUC_LIST_QUOTE list parameters, so setting the same list again no longer reports a change (https://github.com/ansible-collections/community.postgresql/pull/996).
+- postgresql_alter_system - when a parameter is set for the role or the database the module connects to (``ALTER ROLE/DATABASE ... SET``), for all roles (``ALTER ROLE ALL ... SET``), for the connection or for the session, compare the desired value with the value in the configuration files instead of the session value shown by ``pg_settings``. Previously the module could report no change and leave the server configuration untouched (https://github.com/ansible-collections/community.postgresql/pull/999).
+- postgresql_db - when restoring a compressed dump, report the error of ``psql`` or ``pg_restore`` if it fails. Before, a restore program that exited early (for example on an unknown option in ``target_opts`` or a failed login) made the decompressor die of ``SIGPIPE``, and the module returned ``rc=-13`` with an empty message (https://github.com/ansible-collections/community.postgresql/issues/916).
+- postgresql_privs - fixed revocation of default privileges to respect the requested ``privs`` and ``objs`` when ``state: absent`` is used (https://github.com/ansible-collections/community.postgresql/issues/582). To retain the previous behavior of revoking all default privileges on TABLES, FUNCTIONS, SEQUENCES and TYPES, use ``objs: ALL_DEFAULT`` with ``privs: ALL``.
+- postgresql_publication - fix change detection for publish_via_partition_root (https://github.com/ansible-collections/community.postgresql/pull/984)
+- postgresql_query, postgresql_script - when a list of strings is passed in ``positional_args`` or ``named_args``, quote its elements as PostgreSQL array elements instead of passing Python's single quotes as part of each element (https://github.com/ansible-collections/community.postgresql/issues/411).
+- postgresql_query, postgresql_script - when a list passed in ``positional_args`` or ``named_args`` contains ``None``, send that element as SQL ``NULL`` instead of the text ``None``, which was stored as a string in a text array and failed for other array types such as ``int[]``.
+
+community.zabbix
+~~~~~~~~~~~~~~~~
+
+- zabbix_agent - Fix the macOS package version check, which compared against the undefined ``zabbix_version_long`` instead of ``zabbix_agent_version_long`` (https://github.com/ansible-collections/community.zabbix/pull/1788).
+- zabbix_agent - Fix the role failing on macOS when loading OS-specific variables, as ``vars/Darwin.yml`` did not exist (https://github.com/ansible-collections/community.zabbix/pull/1788).
+- zabbix_agent - On Windows, load config files from the MSI's ``zabbix_agentd.d`` include dir. The role pointed ``Include`` at ``zabbix_agent.d``, which the MSI doesn't create, with a forward-slash wildcard the Windows agent never matched, so files in the include dir were ignored. ``Include`` and ``LogFile`` paths are now written with backslashes (https://github.com/ansible-collections/community.zabbix/pull/1800).
+- zabbix_agent - On macOS, restart the agent through its launchd label ``com.zabbix.zabbix_agentd``. The handler kickstarted a label that didn't exist (https://github.com/ansible-collections/community.zabbix/pull/1800).
+- zabbix_agent - fix Windows agent ``Include`` paths in ``zabbix_agent2.conf`` reverting to Linux defaults (``/etc/zabbix/zabbix_agent2.d``); ``_zabbix_agent_include_dirs`` referenced the now-deprecated ``zabbix_agent_win_install_dir_conf`` without a fallback, which made it evaluate as undefined and ``default(_includes)`` fall through to the Linux paths. Same regression as previously reported in https://github.com/ansible-collections/community.zabbix/issues/1378 and https://github.com/ansible-collections/community.zabbix/issues/1580 (https://github.com/ansible-collections/community.zabbix/issues/1717).
+- zabbix_agent - fix Windows agent installation hanging indefinitely when MSI public properties contain spaces; switch ``win_command`` from ``argv:`` to ``cmd:`` form so values can use the ``PROPERTY="value"`` quoting msiexec requires (https://github.com/ansible-collections/community.zabbix/issues/1717).
+- zabbix_agent - fix `zabbix-agent.service` deactivation task when the service has a `not-found` systemd status (https://github.com/ansible-collections/community.zabbix/issues/1742).
+- zabbix_agent - fix host creation through the API failing with ``'dict object' has no attribute 'psk,unencrypted'`` when ``zabbix_agent_tlspsk_auto`` is enabled or ``zabbix_agent_tlsaccept`` lists several connection types. The values are now combined into the ``tls_accept`` bitmask (https://github.com/ansible-collections/community.zabbix/issues/1654).
+- zabbix_agent - only write ``TLSAccept`` when ``zabbix_agent_tlsaccept`` is defined. The template checked ``zabbix_agent_tlsconnect`` instead, so ``TLSAccept`` was commented out when only ``zabbix_agent_tlsaccept`` was set, and written empty when only ``zabbix_agent_tlsconnect`` was set (https://github.com/ansible-collections/community.zabbix/issues/1338).
+- zabbix_agent, zabbix_javagateway, zabbix_proxy, zabbix_server and zabbix_web roles - ``enable_version_check`` is honoured again. It was renamed to ``zabbix_<role>_version_check`` in 4.0.0 without notice, so setting it had no effect. The role-specific variables now default to ``enable_version_check`` when it is set (https://github.com/ansible-collections/community.zabbix/issues/1755).
+- zabbix_agent, zabbix_proxy, zabbix_server roles - install ``selinux-policy-epel`` on EL10, where the zabbix SELinux module (providing ``zabbix_can_network`` and ``zabbix_run_sudo``) moved out of ``selinux-policy`` (https://github.com/ansible-collections/community.zabbix/issues/1645).
+- zabbix_configuration - Fix configuration module to import host and some resource
+- zabbix_javagateway, zabbix_proxy and zabbix_web roles - the documentation now names the role-specific ``zabbix_<role>_version_check`` variable instead of ``enable_version_check`` (https://github.com/ansible-collections/community.zabbix/issues/1755).
+- zabbix_proxy role - fix the supported-versions lookup, which silently defaulted to 7.4 on every OS when ``zabbix_proxy_version`` was unset (https://github.com/ansible-collections/community.zabbix/pull/1785).
+- zabbix_repo role - load the OS-specific variables with an explicit ``first_found`` lookup whose search path is pinned to the role's ``vars/`` directory. The previous bare ``with_first_found`` relied on the lookup's default search path covering ``vars/``, which breaks on ansible-core 2.20+ when ``ansible_search_path`` is set (it then takes precedence over ``role_path`` and no longer includes ``vars/``); combined with the ansible-core 2.17+ change that makes ``first_found`` raise instead of returning an empty list, the role aborted with "No file was found" before configuring any repository (https://github.com/ansible-collections/community.zabbix/issues/1754).
+- zabbix_server - convert ``zabbix_server_database_creation`` to a boolean in PostgreSQL tasks, matching MySQL behavior and correctly handling string values such as ``"false"`` (https://github.com/ansible-collections/community.zabbix/issues/1779).
+- zabbix_web - nginx vhost template now selects HTTP/2 syntax based on the installed Nginx version.
+
+google.cloud
+~~~~~~~~~~~~
+
+- ansible-mmv1(templates) - Reverted to a 3-way boolean check for custom diff logic, this way you can force a custom diff when the values aren't actually different
+- ansible-mmv1(templates) - The DOCUMENTATION block was incorrectly printing `short_description` at the end of the block because of alphabetical order (bug - https://github.com/ansible-collections/google.cloud/issues/789, fix - https://github.com/thekad/ansible-mmv1/commit/993cb04be0c6567d2846ce473e78769a696c536f)
+- ansible-mmv1(templates) - The RETURNS block was showing incomplete output (fix - https://github.com/thekad/ansible-mmv1/commit/54a04c5d75ca09e1bb75f0d4766347373bfc22ef)
+- audit - ``device_type`` was looked up by the resource ``kind``, which no module's ``response_to_hash()`` returns, so every resource would have been labelled ``missing``. Each module now carries its resource type literally (https://github.com/ansible-collections/google.cloud/pull/781).
+- audit - ``gcp_container_cluster`` and ``gcp_container_node_pool`` were keyed on ``.name``, which the GKE API returns as the short name only. Same-named node pools in different clusters, and same-named clusters in different projects or locations, collapsed into a single indirect node; because the controller requires ``name`` to be unique within a job, a job touching two of them lost every audit record it produced. Both now key on the full resource identity (``.id``/``.selfLink``) (https://github.com/ansible-collections/google.cloud/pull/781).
+- audit - ``gcp_dns_resource_record_set`` guarded only ``.name``, so a result carrying no ``.type`` emitted the identifier ``"<name>/null"`` -- ``null | tostring`` is the string ``"null"``, not null -- and every such record in a job collided on the same identifier. ``.type`` is now guarded as well (https://github.com/ansible-collections/google.cloud/pull/781).
+- audit - ``gcp_dns_resource_record_set`` was identified by name alone; an A record and a TXT record on the same name are two resources and were collapsed into one (https://github.com/ansible-collections/google.cloud/pull/781).
+- audit - ``name`` was part of ``canonical_facts``, which is the only key the controller deduplicates on, so a renamed resource counted twice (https://github.com/ansible-collections/google.cloud/pull/781).
+- audit - the identifier fell back to ``etag`` when a module returned no ``id``. ``etag`` changes on every mutation, so ``gcp_filestore_instance`` -- the only module in the collection that returns no ``id`` -- counted the same resource again each time it was modified (https://github.com/ansible-collections/google.cloud/pull/781).
+- audit - the indirect node counting query was shipped as ``extensions/audit/taxonomy.jq``. The Automation Platform controller only reads ``extensions/audit/event_query.yml``, so the file was never loaded and this collection reported no indirect nodes at all. It is now ``extensions/audit/event_query.yml`` (https://github.com/ansible-collections/google.cloud/pull/781).
+- audit - the query iterated the module result with ``.[]`` and called ``has("results")`` on each value, which raises ``Cannot check whether boolean has a string key`` on the ``changed`` key that every module returns. The controller catches jq errors and discards the whole event, so the query could not have emitted a record even if it had been loaded (https://github.com/ansible-collections/google.cloud/pull/781).
+- audit - the query selected resources with ``select($data.action | in($actions))``, but the controller passes jq only the module result and no module in this collection returns its own name, so nothing was ever selected. Each module now has its own entry keyed by FQCN (https://github.com/ansible-collections/google.cloud/pull/781).
+- event_query - the two Pub/Sub queries emitted ``infra_bucket`` ``app_integration_messaging``, which is not one of the nine values the Normalized Resource Taxonomy defines. Those nodes bucketed into a category nothing downstream aggregates. Corrected to ``devops_app_integration``.
+- gcp_utils, inventory/gcp_compute, gcp_iam_service_account_key - Replaced deprecated `ansible.module_utils._text` imports with `ansible.module_utils.common.text.converters`
+
+grafana.grafana
+~~~~~~~~~~~~~~~
+
+- Corrects usage of regex_replace on a list by @mtraynham in https://github.com/grafana/grafana-ansible-collection/pull/439
+- Skip firewalld rule removal when service is inactive by @elminster-aom in https://github.com/grafana/grafana-ansible-collection/pull/539
+
+hitachivantara.vspone_block
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Fixed locked GAD secondary-volume cleanup causing "No free LDEV" errors on recreation.
+- Removed stale HTTP-client and duplicate license-management and event-log model files from the public collection to align its runtime source with the internal 4.9.1 baseline.
+- Removed the malformed sanity ignore file instead of suppressing boilerplate checks.
+- Removed the unused legacy exception helper and its logging method, eliminating a stale dependency already missing from the internal source. Standard exception logging is unchanged.
+
+lowlydba.sqlserver
+~~~~~~~~~~~~~~~~~~
+
+- Correct module option descriptions and related documentation typos.
+- agent_job, agent_job_step - fixed ``state=absent`` returning ``data`` as a list instead of a single object on some dbatools versions, which broke templating on the removed job/step's properties (e.g. ``result.data.ComputerName``).
+- database - Report a successful change when removing an existing database in check mode.
+- rg_workload_group - Keep repeated removals of an absent workload group idempotent.
+
+netapp.ontap
+~~~~~~~~~~~~
+
+- na_ontap_broadcast_domain - fixed error for missing mtu for create operation.
+- na_ontap_service_processor_network - Fixed issue with changing Service Processor IPv4 address when IPv6 is disabled.
+- na_ontap_service_processor_network - Fixed issue with modify when `is_enabled` is not set.
+
+netapp_eseries.santricity
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- netapp_e_* modules - Fix invalid ``extends_documentation_fragment`` references, which pointed to ``netapp_eseries.santricity.santricity.netapp.eseries`` instead of ``netapp_eseries.santricity.netapp.eseries``.
+
+telekom_mms.icinga_director
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- add icinga_dependency_* to action_group (https://github.com/telekom-mms/ansible-collection-icinga-director/pull/339)
+
+vmware.vmware
+~~~~~~~~~~~~~
+
+- Add folder_info module to vmware module defaults group.
+
+vmware.vmware_rest
+~~~~~~~~~~~~~~~~~~
+
+- Fix optional REST logging by retaining the request method and URL on responses.
+
+Known Issues
+------------
+
+cisco.meraki
+~~~~~~~~~~~~
+
+- devices_certificates_revoke, devices_live_tools_route_details, devices_live_tools_route_details_info, organizations_assurance_wireless_experience_successful_connections_by_network_info, organizations_certificates_authorities, organizations_certificates_authorities_info, organizations_certificates_authorities_jobs_info, organizations_certificates_authorities_revoke, organizations_certificates_revocation_lists_info, organizations_devices_certificates_info - These endpoints were added in Dashboard API v1.76.0 and are not yet available in any released Meraki Python SDK (the latest, 4.7.0, covers API v1.75.1). The modules fail until an SDK release that includes them is installed.
+- organizations_inventory_onboarding_cloud_monitoring_export_events, organizations_inventory_onboarding_cloud_monitoring_imports, organizations_inventory_onboarding_cloud_monitoring_imports_info, organizations_inventory_onboarding_cloud_monitoring_networks_info, organizations_sase_connectors_batch_create - The corresponding endpoints were removed from the Dashboard API (present in v1.69.0, absent since v1.72.0), so these modules can no longer succeed.
+
+New Modules
+-----------
+
+cisco.ios
+~~~~~~~~~
+
+- cisco.ios.ios_flow_monitor_global - Resource module to configure Flexible NetFlow on Cisco IOS XE.
+- cisco.ios.ios_flow_monitor_interfaces - Resource module to configure per\-interface flow monitor assignments on Cisco IOS XE.
+- cisco.ios.ios_monitor_sessions - Resource module to configure SPAN monitor sessions.
+
+community.general
+~~~~~~~~~~~~~~~~~
+
+- community.general.internetdata_info - Retrieve location, ASN and company information of an IP address from InternetData.
+
+fortinet.fortimanager
+~~~~~~~~~~~~~~~~~~~~~
+
+- fortinet.fortimanager.fmgr_application_classification - Configure application classifications.
+- fortinet.fortimanager.fmgr_application_classificationscope - Configure application classification scopes.
+- fortinet.fortimanager.fmgr_devprof_system_ntp_keys - Configure authentication keys for this FortiGate to perform NTP server functionality.
+- fortinet.fortimanager.fmgr_dvmdb_generate_ztp_url - Device manager database generate ztp url
+- fortinet.fortimanager.fmgr_dvmdb_group_bytask - Device manager database group by task
+- fortinet.fortimanager.fmgr_dvmdb_workflow_batchmerge - Device manager database workflow batch merge
+- fortinet.fortimanager.fmgr_dvmdb_workflow_close - Device manager database workflow close
+- fortinet.fortimanager.fmgr_dvmdb_workflow_diff - Device manager database workflow diff
+- fortinet.fortimanager.fmgr_dvmdb_workflow_diffbase - Device manager database workflow diff base
+- fortinet.fortimanager.fmgr_dvmdb_workflow_merge - Device manager database workflow merge
+- fortinet.fortimanager.fmgr_dvmdb_workflow_patch - Device manager database workflow patch
+- fortinet.fortimanager.fmgr_exec_fgfm_autolinkdevice - Force start autolink process on link-pending device.
+- fortinet.fortimanager.fmgr_llm_server - Configure LLM Proxy servers.
+- fortinet.fortimanager.fmgr_securityconsole_package_export - Securityconsole package export
+- fortinet.fortimanager.fmgr_securityconsole_package_import - Securityconsole package import
+- fortinet.fortimanager.fmgr_switchcontroller_ptp_interfacepolicy - PTP interface-policy configuration.
+- fortinet.fortimanager.fmgr_switchcontroller_ptp_policy - PTP policy configuration.
+- fortinet.fortimanager.fmgr_system_dhcp_template - Configure DHCP server templates.
+- fortinet.fortimanager.fmgr_system_dhcp_template_excluderange - Exclude one or more ranges of IP addresses from being assigned to clients.
+- fortinet.fortimanager.fmgr_system_dhcp_template_iprange - DHCP IP range configuration.
+- fortinet.fortimanager.fmgr_system_dhcp_template_options - DHCP options.
+- fortinet.fortimanager.fmgr_system_dhcp_template_reservedaddress - Options for the DHCP server to assign IP settings to specific MAC addresses.
+- fortinet.fortimanager.fmgr_system_npu_congestionhandlingmode - MVL congestion mode configuration.
+- fortinet.fortimanager.fmgr_um_query_productapi - Get detailed information about IPS packages and signatures using the um/query/productapi endpoint.
+- fortinet.fortimanager.fmgr_webfilter_profile_ftgdimageclassification - FortiGuard image classification filter settings.
+- fortinet.fortimanager.fmgr_webfilter_profile_ftgdimageclassification_rules - Category thresholds configuration.
+
+Unchanged Collections
+---------------------
+
+- ansible.posix (still version 2.2.2)
+- ansible.utils (still version 6.1.1)
+- ansible.windows (still version 3.9.2)
+- arista.eos (still version 12.3.0)
+- check_point.mgmt (still version 7.0.1)
+- chocolatey.chocolatey (still version 1.6.0)
+- cisco.aci (still version 3.0.0)
+- cisco.intersight (still version 2.23.0)
+- cisco.mso (still version 3.0.0)
+- cisco.nxos (still version 13.0.0)
+- cisco.ucs (still version 1.16.0)
+- cloudscale_ch.cloud (still version 2.8.0)
+- community.aws (still version 12.0.0)
+- community.ciscosmb (still version 1.0.12)
+- community.clickhouse (still version 2.4.0)
+- community.grafana (still version 2.3.0)
+- community.hashi_vault (still version 7.1.0)
+- community.hrobot (still version 2.8.0)
+- community.library_inventory_filtering_v1 (still version 1.1.5)
+- community.libvirt (still version 2.4.0)
+- community.mongodb (still version 1.8.1)
+- community.mysql (still version 5.0.2)
+- community.okd (still version 6.0.0)
+- community.proxmox (still version 2.1.0)
+- community.proxysql (still version 1.8.0)
+- community.rabbitmq (still version 1.7.0)
+- community.sap_libs (still version 1.7.1)
+- community.sops (still version 2.5.1)
+- community.vmware (still version 7.0.0)
+- community.windows (still version 3.3.0)
+- containers.podman (still version 1.21.2)
+- dellemc.enterprise_sonic (still version 4.1.0)
+- dellemc.openmanage (still version 11.0.0)
+- dellemc.powerflex (still version 3.2.0)
+- dellemc.unity (still version 2.1.0)
+- everpure.flasharray (still version 1.46.0)
+- everpure.flashblade (still version 1.29.0)
+- f5networks.f5_modules (still version 1.45.0)
+- fortinet.fortios (still version 2.6.0)
+- graphiant.naas (still version 26.10.0)
+- hetzner.hcloud (still version 7.2.0)
+- hitachivantara.vspone_object (still version 1.2.0)
+- ibm.storage_virtualize (still version 3.5.0)
+- ieisystem.inmanage (still version 4.0.0)
+- infinidat.infinibox (still version 1.8.6)
+- infoblox.nios_modules (still version 1.10.0)
+- inspur.ispim (still version 2.2.4)
+- kaytus.ksmanage (still version 4.0.0)
+- kubernetes.core (still version 6.6.0)
+- kubevirt.core (still version 2.3.0)
+- microsoft.ad (still version 1.12.1)
+- microsoft.iis (still version 1.3.0)
+- netapp.storagegrid (still version 21.17.0)
+- ngine_io.cloudstack (still version 3.3.0)
+- ovirt.ovirt (still version 3.2.2)
+- pcg.alpaca_operator (still version 2.2.0)
+- purestorage.flasharray (still version 1.45.0)
+- purestorage.flashblade (still version 1.28.0)
+- splunk.es (still version 6.0.1)
+- theforeman.foreman (still version 6.0.0)
+- vultr.cloud (still version 1.14.1)
+- vyos.vyos (still version 6.2.0)
+- wti.remote (still version 1.0.11)
+
 v15.0.0
 =======
 
@@ -2321,6 +3159,7 @@ amazon.aws
 - cloudformation - Fix SHA1 hashing for FIPS mode compatibility by adding usedforsecurity=False parameter to support Python running in FIPS-enabled environments (https://github.com/ansible-collections/amazon.aws/pull/2921).
 - ec2_spot_instance - fix the ``network_interfaces.ipv6_addresses`` suboption, which was defined as ``ipv6address`` and serialized to the invalid boto3 key ``Ipv6address`` instead of ``Ipv6Address``, causing a ``ParamValidationError`` when requesting a spot instance with an IPv6 address (https://github.com/ansible-collections/amazon.aws/issues/2557, https://github.com/ansible-collections/amazon.aws/pull/3110).
 - module_utils - fix fail_json_aws() to work with Python 3.14 and ansible-core 2.19+ by using try/except to detect fail_json exception parameter support instead of traceback.format_exc() which fails outside exception context in Python 3.14 (https://github.com/ansible-collections/amazon.aws/pull/3103).
+- module_utils/acm - fix ``KeyError`` when listing ACM certificates that have no ``DomainName``, for example a certificate imported without a valid domain name. The certificate ARN is now used in error messages instead (https://github.com/ansible-collections/amazon.aws/issues/2405).
 - module_utils/s3 - Fix MD5 hashing for FIPS mode compatibility by adding usedforsecurity=False parameter to support Python running in FIPS-enabled environments (https://github.com/ansible-collections/amazon.aws/pull/2921).
 - rds_cluster - Fixed ``KeyError`` when stopping or starting clusters because ``changing_cluster_options`` assumed ``ApplyImmediately`` was always present in the parameters (https://github.com/ansible-collections/amazon.aws/pull/3041).
 - rds_cluster - fix ``final_snapshot_identifier`` being silently dropped when deleting a DB cluster with ``skip_final_snapshot=false``, which made the deletion fail. The option is now ``final_db_snapshot_identifier``, matching ``rds_instance`` and the ``FinalDBSnapshotIdentifier`` API parameter, with ``final_snapshot_identifier`` kept as an alias (https://github.com/ansible-collections/amazon.aws/issues/3084).
@@ -2452,6 +3291,8 @@ cisco.meraki
 - devices_live_tools_multicast_routing - Fixed the internal `multicastRoutingId` key mapping (previously stored as `multicast_routing_id`) and removed it from the update-comparison logic.
 - devices_live_tools_ping - Removed the `id` entry from the update-comparison logic.
 - devices_live_tools_ping_device - Removed the `id` entry from the update-comparison logic.
+- devices_management_interface - Removed the bare exception handler in get_object_by_name() that swallowed API read failures (including the module's own fail_json) and misreported them as the object not existing.
+- devices_management_interface - Removed the erroneous mapping of the create operation to rebootDevice; state=present now always updates the management interface, since it is a resource that always pre-exists and has no create operation.
 - devices_sensor_commands - Renamed `command_id` to `commandId` and removed the `commandId` entry from the update-comparison logic.
 - devices_switch_ports - Renamed `port_id` to `portId` and removed the `portId` entry from the update-comparison logic.
 - devices_switch_routing_interfaces - Removed the erroneous `interfaceId` entry from the update-comparison logic.
@@ -2568,6 +3409,7 @@ cisco.meraki
 - organizations_wireless_zigbee_devices - Renamed `organization_id` to `organizationId` and removed the `organizationId` and `id` entries from the update-comparison logic.
 - organizations_wireless_zigbee_disenrollments - Fixed the internal `organizationId`/`disenrollmentId` key mapping and removed them from the update-comparison logic.
 - organizations_wireless_zigbee_door_locks - Fixed the internal `organizationId`/`doorLockId` key mapping and removed them from the update-comparison logic.
+- plugin_utils/meraki - exec_meraki() now fails the task when a write operation's API response explicitly reports "success": false (as rebootDevice and similar fire-and-forget endpoints do on rejection), instead of letting the calling module report changed=true/failed=false. Responses without a "success" key, and read operations, are unaffected.
 
 cisco.mso
 ~~~~~~~~~
