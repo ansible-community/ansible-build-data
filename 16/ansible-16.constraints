@@ -1,0 +1,2 @@
+# kubevirt.core does not yet work with kubernetes.core 7.x.y
+kubernetes.core: <7.0.0
