@@ -39,7 +39,7 @@ jobs:
           path: ansible-build-data
           persist-credentials: false
       - name: Setup nox
-        uses: wntrblm/nox@afa3983bbac3143bab5c8406244327581f76a3d7  # 2026.10.20
+        uses: wntrblm/nox@b3689f1eb44a10b092bb97edf1ff3c0096d7fd7d  # 2026.12.24
         with:
           python-versions: "${{ matrix.python-versions }}"
       - name: Run nox
